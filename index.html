@@ -14,11 +14,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f5f4ef">
 <style>
-:root{--bg:#f5f4ef;--card:#fff;--tx:#15171a;--mut:#5d6168;--ac:#15171a;--ok:#1f8a4c;--mid:#c2610c;--ko:#c62828;--bd:#d9d7cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#1a1f27;--tx:#f1f3f6;--mut:#9aa3b2;--ac:#4f8cff;--ok:#34d399;--mid:#fbbf24;--ko:#f87171;--bd:#2c333d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1116;--card:#1a1f27;--tx:#f1f3f6;--mut:#9aa3b2;--ac:#4f8cff;--ok:#34d399;--mid:#fbbf24;--ko:#f87171;--bd:#2c333d;color-scheme:dark}
+:root{color-scheme:light;--bg:#f5f4ef;--card:#fff;--tx:#15171a;--mut:#5d6168;--ac:#15171a;--ok:#1f8a4c;--mid:#c2610c;--ko:#c62828;--bd:#d9d7cf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 'Space Grotesk',-apple-system,system-ui,Arial,sans-serif;max-width:560px;margin:auto;padding:12px 12px 96px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 'Space Grotesk',-apple-system,system-ui,Arial,sans-serif;max-width:560px;margin:auto;padding:12px 12px 130px}
 h1{font-size:30px;line-height:1.05;letter-spacing:-.02em;margin:4px 0 12px}h2{font-size:15px;margin:14px 0 6px;color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:4px;padding:12px;margin-bottom:10px}
 .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:5;max-width:560px;margin:auto}.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mut);min-height:52px;padding:4px}.tabs button.on{background:none;color:var(--tx);font-weight:700}.tabs svg{stroke:currentColor}.kr{display:flex;align-items:baseline;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--bd)}.kr b{font-size:34px;letter-spacing:-.02em}
@@ -41,7 +39,7 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 </style>
 </head>
 <body>
-<div class="mut" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Morgan · n°10 · central</div><h1>Stats volley</h1>
+<div class="mut" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Morgan · n°10 · central · v9</div><h1>Stats volley</h1>
 <div class="card"><select id="msel"></select>
 <div class="row" style="margin-top:8px"><input id="mname" placeholder="Nouveau match (ex. CCV – Mongermont)" style="flex:1"><button class="sm" id="mnew">Créer</button></div></div>
 <div class="tabs"><button id="t0" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button id="t1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Saisie</button><button id="t2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analyse</button><button id="t3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>Données</button></div>
@@ -69,6 +67,8 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 <section id="p2" class="hide"><div id="ana"></div></section>
 
 <section id="p3" class="hide">
+<div class="card"><b>Partager ce match</b><p class="mut">Crée un lien avec toutes les actions de ce match, à envoyer par message.</p><input id="who" placeholder="Ton prénom (facultatif)"><div class="row" style="margin-top:8px"><button class="sm" id="lkmk">Créer le lien</button><button class="sm" id="lkcp">Copier</button><button class="sm" id="lksh">Partager</button></div><textarea id="lk" readonly style="margin-top:8px"></textarea></div>
+<div class="card"><b>Ouvrir un match reçu</b><p class="mut">Colle ici le lien reçu : le match s’ajoute et l’analyse s’affiche.</p><textarea id="lkin" placeholder="https://…#m=…"></textarea><button class="sm" id="lkgo" style="margin-top:6px">Ouvrir et analyser</button><p class="mut" id="lkmsg"></p></div>
 <div class="card"><b>Export CSV</b><p class="mut">Copie ce texte pour le coller dans Excel ou l’envoyer à ton ami.</p><textarea id="exp" readonly></textarea><button class="sm" id="cp" style="margin-top:6px">Copier</button></div>
 <div class="card"><b>Import CSV</b><p class="mut">Colle des lignes au même format : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Chier, Sauvetage.</p><textarea id="imp"></textarea><button class="sm" id="doimp" style="margin-top:6px">Importer dans ce match</button><p class="mut" id="impmsg"></p></div>
 <div class="card"><b>Vidéo du match</b><p class="mut">1. Filme set par set en 1080p. 2. Copie les vidéos sur ton PC. 3. Lance resume_volley.py pour ne garder que les échanges. 4. Regarde le résumé et remplis la saisie.</p></div>
@@ -107,6 +107,22 @@ const pts=o.Attaque.Point+o.Block.Point+o.Service.Point;
 const k=[[A.length?pts:'–','points marqués'],[o.Block.n?(o.Block.Point/ns).toFixed(1).replace('.',','):'–','blocks gagnants par set'],[o.Attaque.n?pc(o.Attaque.Faute,o.Attaque.n):'–','fautes d’attaque']];
 $('home').innerHTML=`<div class="card"><div class="mut" style="font-size:12px">Match en cours</div><div style="font-size:20px;font-weight:600;margin-top:4px">${M().name}</div><div class="mut" style="font-size:14px;margin-top:2px">${A.length} action${A.length>1?'s':''} saisie${A.length>1?'s':''}</div></div><div style="margin:6px 0 14px">${k.map(x=>`<div class="kr"><span class="mut">${x[1]}</span><b>${x[0]}</b></div>`).join('')}</div><button class="on" data-go="1" style="width:100%;height:52px;font-size:16px;font-weight:600">Reprendre la saisie</button><button data-go="new" style="width:100%;height:48px;margin-top:10px">Nouveau match</button>`}
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='new'){$('mname').focus()}else tab(+b.dataset.go)});
+function svSc(){const m=M();m.sc=m.sc||{};m.sc[cs.set]=[cs.us,cs.th];save()}
+function ldSc(){const x=(M().sc||{})[cs.set]||[0,0];cs.us=x[0];cs.th=x[1]}
+const RS=['Point','Jouable','Faute','Simple','Dangereuse','Difficile','Aucun'];
+const pack=(m,w)=>JSON.stringify({w:w||'',n:m.name,a:m.actions.map(a=>[a.set,a.us,a.th,a.line==='Arrière'?1:0,G.indexOf(a.g),RS.indexOf(a.r),a.ch?1:0,a.sv?1:0])});
+const unpack=t=>{const o=JSON.parse(t);return{w:o.w,name:o.n,actions:o.a.map(r=>({set:r[0],us:r[1],th:r[2],line:r[3]?'Arrière':'Avant',g:G[r[4]],r:RS[r[5]],ch:!!r[6],sv:!!r[7]}))}};
+const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function pipe(S2,u){const w=S2.writable.getWriter();w.write(u);w.close();return new Uint8Array(await new Response(S2.readable).arrayBuffer())}
+async function mkLink(w){const t=pack(M(),w),u=new TextEncoder().encode(t);let c;try{c='g.'+b64(await pipe(new CompressionStream('gzip'),u))}catch(e){c='p.'+b64(u)}return location.href.split('#')[0]+'#m='+c}
+async function fromLink(s){const i=s.indexOf('#m=');if(i<0)throw 0;const c=s.slice(i+3).trim(),u=unb64(c.slice(2));const t=c[0]==='g'?new TextDecoder().decode(await pipe(new DecompressionStream('gzip'),u)):new TextDecoder().decode(u);return unpack(t)}
+async function addImp(o){const id=Date.now();S.matches.push({id,name:(o.w?o.w+' – ':'')+o.name+' (reçu)',actions:o.actions,sc:{}});S.cur=id;cs.set=1;ldSc();save();ui();tab(2)}
+function checkHash(){if(location.hash.indexOf('#m=')===0){fromLink(location.href).then(addImp).then(()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}).catch(()=>{})}}
+$('lkmk').onclick=async()=>{$('lk').value='…';try{$('lk').value=await mkLink($('who').value.trim())}catch(e){$('lk').value='Impossible de créer le lien.'}};
+$('lkcp').onclick=()=>{$('lk').select();try{document.execCommand('copy')}catch(e){}};
+$('lksh').onclick=()=>{const u=$('lk').value;if(u.indexOf('#m=')<0)return;if(navigator.share)navigator.share({title:'Match de volley',url:u}).catch(()=>{});else{$('lk').select();try{document.execCommand('copy')}catch(e){}}};
+$('lkgo').onclick=async()=>{try{await addImp(await fromLink($('lkin').value));$('lkin').value='';$('lkmsg').textContent=''}catch(e){$('lkmsg').textContent='Lien non reconnu. Colle le lien complet.'}};
 let AF={set:0,line:''};
 const isCh=a=>a.ch||(a.g==='Service'&&a.r==='Faute');
 function cat(a){if(isCh(a))return'C';if(a.r==='Point')return'B';if(a.r==='Dangereuse')return'B';if(a.r==='Simple'&&a.g==='Attaque')return'M';if(a.r==='Jouable')return a.g==='Service'?'B':'M';if(a.r==='Aucun')return'N';return'F'}
@@ -150,10 +166,10 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('button[data
 const csvq=s=>String(s).replace(/,/g,' ');
 function data(){$('exp').value=['Match,Set,Score nous,Score eux,Ligne,Geste,Résultat,Chier,Sauvetage'].concat(M().actions.map(a=>[csvq(M().name),a.set,a.us,a.th,a.line,a.g,a.r,a.ch?'x':'',a.sv?'x':''].join(','))).join('\n')}
 $('t0').onclick=()=>tab(0);$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
-$('msel').onchange=e=>{S.cur=+e.target.value;save();ui()};
+$('msel').onchange=e=>{S.cur=+e.target.value;cs.set=1;ldSc();save();ui()};
 $('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return;newMatch(n);$('mname').value='';cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false};ui()};
 document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-if(d.set){cs.set=+d.set;ui()}else if(d.s){const k=d.s.slice(0,2),v=d.s[2]==='+'?1:-1;cs[k]=Math.max(0,cs[k]+v);ui()}
+if(d.set){cs.set=+d.set;ldSc();ui()}else if(d.s){const k=d.s.slice(0,2),v=d.s[2]==='+'?1:-1;cs[k]=Math.max(0,cs[k]+v);svSc();ui()}
 else if(d.g){cs.g=d.g;ui()}else if(d.r)commit(d.r)});
 $('lf').onclick=()=>{cs.line='Avant';ui()};$('lb').onclick=()=>{cs.line='Arrière';ui()};
 $('ch').onclick=()=>{cs.ch=!cs.ch;ui()};$('sv').onclick=()=>{cs.sv=!cs.sv;ui()};
@@ -161,7 +177,7 @@ $('undo').onclick=()=>{M().actions.pop();save();ui()};
 $('cp').onclick=()=>{$('exp').select();try{document.execCommand('copy')}catch(e){}$('cp').textContent='Sélectionné : copie-le'};
 $('doimp').onclick=()=>{let n=0;$('imp').value.split('\n').forEach(l=>{const c=l.split(',').map(x=>x.trim());if(c.length<7||c[0]==='Match')return;if(!G.includes(c[5]))return;M().actions.push({set:+c[1]||1,us:+c[2]||0,th:+c[3]||0,line:c[4]==='Arrière'?'Arrière':'Avant',g:c[5],r:c[6],ch:c[7]==='x',sv:c[8]==='x'});n++});save();ui();$('impmsg').textContent=n+' action(s) importée(s).'};
 let armed=false;$('del').onclick=()=>{if(!armed){armed=true;$('del').textContent='Confirmer la suppression';return}armed=false;$('del').textContent='Supprimer ce match';S.matches=S.matches.filter(m=>m.id!==S.cur);if(!S.matches.length)newMatch('Match 1');S.cur=S.matches[0].id;save();ui();tab(1)};
-load();ui();tab(0);
+load();ldSc();ui();tab(0);checkHash();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
