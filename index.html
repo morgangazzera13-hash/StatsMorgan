@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Stats volley – Morgan n°10</title>
+<meta name="claude:search" content="Application mobile de statistiques de volley pour un seul joueur, Morgan n°10, central. On saisit chaque action (service, attaque, block, réception, défense, relais) avec son résultat, puis on lit les pourcentages par geste, par set et par ligne. Thème sobre, export et import CSV. Comparable à une feuille de stats de match, avec un bilan et un solde comparés aux repères d’un central, filtrables par set et par ligne.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stats Morgan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e1116">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#14181f;--mut:#6b7280;--ac:#2563eb;--ok:#16a34a;--mid:#d97706;--ko:#dc2626;--bd:#d9dde3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#1a1f27;--tx:#f1f3f6;--mut:#9aa3b2;--ac:#4f8cff;--ok:#34d399;--mid:#fbbf24;--ko:#f87171;--bd:#2c333d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1116;--card:#1a1f27;--tx:#f1f3f6;--mut:#9aa3b2;--ac:#4f8cff;--ok:#34d399;--mid:#fbbf24;--ko:#f87171;--bd:#2c333d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,Arial,sans-serif;max-width:560px;margin:auto;padding:12px}
+h1{font-size:18px;margin:0 0 8px}h2{font-size:15px;margin:14px 0 6px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 8px;min-height:48px;cursor:pointer}
+button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.tabs button{flex:1}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc{font-size:28px;font-weight:700;min-width:36px;text-align:center}
+.pt{background:var(--ok);border-color:var(--ok);color:#fff}.jo{background:var(--mid);border-color:var(--mid);color:#fff}.fa{background:var(--ko);border-color:var(--ko);color:#fff}
+input,select,textarea{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px;width:100%}
+textarea{height:110px;font-size:12px}
+.sm{min-height:36px;padding:6px 10px;font-size:14px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px 5px;border-bottom:1px solid var(--bd);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600}
+.bar{height:10px;border-radius:5px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ko)}
+.mut{color:var(--mut);font-size:13px}.hide{display:none}#ch{background:var(--ko);border-color:var(--ko);color:#fff;opacity:.6}#ch.on{opacity:1}
+li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:none;padding:0;margin:0}
+</style>
+</head>
+<body>
+<h1>🏐 Morgan n°10 · central</h1>
+<div class="card"><select id="msel"></select>
+<div class="row" style="margin-top:8px"><input id="mname" placeholder="Nouveau match (ex. CCV – Mongermont)" style="flex:1"><button class="sm" id="mnew">Créer</button></div></div>
+<div class="tabs"><button id="t1" class="on">Saisie</button><button id="t2">Analyse</button><button id="t3">Données</button></div>
+
+<section id="p1">
+<div class="card">
+<div class="row" style="justify-content:space-between"><span>Set</span>
+<div id="sets" class="row"></div></div>
+<div class="row" style="justify-content:space-around;margin-top:10px">
+<div class="row"><button class="sm" data-s="us-">–</button><div><div class="mut">Nous</div><div class="sc" id="us">0</div></div><button class="sm" data-s="us+">+</button></div>
+<div class="row"><button class="sm" data-s="th-">–</button><div><div class="mut">Eux</div><div class="sc" id="th">0</div></div><button class="sm" data-s="th+">+</button></div>
+</div></div>
+<div class="card">
+<div class="g2"><button id="lf" class="on">Ligne avant</button><button id="lb">Ligne arrière</button></div>
+<h2>1. Geste</h2><div class="g3" id="gestes"></div>
+<h2>2. Résultat</h2><div class="g3" id="res"></div>
+<button id="ch" style="width:100%;margin-top:8px">Chier (erreur importante) : non</button>
+<p class="mut" id="hint">Choisis un geste, puis son résultat.</p>
+</div>
+<div class="card"><div class="row" style="justify-content:space-between"><b>Dernières actions</b><button class="sm" id="undo">Annuler la dernière</button></div><ul id="last"></ul></div>
+</section>
+
+<section id="p2" class="hide"><div id="ana"></div></section>
+
+<section id="p3" class="hide">
+<div class="card"><b>Export CSV</b><p class="mut">Copie ce texte pour le coller dans Excel ou l’envoyer à ton ami.</p><textarea id="exp" readonly></textarea><button class="sm" id="cp" style="margin-top:6px">Copier</button></div>
+<div class="card"><b>Import CSV</b><p class="mut">Colle des lignes au même format : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Chier.</p><textarea id="imp"></textarea><button class="sm" id="doimp" style="margin-top:6px">Importer dans ce match</button><p class="mut" id="impmsg"></p></div>
+<div class="card"><b>Vidéo du match</b><p class="mut">1. Filme set par set en 1080p. 2. Copie les vidéos sur ton PC. 3. Lance resume_volley.py pour ne garder que les échanges. 4. Regarde le résumé et remplis la saisie.</p></div>
+<div class="card"><button class="sm fa" id="del">Supprimer ce match</button></div>
+</section>
+
+<script>
+const G=['Service','Attaque','Block','Réception','Défense','Relais'];
+let S={matches:[],cur:null},cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false};
+const $=i=>document.getElementById(i);
+function load(){try{const v=localStorage.getItem('vb10');if(v)S=JSON.parse(v)}catch(e){}if(!S.matches.length)newMatch('Match 1')}
+function save(){try{localStorage.setItem('vb10',JSON.stringify(S))}catch(e){}}
+function newMatch(n){const m={id:Date.now(),name:n,actions:[]};S.matches.push(m);S.cur=m.id;save()}
+const M=()=>S.matches.find(m=>m.id===S.cur)||S.matches[0];
+function tab(n){[1,2,3].forEach(i=>{$('p'+i).classList.toggle('hide',i!==n);$('t'+i).classList.toggle('on',i===n)});if(n===2)ana();if(n===3)data()}
+function head(){$('msel').innerHTML=S.matches.map(m=>`<option value="${m.id}" ${m.id===S.cur?'selected':''}>${m.name} (${m.actions.length})</option>`).join('')}
+function ui(){head();rres();$('us').textContent=cs.us;$('th').textContent=cs.th;
+$('sets').innerHTML=[1,2,3,4,5].map(n=>`<button class="sm ${cs.set===n?'on':''}" data-set="${n}">${n}</button>`).join('');
+$('lf').classList.toggle('on',cs.line==='Avant');$('lb').classList.toggle('on',cs.line==='Arrière');
+$('gestes').innerHTML=G.map(g=>`<button class="${cs.g===g?'on':''}" data-g="${g}">${g}</button>`).join('');
+$('ch').textContent='Chier (erreur importante) : '+(cs.ch?'oui':'non');$('ch').classList.toggle('on',cs.ch);
+$('hint').textContent=cs.g?'Geste : '+cs.g+'. Choisis le résultat.'+(cs.g==='Attaque'?' Point = attaque gagnante.':cs.g==='Block'?' Choisis ce qui s’est passé au block.':''):'Choisis un geste, puis son résultat.';
+$('last').innerHTML=M().actions.slice(-6).reverse().map(a=>`<li>Set ${a.set} · ${a.us}-${a.th} · ${a.line} · <b>${a.g}</b> · ${lab(a)}${a.ch?' · chier':''}</li>`).join('')||'<li class="mut">Aucune action</li>'}
+const LB={Point:'Block gagnant',Jouable:'Touché',Faute:'Block out',Aucun:'Sans touche'};
+const BT={Service:[['Point','Ace','pt'],['Jouable','Dangereux','jo'],['Simple','Simple','fa'],['Faute','Faute','fa']],Block:[['Point','Block gagnant','pt'],['Jouable','Touché','jo'],['Faute','Block out','fa'],['Aucun','Sans touche','']],Réception:[['Point','Parfaite','pt'],['Jouable','Jouable','jo'],['Difficile','Difficile','fa'],['Faute','Ratée','fa']]};
+BT.Défense=BT.Réception;BT.Relais=BT.Réception;
+const lab=a=>{const x=(BT[a.g]||[]).find(b=>b[0]===a.r);return x?x[1]:a.r};
+function rres(){const L=BT[cs.g]||[['Point','Point','pt'],['Jouable','Jouable','jo'],['Faute','Faute','fa']];$('res').innerHTML=L.map(b=>`<button class="${b[2]}" data-r="${b[0]}">${b[1]}</button>`).join('')}
+function rres0(){$('res').innerHTML=cs.g==='Block'?`<button class="pt" data-r="Point">Block gagnant</button><button class="jo" data-r="Jouable">Touché</button><button class="fa" data-r="Faute">Block out</button><button data-r="Aucun">Sans touche</button>`:`<button class="pt" data-r="Point">Point</button><button class="jo" data-r="Jouable">Jouable</button><button class="fa" data-r="Faute">Faute</button>`}
+function commit(r){if(!cs.g)return;M().actions.push({set:cs.set,us:cs.us,th:cs.th,line:cs.line,g:cs.g,r,ch:cs.ch});cs.g=null;cs.ch=false;save();ui()}
+function pc(a,b){return b?Math.round(100*a/b)+' %':'–'}
+function cnt(acts){const o={};G.forEach(g=>o[g]={n:0,Point:0,Jouable:0,Faute:0});acts.forEach(a=>{if(o[a.g]){o[a.g].n++;o[a.g][a.r]=(o[a.g][a.r]||0)+1}});return o}
+function tbl(o){return `<div class="tw"><table><tr><th>Geste</th><th>Tot</th><th>Pt</th><th>Jou</th><th>Fte</th><th>%Pt</th><th>%Fte</th></tr>${G.map(g=>{const x=o[g];return `<tr><td>${g}</td><td>${x.n}</td><td>${x.Point}</td><td>${x.Jouable}</td><td>${x.Faute}</td><td>${pc(x.Point,x.n)}</td><td>${pc(x.Faute,x.n)}</td></tr>`}).join('')}</table></div>`}
+let AF={set:0,line:''};
+function cat(a){if(a.ch)return'C';if(a.r==='Point')return'B';if(a.r==='Jouable')return'M';if(a.r==='Aucun')return'N';return'F'}
+const pas=v=>v===null?'⚪':v>=.5?'🟢':v>=.3?'🟠':'🔴';
+function ana(){
+const A0=M().actions;
+if(!A0.length){$('ana').innerHTML='<div class="card mut">Saisis des actions pour voir l’analyse.</div>';return}
+const sets=[...new Set(A0.map(a=>a.set))].sort((x,y)=>x-y);
+if(AF.set&&!sets.includes(AF.set))AF.set=0;
+const A=A0.filter(a=>(!AF.set||a.set===AF.set)&&(!AF.line||a.line===AF.line));
+const btn=(k,v,t,on)=>`<button class="sm ${on?'on':''}" data-af="${k}:${v}">${t}</button>`;
+let h=`<div class="card"><div class="row">${btn('set',0,'Match',!AF.set)}${sets.map(s=>btn('set',s,'Set '+s,AF.set===s)).join('')}</div><div class="row" style="margin-top:6px">${btn('line','Avant','Avant',AF.line==='Avant')}${btn('line','Arrière','Arrière',AF.line==='Arrière')}</div></div>`;
+if(!A.length){$('ana').innerHTML=h+'<div class="card mut">Aucune action pour ce choix.</div>';return}
+const T={};G.forEach(g=>T[g]={n:0,B:0,M:0,F:0,C:0,N:0});
+A.forEach(a=>{const t=T[a.g];if(t){t.n++;t[cat(a)]++}});
+const of=(g,f)=>A.filter(a=>a.g===g&&f(a)).length;
+const natt=T.Attaque.n,apt=of('Attaque',a=>a.r==='Point'),aft=of('Attaque',a=>a.r==='Faute');
+const eff=natt?(apt-aft)/natt:null;
+const ns=AF.set?1:(new Set(A.map(a=>a.set)).size||1);
+const bpt=of('Block',a=>a.r==='Point'),bout=of('Block',a=>a.r==='Faute');
+const bps=T.Block.n?bpt/ns:null;
+const ace=of('Service',a=>a.r==='Point'),sdg=of('Service',a=>a.r==='Jouable'),sch=of('Service',a=>a.ch);
+const sv=T.Service.n?(ace+sdg)/T.Service.n:null;
+const rpf=of('Réception',a=>a.r==='Point'),rdf=of('Réception',a=>a.r==='Difficile'||a.r==='Faute'),rch=of('Réception',a=>a.ch);
+const rc=T.Réception.n?rpf/T.Réception.n:null;
+const col=(v,lo,hi)=>v===null?'⚪':v>=hi?'🟢':v>=lo?'🟠':'🔴';
+const nch=A.filter(a=>a.ch).length;
+const pts=apt+bpt+ace;
+const err=A.filter(a=>a.ch||(a.g==='Attaque'&&a.r==='Faute')||(a.g==='Block'&&a.r==='Faute')).length;
+const solde=pts-err;
+const fo=[];if(eff!==null&&eff>=.25)fo.push('attaque ('+eff.toFixed(2)+')');if(bps!==null&&bps>=.5)fo.push('block ('+bps.toFixed(1)+' par set)');if(ace>0)fo.push('aces ('+ace+')');if(rc!==null&&rc>=.5)fo.push('réception ('+pc(rpf,T.Réception.n)+' parfaites)');
+const wk=[];if(nch){const mg=G.reduce((m,g)=>T[g].C>T[m].C?g:m,G[0]);wk.push(nch+' chier'+(nch>1?'s':'')+' (surtout '+mg.toLowerCase()+')')}
+if(eff!==null&&eff<.25)wk.push('efficacité d’attaque ('+eff.toFixed(2)+')');if(rc!==null&&rc<.3)wk.push('réception');
+h+=`<div class="card"><b>Résumé</b><ul><li>✅ Point fort : ${fo.join(', ')||'rien au-dessus des repères pour l’instant'}</li><li>⚠️ À travailler : ${wk.join(' ; ')||'rien de marquant'}</li></ul></div>`;
+h+=`<div class="card"><b>Bilan</b><ul><li><b>Solde : ${solde>0?'+':''}${solde}</b> <span class="mut">(${pts} points marqués − ${err} erreur${err>1?'s':''} : fautes d’attaque, block out, chiers)</span></li><li>${col(eff,.25,.35)} Efficacité d’attaque : ${eff===null?'–':eff.toFixed(3)}</li><li>${col(bps,.5,1)} Blocks gagnants par set : ${bps===null?'–':bps.toFixed(2)}</li><li>${pas(sv)} Service : ${sv===null?'–':pc(ace+sdg,T.Service.n)} aces ou dangereux <span class="mut">(${ace} ace${ace>1?'s':''}, ${sch} chier${sch>1?'s':''})</span></li><li>${pas(rc)} Réception : ${rc===null?'–':pc(rpf,T.Réception.n)} parfaites <span class="mut">(${rdf} difficile${rdf>1?'s':''}, ${rch} chier${rch>1?'s':''})</span></li></ul><p class="mut">Efficacité d’attaque = (points − fautes) ÷ attaques. Repères d’attaque et de block : indicatifs, surtout issus du volley américain. Seuils du service et de la réception : vert dès 50 %, orange dès 30 %, choisis par défaut.</p></div>`;
+h+=`<div class="card"><b>Par geste</b><div class="tw"><table><tr><th>Geste</th><th>Tot</th><th>Bon</th><th>Moy</th><th>Faible</th><th>Chier</th><th>%Bon</th><th>%Chier</th></tr>${G.map(g=>{const t=T[g];return `<tr><td>${g}</td><td>${t.n}</td><td>${t.B}</td><td>${t.M}</td><td>${t.F}</td><td>${t.C}</td><td>${pc(t.B,t.n)}</td><td>${pc(t.C,t.n)}</td></tr>`}).join('')}</table></div></div>`;
+const S=[['B','#34d399','Bon'],['M','#fbbf24','Moy'],['F','#f87171','Faible'],['C','#a855f7','Chier'],['N','#9ca3af','Sans catégorie']];
+h+=`<div class="card"><b>Répartition en %</b>${G.map(g=>{const t=T[g];if(!t.n)return `<div style="margin-top:10px"><b>${g}</b> (0)</div><div class="mut">–</div>`;return `<div style="margin-top:10px"><b>${g}</b> (${t.n})</div><div class="bar" style="display:flex">${S.map(s=>t[s[0]]?`<i style="width:${100*t[s[0]]/t.n}%;background:${s[1]}"></i>`:'').join('')}</div><div class="mut">${S.filter(s=>t[s[0]]).map(s=>`<span style="color:${s[1]}">●</span> ${s[2]} ${pc(t[s[0]],t.n)}`).join(' &nbsp; ')}</div>`}).join('')}</div>`;
+$('ana').innerHTML=h}
+document.body.addEventListener('click',e=>{const b=e.target.closest('button[data-af]');if(!b)return;const [k,v]=b.dataset.af.split(':');if(k==='set')AF.set=+v;else AF.line=AF.line===v?'':v;ana()});
+const csvq=s=>String(s).replace(/,/g,' ');
+function data(){$('exp').value=['Match,Set,Score nous,Score eux,Ligne,Geste,Résultat,Chier'].concat(M().actions.map(a=>[csvq(M().name),a.set,a.us,a.th,a.line,a.g,a.r,a.ch?'x':''].join(','))).join('\n')}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
+$('msel').onchange=e=>{S.cur=+e.target.value;save();ui()};
+$('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return;newMatch(n);$('mname').value='';cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false};ui()};
+document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.set){cs.set=+d.set;ui()}else if(d.s){const k=d.s.slice(0,2),v=d.s[2]==='+'?1:-1;cs[k]=Math.max(0,cs[k]+v);ui()}
+else if(d.g){cs.g=d.g;ui()}else if(d.r)commit(d.r)});
+$('lf').onclick=()=>{cs.line='Avant';ui()};$('lb').onclick=()=>{cs.line='Arrière';ui()};
+$('ch').onclick=()=>{cs.ch=!cs.ch;ui()};
+$('undo').onclick=()=>{M().actions.pop();save();ui()};
+$('cp').onclick=()=>{$('exp').select();try{document.execCommand('copy')}catch(e){}$('cp').textContent='Sélectionné : copie-le'};
+$('doimp').onclick=()=>{let n=0;$('imp').value.split('\n').forEach(l=>{const c=l.split(',').map(x=>x.trim());if(c.length<7||c[0]==='Match')return;if(!G.includes(c[5]))return;M().actions.push({set:+c[1]||1,us:+c[2]||0,th:+c[3]||0,line:c[4]==='Arrière'?'Arrière':'Avant',g:c[5],r:c[6],ch:c[7]==='x'});n++});save();ui();$('impmsg').textContent=n+' action(s) importée(s).'};
+let armed=false;$('del').onclick=()=>{if(!armed){armed=true;$('del').textContent='Confirmer la suppression';return}armed=false;$('del').textContent='Supprimer ce match';S.matches=S.matches.filter(m=>m.id!==S.cur);if(!S.matches.length)newMatch('Match 1');S.cur=S.matches[0].id;save();ui();tab(1)};
+load();ui();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+</script>
+</body>
+</html>
