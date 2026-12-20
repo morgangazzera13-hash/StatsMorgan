@@ -39,7 +39,7 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 </style>
 </head>
 <body>
-<div class="mut" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Morgan · n°10 · central · v12</div><h1>Stats volley</h1>
+<div class="mut" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Morgan · n°10 · central · v13</div><h1>Stats volley</h1>
 <div class="card"><select id="msel"></select>
 <div class="row" style="margin-top:8px"><input id="mname" placeholder="Nouveau match (ex. CCV – Mongermont)" style="flex:1"><button class="sm" id="mnew">Créer</button></div></div>
 <div class="tabs"><button id="t0" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button id="t1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Saisie</button><button id="t4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Vidéo</button><button id="t2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analyse</button><button id="t3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>Données</button></div>
@@ -57,7 +57,7 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 <div class="g2"><button id="lf" class="on">Ligne avant</button><button id="lb">Ligne arrière</button></div>
 <h2>1. Geste</h2><div class="g3" id="gestes"></div>
 <h2>2. Résultat</h2><div class="g3" id="res"></div>
-<button id="ch" style="width:100%;margin-top:8px">Chier (erreur importante) : non</button>
+<button id="ch" style="width:100%;margin-top:8px">Erreur directe : non</button>
 <button id="sv" class="hide" style="width:100%;margin-top:8px">Sauvetage : non</button>
 <p class="mut" id="hint">Choisis un geste, puis son résultat.</p>
 </div>
@@ -73,8 +73,8 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 <div class="row"><span class="mut">Vitesse</span><select id="prate" style="width:auto"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select><button class="sm on" id="pgo">Lancer l’analyse</button></div>
 <p class="mut" id="pinfo"></p>
 <div class="row"><label class="mut">Écart max (s) <input id="pgap" type="number" value="4" style="width:70px"></label><label class="mut">Frappes min <input id="pk" type="number" value="5" style="width:70px"></label><label class="mut">Seuil de frappe <input id="pth" type="number" step="0.5" value="3.5" style="width:70px"></label><label class="mut">Mouvement min <input id="pm" type="number" step="0.1" value="2" style="width:70px"></label></div><button class="sm" id="pre" style="margin-top:8px">Recalculer avec ces réglages</button></div>
-<div class="card"><b>Liste des coupes</b><p class="mut">Fichier resume_coupes.csv créé par le script, ou colle son contenu.</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" placeholder="debut_video_s,duree_s,frappes" style="margin-top:8px"></textarea></div>
-<div class="card"><b>Saisie pendant la vidéo</b><div class="row" style="margin:8px 0"><span class="mut">Set</span><span id="vset" class="row"></span><button class="sm" id="vl">Ligne avant</button></div><div class="g3" id="vg"></div><div class="row" id="vr" style="margin-top:8px"></div><div class="row" style="margin-top:8px"><button class="sm" id="vch">Chier : non</button><button class="sm hide" id="vsv">Sauvetage : non</button></div><b style="display:block;margin-top:10px">Dernières actions (touche pour revoir)</b><ul id="vlast"></ul></div>
+<div class="card"><b>Liste des coupes</b><p class="mut">Fierreur directe resume_coupes.csv créé par le script, ou colle son contenu.</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" placeholder="debut_video_s,duree_s,frappes" style="margin-top:8px"></textarea></div>
+<div class="card"><b>Saisie pendant la vidéo</b><div class="row" style="margin:8px 0"><span class="mut">Set</span><span id="vset" class="row"></span><button class="sm" id="vl">Ligne avant</button></div><div class="g3" id="vg"></div><div class="row" id="vr" style="margin-top:8px"></div><div class="row" style="margin-top:8px"><button class="sm" id="vch">Erreur directe : non</button><button class="sm hide" id="vsv">Sauvetage : non</button></div><b style="display:block;margin-top:10px">Dernières actions (touche pour revoir)</b><ul id="vlast"></ul></div>
 </section>
 <section id="p2" class="hide"><div id="ana"></div></section>
 
@@ -82,8 +82,13 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 <div class="card"><b>Partager ce match</b><p class="mut">Crée un lien avec toutes les actions de ce match, à envoyer par message.</p><input id="who" placeholder="Ton prénom (facultatif)"><div class="row" style="margin-top:8px"><button class="sm" id="lkmk">Créer le lien</button><button class="sm" id="lkcp">Copier</button><button class="sm" id="lksh">Partager</button></div><textarea id="lk" readonly style="margin-top:8px"></textarea></div>
 <div class="card"><b>Ouvrir un match reçu</b><p class="mut">Colle ici le lien reçu : le match s’ajoute et l’analyse s’affiche.</p><textarea id="lkin" placeholder="https://…#m=…"></textarea><button class="sm" id="lkgo" style="margin-top:6px">Ouvrir et analyser</button><p class="mut" id="lkmsg"></p></div>
 <div class="card"><b>Export CSV</b><p class="mut">Copie ce texte pour le coller dans Excel ou l’envoyer à ton ami.</p><textarea id="exp" readonly></textarea><button class="sm" id="cp" style="margin-top:6px">Copier</button></div>
-<div class="card"><b>Import CSV</b><p class="mut">Colle des lignes au même format : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Chier, Sauvetage, Temps.</p><textarea id="imp"></textarea><button class="sm" id="doimp" style="margin-top:6px">Importer dans ce match</button><p class="mut" id="impmsg"></p></div>
+<div class="card"><b>Import CSV</b><p class="mut">Colle des lignes au même format : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Erreur directe, Sauvetage, Temps.</p><textarea id="imp"></textarea><button class="sm" id="doimp" style="margin-top:6px">Importer dans ce match</button><p class="mut" id="impmsg"></p></div>
 <div class="card"><b>Vidéo du match</b><p class="mut">1. Filme set par set en 1080p. 2. Copie les vidéos sur ton PC. 3. Lance resume_volley.py pour ne garder que les échanges. 4. Regarde le résumé et remplis la saisie.</p></div>
+<div class="card"><b>Sauvegarde complète</b>
+<p class="mut">Exporte tes matchs et leurs actions dans un fichier JSON. Les vidéos sont conservées séparément sur cet appareil.</p>
+<div class="row"><button class="sm" id="backupout">Exporter la sauvegarde</button><button class="sm" id="backupinbtn">Importer une sauvegarde</button></div>
+<input type="file" id="backupin" accept=".json,application/json" class="hide">
+<p class="mut" id="backupmsg" aria-live="polite"></p></div>
 <div class="card"><button class="sm fa" id="del">Supprimer ce match</button></div>
 </section>
 
@@ -91,19 +96,46 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 const G=['Service','Attaque','Block','Réception','Défense','Relais'];
 let S={matches:[],cur:null},cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false};
 const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DB_NAME='stats-morgan-media-v13', DB_STORE='videos';
+let mediaDB=null, videoLoadToken=0;
+function openMediaDB(){return new Promise((resolve,reject)=>{
+ if(!('indexedDB' in window)){reject(new Error('IndexedDB indisponible'));return}
+ const q=indexedDB.open(DB_NAME,1);
+ q.onupgradeneeded=()=>{const db=q.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE)};
+ q.onsuccess=()=>{mediaDB=q.result;resolve(mediaDB)};
+ q.onerror=()=>reject(q.error||new Error('Ouverture impossible'));
+})}
+async function putVideo(id,blob){const db=await openMediaDB();return new Promise((resolve,reject)=>{
+ const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).put(blob,String(id));
+ tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error('Écriture impossible'));tx.onabort=()=>reject(tx.error||new Error('Écriture annulée'));
+})}
+async function getVideo(id){const db=await openMediaDB();return new Promise((resolve,reject)=>{
+ const tx=db.transaction(DB_STORE,'readonly'),q=tx.objectStore(DB_STORE).get(String(id));
+ q.onsuccess=()=>resolve(q.result||null);q.onerror=()=>reject(q.error||new Error('Lecture impossible'));
+})}
+async function removeVideo(id){const db=await openMediaDB();return new Promise((resolve,reject)=>{
+ const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete(String(id));
+ tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error('Suppression impossible'));
+})}
+function attachVideo(blob){if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(blob);vid.src=vurl;vid.load();vinfo()}
+async function restoreVideoForMatch(){const token=++videoLoadToken;vid.pause();if(vurl){URL.revokeObjectURL(vurl);vurl=null}vid.removeAttribute('src');vid.load();vinfo();
+ try{const blob=await getVideo(M().id);if(token!==videoLoadToken)return;if(blob){attachVideo(blob);$('vinfo').textContent='Vidéo sauvegardée sur cet appareil · '+$('vinfo').textContent}}
+ catch(e){if(token===videoLoadToken)$('vinfo').textContent='Stockage vidéo indisponible sur cet appareil. Tu peux sélectionner à nouveau le fichier.'}
+}
 function load(){try{const v=localStorage.getItem('vb10');if(v)S=JSON.parse(v)}catch(e){}if(!S.matches.length)newMatch('Match 1')}
 function save(){try{localStorage.setItem('vb10',JSON.stringify(S))}catch(e){}}
 function newMatch(n){const m={id:Date.now(),name:n,actions:[]};S.matches.push(m);S.cur=m.id;save()}
 const M=()=>S.matches.find(m=>m.id===S.cur)||S.matches[0];
 function tab(n){[0,1,2,3,4].forEach(i=>{$('p'+i).classList.toggle('hide',i!==n);$('t'+i).classList.toggle('on',i===n)});if(n!==4)vid.pause();if(n===0)home();if(n===4){rvid();vinfo()}if(n===2)ana();if(n===3)data()}
-function head(){$('msel').innerHTML=S.matches.map(m=>`<option value="${m.id}" ${m.id===S.cur?'selected':''}>${m.name} (${m.actions.length})</option>`).join('')}
+function head(){$('msel').innerHTML=S.matches.map(m=>`<option value="${m.id}" ${m.id===S.cur?'selected':''}>${esc(m.name)} (${m.actions.length})</option>`).join('')}
 function ui(){head();rres();home();rvid();$('us').textContent=cs.us;$('th').textContent=cs.th;
 $('sets').innerHTML=[1,2,3,4,5].map(n=>`<button class="sm ${cs.set===n?'on':''}" data-set="${n}">${n}</button>`).join('');
 $('lf').classList.toggle('on',cs.line==='Avant');$('lb').classList.toggle('on',cs.line==='Arrière');
 $('gestes').innerHTML=G.map(g=>`<button class="${cs.g===g?'on':''}" data-g="${g}">${g}</button>`).join('');
-$('ch').textContent='Chier (erreur importante) : '+(cs.ch?'oui':'non');$('sv').classList.toggle('hide',cs.g!=='Défense');$('sv').textContent='Sauvetage : '+(cs.sv?'oui':'non');$('sv').classList.toggle('on',!!cs.sv);$('ch').classList.toggle('on',cs.ch);
+$('ch').textContent='Erreur directe : '+(cs.ch?'oui':'non');$('sv').classList.toggle('hide',cs.g!=='Défense');$('sv').textContent='Sauvetage : '+(cs.sv?'oui':'non');$('sv').classList.toggle('on',!!cs.sv);$('ch').classList.toggle('on',cs.ch);
 $('hint').textContent=cs.g?'Geste : '+cs.g+'. Choisis le résultat.'+(cs.g==='Attaque'?' Point = attaque gagnante.':cs.g==='Block'?' Choisis ce qui s’est passé au block.':''):'Choisis un geste, puis son résultat.';
-$('last').innerHTML=M().actions.slice(-6).reverse().map(a=>`<li>Set ${a.set} · ${a.us}-${a.th} · ${a.line} · <b>${a.g}</b> · ${lab(a)}${a.ch?' · chier':''}${a.sv?' · sauvetage':''}</li>`).join('')||'<li class="mut">Aucune action</li>'}
+$('last').innerHTML=M().actions.slice(-6).reverse().map(a=>`<li>Set ${a.set} · ${a.us}-${a.th} · ${a.line} · <b>${a.g}</b> · ${lab(a)}${a.ch?' · erreur directe':''}${a.sv?' · sauvetage':''}</li>`).join('')||'<li class="mut">Aucune action</li>'}
 const LB={Point:'Block gagnant',Jouable:'Touché',Faute:'Block out',Aucun:'Sans touche'};
 const BT={Service:[['Point','Ace','pt'],['Jouable','Dangereux','jo'],['Simple','Simple','fa'],['Faute','Faute','fa']],Block:[['Point','Block gagnant','pt'],['Jouable','Touché','jo'],['Faute','Block out','fa'],['Aucun','Sans touche','']],Réception:[['Point','Parfaite','pt'],['Jouable','Jouable','jo'],['Difficile','Difficile','fa'],['Faute','Ratée','fa']]};
 BT.Défense=BT.Réception;BT.Relais=BT.Réception;BT.Attaque=[['Point','Point','pt'],['Dangereuse','Dangereuse','jo'],['Simple','Simple','si'],['Faute','Faute','fa']];
@@ -117,7 +149,7 @@ function tbl(o){return `<div class="tw"><table><tr><th>Geste</th><th>Tot</th><th
 function home(){const A=M().actions,o=cnt(A),ns=new Set(A.map(a=>a.set)).size||1;
 const pts=o.Attaque.Point+o.Block.Point+o.Service.Point;
 const k=[[A.length?pts:'–','points marqués'],[o.Block.n?(o.Block.Point/ns).toFixed(1).replace('.',','):'–','blocks gagnants par set'],[o.Attaque.n?pc(o.Attaque.Faute,o.Attaque.n):'–','fautes d’attaque']];
-$('home').innerHTML=`<div class="card"><div class="mut" style="font-size:12px">Match en cours</div><div style="font-size:20px;font-weight:600;margin-top:4px">${M().name}</div><div class="mut" style="font-size:14px;margin-top:2px">${A.length} action${A.length>1?'s':''} saisie${A.length>1?'s':''}</div></div><div style="margin:6px 0 14px">${k.map(x=>`<div class="kr"><span class="mut">${x[1]}</span><b>${x[0]}</b></div>`).join('')}</div><button class="on" data-go="1" style="width:100%;height:52px;font-size:16px;font-weight:600">Reprendre la saisie</button><button data-go="new" style="width:100%;height:48px;margin-top:10px">Nouveau match</button>`}
+$('home').innerHTML=`<div class="card"><div class="mut" style="font-size:12px">Match en cours</div><div style="font-size:20px;font-weight:600;margin-top:4px">${esc(M().name)}</div><div class="mut" style="font-size:14px;margin-top:2px">${A.length} action${A.length>1?'s':''} saisie${A.length>1?'s':''}</div></div><div style="margin:6px 0 14px">${k.map(x=>`<div class="kr"><span class="mut">${x[1]}</span><b>${x[0]}</b></div>`).join('')}</div><button class="on" data-go="1" style="width:100%;height:52px;font-size:16px;font-weight:600">Reprendre la saisie</button><button data-go="new" style="width:100%;height:48px;margin-top:10px">Nouveau match</button>`}
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='new'){$('mname').focus()}else tab(+b.dataset.go)});
 function svSc(){const m=M();m.sc=m.sc||{};m.sc[cs.set]=[cs.us,cs.th];save()}
 function ldSc(){const x=(M().sc||{})[cs.set]||[0,0];cs.us=x[0];cs.th=x[1]}
@@ -129,7 +161,7 @@ const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';
 async function pipe(S2,u){const w=S2.writable.getWriter();w.write(u);w.close();return new Uint8Array(await new Response(S2.readable).arrayBuffer())}
 async function mkLink(w){const t=pack(M(),w),u=new TextEncoder().encode(t);let c;try{c='g.'+b64(await pipe(new CompressionStream('gzip'),u))}catch(e){c='p.'+b64(u)}return location.href.split('#')[0]+'#m='+c}
 async function fromLink(s){const i=s.indexOf('#m=');if(i<0)throw 0;const c=s.slice(i+3).trim(),u=unb64(c.slice(2));const t=c[0]==='g'?new TextDecoder().decode(await pipe(new DecompressionStream('gzip'),u)):new TextDecoder().decode(u);return unpack(t)}
-async function addImp(o){const id=Date.now();S.matches.push({id,name:(o.w?o.w+' – ':'')+o.name+' (reçu)',actions:o.actions,sc:{}});S.cur=id;cs.set=1;ldSc();save();ui();tab(2)}
+async function addImp(o){const id=Date.now();S.matches.push({id,name:(o.w?o.w+' – ':'')+o.name+' (reçu)',actions:o.actions,sc:{}});S.cur=id;cs.set=1;ldSc();save();ui();tab(2);restoreVideoForMatch()}
 function checkHash(){if(location.hash.indexOf('#m=')===0){fromLink(location.href).then(addImp).then(()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}).catch(()=>{})}}
 $('lkmk').onclick=async()=>{$('lk').value='…';try{$('lk').value=await mkLink($('who').value.trim())}catch(e){$('lk').value='Impossible de créer le lien.'}};
 $('lkcp').onclick=()=>{$('lk').select();try{document.execCommand('copy')}catch(e){}};
@@ -147,12 +179,15 @@ function goSeg(i){if(!VS.segs.length)return;VS.i=Math.max(0,Math.min(VS.segs.len
 function rvid(){const L=BT[cs.g]||[['Point','Point','pt'],['Jouable','Jouable','jo'],['Faute','Faute','fa']];
 $('vg').innerHTML=G.map(g=>`<button class="sm ${cs.g===g?'on':''}" data-g="${g}">${g}</button>`).join('');
 $('vr').innerHTML=cs.g?L.map(b=>`<button class="sm ${b[2]}" data-r="${b[0]}">${b[1]}</button>`).join(''):'<span class="mut">Choisis d’abord un geste.</span>';
-$('vch').classList.toggle('on',!!cs.ch);$('vch').textContent='Chier : '+(cs.ch?'oui':'non');
+$('vch').classList.toggle('on',!!cs.ch);$('vch').textContent='Erreur directe : '+(cs.ch?'oui':'non');
 $('vsv').classList.toggle('hide',cs.g!=='Défense');$('vsv').textContent='Sauvetage : '+(cs.sv?'oui':'non');$('vsv').classList.toggle('on',!!cs.sv);
 $('vset').innerHTML=[1,2,3,4,5].map(n=>`<button class="sm ${cs.set===n?'on':''}" data-set="${n}">${n}</button>`).join('');
 $('vl').textContent='Ligne '+cs.line.toLowerCase();
 $('vlast').innerHTML=M().actions.filter(a=>a.t!=null).slice(-5).reverse().map(a=>`<li data-seek="${a.t}">${fmt(a.t)} · <b>${a.g}</b> · ${lab(a)}</li>`).join('')||'<li class="mut">Aucune action avec temps</li>'}
-$('vfile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(f);vid.src=vurl;vinfo()};
+$('vfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;videoLoadToken++;attachVideo(f);$('vinfo').textContent='Vidéo chargée. Sauvegarde sur cet appareil…';
+ try{await putVideo(M().id,f);$('vinfo').textContent='Vidéo sauvegardée sur cet appareil. '+(f.size/1024/1024).toFixed(1)+' Mo.'}
+ catch(err){$('vinfo').textContent='Vidéo chargée pour cette session, mais sauvegarde impossible (stockage ou quota iPhone). Garde le fichier original.'}
+};
 $('vcsv').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('vcuts').value=r.result;parseCuts()};r.readAsText(f)};
 $('vcuts').oninput=parseCuts;
 $('vsum').onclick=()=>{if(!VS.segs.length){VS.on=false;vinfo();return}VS.on=!VS.on;if(VS.on){const i=VS.segs.findIndex(s=>s.e>vid.currentTime);goSeg(i<0?0:i);pl()}vinfo()};
@@ -222,20 +257,20 @@ const pts=apt+bpt+ace;
 const err=A.filter(a=>isCh(a)||(a.g==='Attaque'&&a.r==='Faute')||(a.g==='Block'&&a.r==='Faute')).length;
 const solde=pts-err;
 const fo=[];if(eff!==null&&eff>=.25)fo.push('attaque ('+eff.toFixed(2)+')');if(bps!==null&&bps>=.5)fo.push('block ('+bps.toFixed(1)+' par set)');if(ace>0)fo.push('aces ('+ace+')');if(rc!==null&&rc>=.5)fo.push('réception ('+pc(rpf,T.Réception.n)+' parfaites)');
-const wk=[];if(nch){const mg=G.reduce((m,g)=>T[g].C>T[m].C?g:m,G[0]);wk.push(nch+' chier'+(nch>1?'s':'')+' (surtout '+mg.toLowerCase()+')')}
+const wk=[];if(nch){const mg=G.reduce((m,g)=>T[g].C>T[m].C?g:m,G[0]);wk.push(nch+' erreur directe'+(nch>1?'s':'')+' (surtout '+mg.toLowerCase()+')')}
 if(eff!==null&&eff<.25)wk.push('efficacité d’attaque ('+eff.toFixed(2)+')');if(rc!==null&&rc<.3)wk.push('réception');
 h+=`<div class="card"><b>Résumé</b><ul><li>✅ Point fort : ${fo.join(', ')||'rien au-dessus des repères pour l’instant'}</li><li>⚠️ À travailler : ${wk.join(' ; ')||'rien de marquant'}</li></ul></div>`;
-h+=`<div class="card"><b>Bilan</b><ul><li><b>Solde : ${solde>0?'+':''}${solde}</b> <span class="mut">(${pts} points marqués − ${err} erreur${err>1?'s':''} : fautes d’attaque, block out, chiers)</span></li><li>${col(eff,.25,.35)} Efficacité d’attaque : ${eff===null?'–':eff.toFixed(3)}</li><li>${col(bps,.5,1)} Blocks gagnants par set : ${bps===null?'–':bps.toFixed(2)}</li><li>${pas(sv)} Service : ${sv===null?'–':pc(ace+sdg,T.Service.n)} aces ou dangereux <span class="mut">(${ace} ace${ace>1?'s':''}, ${sch} chier${sch>1?'s':''})</span></li><li>${pas(rc)} Réception : ${rc===null?'–':pc(rpf,T.Réception.n)} parfaites <span class="mut">(${rdf} difficile${rdf>1?'s':''}, ${rch} chier${rch>1?'s':''})</span></li><li>Sauvetages (défenses) : ${nsv}</li></ul><p class="mut">Efficacité d’attaque = (points − fautes) ÷ attaques. Repères d’attaque et de block : indicatifs, surtout issus du volley américain. Seuils du service et de la réception : vert dès 50 %, orange dès 30 %, choisis par défaut.</p></div>`;
-h+=`<div class="card"><b>Par geste</b><div class="tw"><table><tr><th>Geste</th><th>Tot</th><th>Bon</th><th>Moy</th><th>Faible</th><th>Chier</th><th>%Bon</th><th>%Chier</th></tr>${G.map(g=>{const t=T[g];return `<tr><td>${g}</td><td>${t.n}</td><td>${t.B}</td><td>${t.M}</td><td>${t.F}</td><td>${t.C}</td><td>${pc(t.B,t.n)}</td><td>${pc(t.C,t.n)}</td></tr>`}).join('')}</table></div></div>`;
-const S=[['B','#34d399','Bon'],['M','#fbbf24','Moy'],['F','#f87171','Faible'],['C','#a855f7','Chier'],['N','#9ca3af','Sans catégorie']];
+h+=`<div class="card"><b>Bilan</b><ul><li><b>Solde : ${solde>0?'+':''}${solde}</b> <span class="mut">(${pts} points marqués − ${err} erreur${err>1?'s':''} : fautes d’attaque, block out, erreur directes)</span></li><li>${col(eff,.25,.35)} Efficacité d’attaque : ${eff===null?'–':eff.toFixed(3)}</li><li>${col(bps,.5,1)} Blocks gagnants par set : ${bps===null?'–':bps.toFixed(2)}</li><li>${pas(sv)} Service : ${sv===null?'–':pc(ace+sdg,T.Service.n)} aces ou dangereux <span class="mut">(${ace} ace${ace>1?'s':''}, ${sch} erreur directe${sch>1?'s':''})</span></li><li>${pas(rc)} Réception : ${rc===null?'–':pc(rpf,T.Réception.n)} parfaites <span class="mut">(${rdf} difficile${rdf>1?'s':''}, ${rch} erreur directe${rch>1?'s':''})</span></li><li>Sauvetages (défenses) : ${nsv}</li></ul><p class="mut">Efficacité d’attaque = (points − fautes) ÷ attaques. Repères d’attaque et de block : indicatifs, surtout issus du volley américain. Seuils du service et de la réception : vert dès 50 %, orange dès 30 %, choisis par défaut.</p></div>`;
+h+=`<div class="card"><b>Par geste</b><div class="tw"><table><tr><th>Geste</th><th>Tot</th><th>Bon</th><th>Moy</th><th>Faible</th><th>Erreur directe</th><th>%Bon</th><th>%Erreur directe</th></tr>${G.map(g=>{const t=T[g];return `<tr><td>${g}</td><td>${t.n}</td><td>${t.B}</td><td>${t.M}</td><td>${t.F}</td><td>${t.C}</td><td>${pc(t.B,t.n)}</td><td>${pc(t.C,t.n)}</td></tr>`}).join('')}</table></div></div>`;
+const S=[['B','#34d399','Bon'],['M','#fbbf24','Moy'],['F','#f87171','Faible'],['C','#a855f7','Erreur directe'],['N','#9ca3af','Sans catégorie']];
 h+=`<div class="card"><b>Répartition en %</b>${G.map(g=>{const t=T[g];if(!t.n)return `<div style="margin-top:10px"><b>${g}</b> (0)</div><div class="mut">–</div>`;return `<div style="margin-top:10px"><b>${g}</b> (${t.n})</div><div class="bar" style="display:flex">${S.map(s=>t[s[0]]?`<i style="width:${100*t[s[0]]/t.n}%;background:${s[1]}"></i>`:'').join('')}</div><div class="mut">${S.filter(s=>t[s[0]]).map(s=>`<span style="color:${s[1]}">●</span> ${s[2]} ${pc(t[s[0]],t.n)}`).join(' &nbsp; ')}</div>`}).join('')}</div>`;
 $('ana').innerHTML=h}
 document.body.addEventListener('click',e=>{const b=e.target.closest('button[data-af]');if(!b)return;const [k,v]=b.dataset.af.split(':');if(k==='set')AF.set=+v;else AF.line=AF.line===v?'':v;ana()});
 const csvq=s=>String(s).replace(/,/g,' ');
-function data(){$('exp').value=['Match,Set,Score nous,Score eux,Ligne,Geste,Résultat,Chier,Sauvetage,Temps'].concat(M().actions.map(a=>[csvq(M().name),a.set,a.us,a.th,a.line,a.g,a.r,a.ch?'x':'',a.sv?'x':'',a.t==null?'':a.t].join(','))).join('\n')}
+function data(){$('exp').value=['Match,Set,Score nous,Score eux,Ligne,Geste,Résultat,Erreur directe,Sauvetage,Temps'].concat(M().actions.map(a=>[csvq(M().name),a.set,a.us,a.th,a.line,a.g,a.r,a.ch?'x':'',a.sv?'x':'',a.t==null?'':a.t].join(','))).join('\n')}
 $('t0').onclick=()=>tab(0);$('t4').onclick=()=>tab(4);$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
-$('msel').onchange=e=>{S.cur=+e.target.value;cs.set=1;ldSc();lcuts();save();ui()};
-$('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return;newMatch(n);$('mname').value='';cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false};ui()};
+$('msel').onchange=e=>{S.cur=+e.target.value;cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();save();ui();restoreVideoForMatch()};
+$('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return;newMatch(n);$('mname').value='';cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ui();restoreVideoForMatch()};
 document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.set){cs.set=+d.set;ldSc();ui()}else if(d.s){const k=d.s.slice(0,2),v=d.s[2]==='+'?1:-1;cs[k]=Math.max(0,cs[k]+v);svSc();ui()}
 else if(d.g){cs.g=d.g;cs.t=VT();ui()}else if(d.r)commit(d.r)});
@@ -244,8 +279,33 @@ $('ch').onclick=()=>{cs.ch=!cs.ch;ui()};$('sv').onclick=()=>{cs.sv=!cs.sv;ui()};
 $('undo').onclick=()=>{M().actions.pop();save();ui()};
 $('cp').onclick=()=>{$('exp').select();try{document.execCommand('copy')}catch(e){}$('cp').textContent='Sélectionné : copie-le'};
 $('doimp').onclick=()=>{let n=0;$('imp').value.split('\n').forEach(l=>{const c=l.split(',').map(x=>x.trim());if(c.length<7||c[0]==='Match')return;if(!G.includes(c[5]))return;M().actions.push({set:+c[1]||1,us:+c[2]||0,th:+c[3]||0,line:c[4]==='Arrière'?'Arrière':'Avant',g:c[5],r:c[6],ch:c[7]==='x',sv:c[8]==='x',t:c[9]?+c[9]:undefined});n++});save();ui();$('impmsg').textContent=n+' action(s) importée(s).'};
-let armed=false;$('del').onclick=()=>{if(!armed){armed=true;$('del').textContent='Confirmer la suppression';return}armed=false;$('del').textContent='Supprimer ce match';S.matches=S.matches.filter(m=>m.id!==S.cur);if(!S.matches.length)newMatch('Match 1');S.cur=S.matches[0].id;save();ui();tab(1)};
-load();ldSc();lcuts();ui();tab(0);checkHash();
+let armed=false;$('backupout').onclick=()=>{
+ const payload={format:'stats-morgan-backup',version:1,exportedAt:new Date().toISOString(),data:S};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='stats-morgan-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('backupmsg').textContent='Sauvegarde téléchargée. Conserve ce fichier en lieu sûr.';
+};
+$('backupinbtn').onclick=()=>$('backupin').click();
+$('backupin').onchange=e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{
+  try{
+   const p=JSON.parse(r.result),d=p&&p.data;
+   if(p.format!=='stats-morgan-backup'||!d||!Array.isArray(d.matches)||!d.matches.every(m=>m&&Number.isFinite(+m.id)&&typeof m.name==='string'&&Array.isArray(m.actions)))throw new Error('format');
+   if(!confirm('Importer cette sauvegarde ? Les matchs actuellement présents seront remplacés.'))return;
+   S={matches:d.matches,cur:d.cur};if(!S.matches.length)newMatch('Match 1');
+   if(!S.matches.some(m=>m.id===S.cur))S.cur=S.matches[0].id;
+   save();cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();ui();restoreVideoForMatch();
+   $('backupmsg').textContent='Sauvegarde importée. Les vidéos devront être resélectionnées si elles ne sont pas déjà stockées sur cet appareil.';
+  }catch(err){$('backupmsg').textContent='Fichier invalide ou incompatible. Aucun match n’a été modifié.'}
+ };
+ r.onerror=()=>{$('backupmsg').textContent='Lecture du fichier impossible.'};r.readAsText(f);
+ e.target.value='';
+};
+$('del').onclick=()=>{if(!armed){armed=true;$('del').textContent='Confirmer la suppression';return}armed=false;$('del').textContent='Supprimer ce match';const removedId=S.cur;S.matches=S.matches.filter(m=>m.id!==removedId);removeVideo(removedId).catch(()=>{});if(!S.matches.length)newMatch('Match 1');S.cur=S.matches[0].id;cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();save();ui();tab(1);restoreVideoForMatch()};
+load();ldSc();lcuts();ui();tab(0);restoreVideoForMatch();checkHash();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
