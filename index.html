@@ -39,7 +39,7 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 </style>
 </head>
 <body>
-<div class="mut" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Morgan · n°10 · central · v13</div><h1>Stats volley</h1>
+<div class="mut" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Morgan · n°10 · central · v14</div><h1>Stats volley</h1>
 <div class="card"><select id="msel"></select>
 <div class="row" style="margin-top:8px"><input id="mname" placeholder="Nouveau match (ex. CCV – Mongermont)" style="flex:1"><button class="sm" id="mnew">Créer</button></div></div>
 <div class="tabs"><button id="t0" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button id="t1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Saisie</button><button id="t4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Vidéo</button><button id="t2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analyse</button><button id="t3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>Données</button></div>
@@ -69,11 +69,11 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 <div class="row" style="margin-top:8px"><input type="file" id="vfile" accept="video/*"></div>
 <div class="row" style="margin-top:8px"><button class="sm" id="vsum">Lecture résumé : non</button><button class="sm" id="vprev">◀ Échange</button><button class="sm" id="vnext">Échange ▶</button><button class="sm" id="vrate">1×</button><button class="sm" id="vb5">−5 s</button><button class="sm" id="vf5">+5 s</button></div>
 <p class="mut" id="vinfo">Choisis la vidéo du match.</p></div>
-<div class="card"><b>Analyse automatique (bêta)</b><p class="mut">L’application regarde la vidéo à vitesse rapide et repère les échanges. Garde l’écran allumé et l’application ouverte pendant l’analyse.</p>
+<div class="card"><b>Détection assistée des échanges · v14</b><p class="mut">L’analyse croise les impacts audio et l’activité visuelle. Elle ne suit pas encore le ballon individuellement : vérifie la timeline et corrige les coupes avant de considérer le résumé comme définitif.</p>
 <div class="row"><span class="mut">Vitesse</span><select id="prate" style="width:auto"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select><button class="sm on" id="pgo">Lancer l’analyse</button></div>
-<p class="mut" id="pinfo"></p>
-<div class="row"><label class="mut">Écart max (s) <input id="pgap" type="number" value="4" style="width:70px"></label><label class="mut">Frappes min <input id="pk" type="number" value="5" style="width:70px"></label><label class="mut">Seuil de frappe <input id="pth" type="number" step="0.5" value="3.5" style="width:70px"></label><label class="mut">Mouvement min <input id="pm" type="number" step="0.1" value="2" style="width:70px"></label></div><button class="sm" id="pre" style="margin-top:8px">Recalculer avec ces réglages</button></div>
-<div class="card"><b>Liste des coupes</b><p class="mut">Fierreur directe resume_coupes.csv créé par le script, ou colle son contenu.</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" placeholder="debut_video_s,duree_s,frappes" style="margin-top:8px"></textarea></div>
+<p class="mut" id="pinfo" aria-live="polite"></p><div id="vsummary" class="mut"></div><button class="sm" id="vvalidate" style="margin-top:8px">Valider les échanges</button><p class="mut" id="vvalidmsg" aria-live="polite"></p>
+<div class="row"><label class="mut">Écart max (s) <input id="pgap" type="number" value="2.8" step="0.2" style="width:70px"></label><label class="mut">Frappes min <input id="pk" type="number" value="2" style="width:70px"></label><label class="mut">Seuil de frappe <input id="pth" type="number" step="0.5" value="3.5" style="width:70px"></label><label class="mut">Mouvement min <input id="pm" type="number" step="0.1" value="1.2" style="width:70px"></label></div><button class="sm" id="pre" style="margin-top:8px">Recalculer avec ces réglages</button></div>
+<div class="card"><b>Liste des échanges détectés</b><p class="mut">Tu peux corriger les horaires directement dans le CSV. Les corrections sont sauvegardées avec ce match.</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" placeholder="debut_video_s,duree_s,frappes" style="margin-top:8px"></textarea></div>
 <div class="card"><b>Saisie pendant la vidéo</b><div class="row" style="margin:8px 0"><span class="mut">Set</span><span id="vset" class="row"></span><button class="sm" id="vl">Ligne avant</button></div><div class="g3" id="vg"></div><div class="row" id="vr" style="margin-top:8px"></div><div class="row" style="margin-top:8px"><button class="sm" id="vch">Erreur directe : non</button><button class="sm hide" id="vsv">Sauvetage : non</button></div><b style="display:block;margin-top:10px">Dernières actions (touche pour revoir)</b><ul id="vlast"></ul></div>
 </section>
 <section id="p2" class="hide"><div id="ana"></div></section>
@@ -83,7 +83,7 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 <div class="card"><b>Ouvrir un match reçu</b><p class="mut">Colle ici le lien reçu : le match s’ajoute et l’analyse s’affiche.</p><textarea id="lkin" placeholder="https://…#m=…"></textarea><button class="sm" id="lkgo" style="margin-top:6px">Ouvrir et analyser</button><p class="mut" id="lkmsg"></p></div>
 <div class="card"><b>Export CSV</b><p class="mut">Copie ce texte pour le coller dans Excel ou l’envoyer à ton ami.</p><textarea id="exp" readonly></textarea><button class="sm" id="cp" style="margin-top:6px">Copier</button></div>
 <div class="card"><b>Import CSV</b><p class="mut">Colle des lignes au même format : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Erreur directe, Sauvetage, Temps.</p><textarea id="imp"></textarea><button class="sm" id="doimp" style="margin-top:6px">Importer dans ce match</button><p class="mut" id="impmsg"></p></div>
-<div class="card"><b>Vidéo du match</b><p class="mut">1. Filme set par set en 1080p. 2. Copie les vidéos sur ton PC. 3. Lance resume_volley.py pour ne garder que les échanges. 4. Regarde le résumé et remplis la saisie.</p></div>
+<div class="card"><b>Vidéo du match</b><p class="mut">Filme avec le terrain entier visible si possible. Charge la vidéo, lance la détection, puis vérifie chaque échange dans la timeline avant de lire le résumé.</p></div>
 <div class="card"><b>Sauvegarde complète</b>
 <p class="mut">Exporte tes matchs et leurs actions dans un fichier JSON. Les vidéos sont conservées séparément sur cet appareil.</p>
 <div class="row"><button class="sm" id="backupout">Exporter la sauvegarde</button><button class="sm" id="backupinbtn">Importer une sauvegarde</button></div>
@@ -173,7 +173,8 @@ const VT=()=>$('p4').classList.contains('hide')||!vid.getAttribute('src')?undefi
 const pl=()=>{const p=vid.play();if(p&&p.catch)p.catch(()=>{})};
 function vinfo(){$('vsum').textContent='Lecture résumé : '+(VS.on?'oui':'non');$('vsum').classList.toggle('on',VS.on);
 $('vinfo').textContent=VS.segs.length?('Échange '+(VS.i+1)+'/'+VS.segs.length+' · '+fmt(VS.segs[VS.i].s)+' · total '+fmt(VS.segs.reduce((s,x)=>s+x.e-x.s,0))+' de jeu'+(vid.duration&&VS.segs[VS.segs.length-1].e>vid.duration+5?' · ATTENTION : cette liste dépasse la durée de la vidéo, ce n’est sans doute pas la bonne liste.':'')):(vid.getAttribute('src')?'Charge la liste des coupes pour le mode résumé.':'Choisis la vidéo du match.')}
-function parseCuts(){VS.segs=$('vcuts').value.split('\n').map(l=>l.split(',').map(Number)).filter(c=>c.length>=2&&isFinite(c[0])&&isFinite(c[1])&&c[1]>0).map(c=>({s:c[0],e:c[0]+c[1]}));M().cuts=$('vcuts').value;save();VS.i=Math.min(VS.i,Math.max(0,VS.segs.length-1));vinfo()}
+function parseCuts(){VS.segs=$('vcuts').value.split('\n').map(l=>l.split(',').map(Number)).filter(c=>c.length>=2&&isFinite(c[0])&&isFinite(c[1])&&c[1]>0).map(c=>({s:c[0],e:c[0]+c[1],hits:c[2]||0,confidence:c[3]||0}));M().cuts=$('vcuts').value;save();VS.i=Math.min(VS.i,Math.max(0,VS.segs.length-1));vinfo();renderVideoSummary()}
+function renderVideoSummary(){const el=$('vsummary');if(!el)return;const d=vid.duration||M().raw?.d||0;if(!VS.segs.length){el.innerHTML='<p class=mut>Aucun échange dans la liste. Lance une analyse ou importe un CSV.</p>';return}const total=VS.segs.reduce((a,x)=>a+x.e-x.s,0);$('vvalidmsg').textContent=M().cutsValidated?'Résumé validé pour ce match.':'Résumé à vérifier : écoute les séquences puis valide-les.';$('vvalidate').textContent=M().cutsValidated?'Échanges validés ✓':'Valider les échanges';const bars=VS.segs.map((x,i)=>{const left=d?x.s/d*100:0,width=d?Math.max(.5,(x.e-x.s)/d*100):0;return `<button class="sm" data-cut="${i}" style="position:absolute;left:${left}%;width:${Math.min(width,100-left)}%;height:24px;min-height:24px;padding:0;border-radius:3px;background:#1f8a4c;border:0" aria-label="Lire échange ${i+1}"></button>`}).join('');el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;margin:8px 0"><b>${VS.segs.length} échanges</b><span>${fmt(total)} de jeu ${d?'sur '+fmt(d):''}</span></div><div style="height:28px;position:relative;background:#e4e2da;border-radius:4px;overflow:hidden">${bars}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${VS.segs.map((x,i)=>`<button class="sm" data-cut="${i}">${i+1} · ${fmt(x.s)}–${fmt(x.e)}${x.confidence?' · '+x.confidence+'%':''}</button>`).join('')}</div><p class="mut">Vert = séquence conservée. Touchez une séquence pour la revoir. Pour ajuster précisément les bornes, modifiez le CSV ci-dessous.</p>`}
 function lcuts(){$('vcuts').value=M().cuts||'';VS.segs=[];VS.i=0;VS.on=false;parseCuts()}
 function goSeg(i){if(!VS.segs.length)return;VS.i=Math.max(0,Math.min(VS.segs.length-1,i));vid.currentTime=VS.segs[VS.i].s;vinfo()}
 function rvid(){const L=BT[cs.g]||[['Point','Point','pt'],['Jouable','Jouable','jo'],['Faute','Faute','fa']];
@@ -189,7 +190,8 @@ $('vfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;videoLoadTo
  catch(err){$('vinfo').textContent='Vidéo chargée pour cette session, mais sauvegarde impossible (stockage ou quota iPhone). Garde le fichier original.'}
 };
 $('vcsv').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('vcuts').value=r.result;parseCuts()};r.readAsText(f)};
-$('vcuts').oninput=parseCuts;
+$('vcuts').oninput=()=>{M().cutsValidated=false;parseCuts()};
+$('vvalidate').onclick=()=>{if(!VS.segs.length){$('vvalidmsg').textContent='Aucun échange à valider.';return}M().cutsValidated=true;save();renderVideoSummary()};
 $('vsum').onclick=()=>{if(!VS.segs.length){VS.on=false;vinfo();return}VS.on=!VS.on;if(VS.on){const i=VS.segs.findIndex(s=>s.e>vid.currentTime);goSeg(i<0?0:i);pl()}vinfo()};
 $('vprev').onclick=()=>goSeg(VS.i-1);$('vnext').onclick=()=>goSeg(VS.i+1);
 $('vrate').onclick=()=>{const r=[1,1.5,2],n=r[(r.indexOf(vid.playbackRate)+1)%3];vid.playbackRate=n;$('vrate').textContent=String(n).replace('.',',')+'×'};
@@ -197,13 +199,42 @@ $('vb5').onclick=()=>{vid.currentTime=Math.max(0,vid.currentTime-5)};$('vf5').on
 vid.ontimeupdate=()=>{if(!VS.on||!VS.segs.length||vid.seeking)return;if(vid.currentTime>=VS.segs[VS.i].e){if(VS.i<VS.segs.length-1)goSeg(VS.i+1);else{vid.pause();VS.on=false;vinfo()}}};
 $('vl').onclick=()=>{cs.line=cs.line==='Avant'?'Arrière':'Avant';ui()};
 $('vch').onclick=()=>{cs.ch=!cs.ch;ui()};$('vsv').onclick=()=>{cs.sv=!cs.sv;ui()};
-document.body.addEventListener('click',e=>{const l=e.target.closest('[data-seek]');if(l){vid.currentTime=Math.max(0,+l.dataset.seek-2);pl()}});
+document.body.addEventListener('click',e=>{const c=e.target.closest('[data-cut]');if(c){goSeg(+c.dataset.cut);pl();return}const l=e.target.closest('[data-seek]');if(l){vid.currentTime=Math.max(0,+l.dataset.seek-2);pl()}});
 function mkDet(thr){const win=[],hits=[],rs=[];let last=-9;return{hits,rs,feed(e,t){win.push(e);if(win.length>201)win.shift();if(win.length<21)return;const s=win.slice().sort((a,b)=>a-b),r=e/(s[s.length>>1]+1e-4);if(r>=thr){if(t-last>=.2){hits.push(Math.round(t*10)/10);rs.push(Math.round(r*10)/10);last=t}else if(r>rs[rs.length-1]){hits[hits.length-1]=Math.round(t*10)/10;rs[rs.length-1]=Math.round(r*10)/10}}}}}
-function mkSeq(raw,g,km,mm,th){const t=raw.h.filter((x,i)=>!raw.r||raw.r[i]>=th),G=[];let s=0;for(let i=1;i<=t.length;i++){if(i===t.length||t[i]-t[i-1]>g){G.push([t[s],t[i-1],i-s]);s=i}}
-const avg=(a,i,j)=>{let x=0,n=0;for(let k=i;k<j&&k<a.length;k++){x+=a[k]||0;n++}return n?x/n:0};
-const q=[];G.forEach(([a,b,k])=>{const m=b>a?avg(raw.m,Math.floor(a*4),Math.floor(b*4)+1)/10:0;if(k>=km&&m>=mm)q.push([Math.max(0,a-2),Math.min(raw.d,b+1.5),k])});
-const f=[];q.forEach(([a,b,k])=>{if(f.length&&a<=f[f.length-1][1]){f[f.length-1][1]=b;f[f.length-1][2]+=k}else f.push([a,b,k])});return f}
-function regroup(){const raw=M().raw;if(!raw||!raw.h){$('pinfo').textContent='Aucune analyse enregistrée pour ce match.';return}const th=+$('pth').value||3.5,f=mkSeq(raw,+$('pgap').value||4,+$('pk').value||5,+$('pm').value||2,th);$('vcuts').value='debut_video_s,duree_s,frappes\n'+f.map(x=>x[0].toFixed(1)+','+(x[1]-x[0]).toFixed(1)+','+x[2]).join('\n');parseCuts();const kept=f.reduce((s,x)=>s+x[1]-x[0],0),n=raw.h.filter((x,i)=>!raw.r||raw.r[i]>=th).length;$('pinfo').textContent=f.length+' échanges, '+fmt(kept)+' de jeu gardées sur '+fmt(raw.d)+' ('+n+' frappes détectées). Peu d’échanges ? Baisse le seuil de frappe, puis « Recalculer ».'}
+function mkSeq(raw,g,km,mm,th){
+ // Segmentation assistée : les impacts audio proposent les actions, le mouvement
+ // sert à éviter de fusionner deux rallyes séparés par un arrêt visible.
+ const hits=raw.h.filter((x,i)=>!raw.r||raw.r[i]>=th), motion=raw.m||[], step=4;
+ const avg=(a,i,j)=>{let x=0,n=0;for(let k=Math.max(0,i);k<Math.min(j,a.length);k++){x+=a[k]||0;n++}return n?x/n:0};
+ if(!hits.length)return [];
+ const gap=Math.max(1.2,Math.min(5,+g||2.8)), minHits=Math.max(1,+km||2), minMove=Math.max(.1,+mm||1.2);
+ const groups=[];let cur=[hits[0]];
+ for(let i=1;i<hits.length;i++){
+   const a=hits[i-1],b=hits[i],dt=b-a;
+   const movement=avg(motion,Math.floor(a*step),Math.ceil(b*step)+1)/10;
+   // Un long intervalle sans impacts et sans mouvement marque probablement une pause.
+   const split=dt>gap || (dt>1.45 && movement<minMove*.55);
+   if(split){groups.push(cur);cur=[b]}else cur.push(b);
+ }
+ groups.push(cur);
+ const out=[];
+ for(const h of groups){
+   const a=h[0],b=h[h.length-1],duration=b-a;
+   const mv=avg(motion,Math.floor(Math.max(0,a-1)*step),Math.ceil((b+1)*step)+1)/10;
+   // Les échanges à un seul contact (service gagnant/faute) restent possibles
+   // uniquement si l'image présente aussi une activité nette.
+   if(h.length<minHits && !(h.length===1 && mv>=minMove*1.7))continue;
+   if(duration<.12 && mv<minMove)continue;
+   const confidence=Math.max(25,Math.min(98,Math.round(35+Math.min(h.length,7)*7+Math.min(20,mv*5))));
+   const pre=1.25,post=1.15;
+   out.push([Math.max(0,a-pre),Math.min(raw.d,b+post),h.length,confidence]);
+ }
+ // Fusionner seulement les segments qui se chevauchent réellement après marge.
+ const merged=[];
+ for(const x of out){const last=merged[merged.length-1];if(last&&x[0]<=last[1]){last[1]=Math.max(last[1],x[1]);last[2]+=x[2];last[3]=Math.min(last[3],x[3])}else merged.push(x)}
+ return merged;
+}
+function regroup(){const raw=M().raw;if(!raw||!raw.h){$('pinfo').textContent='Aucune analyse enregistrée pour ce match.';return}const th=+$('pth').value||3.5,f=mkSeq(raw,+$('pgap').value||2.8,+$('pk').value||2,+$('pm').value||1.2,th);$('vcuts').value='debut_video_s,duree_s,frappes,confiance_pct\n'+f.map(x=>x[0].toFixed(1)+','+(x[1]-x[0]).toFixed(1)+','+x[2]+','+(x[3]||0)).join('\n');parseCuts();const kept=f.reduce((s,x)=>s+x[1]-x[0],0),n=raw.h.filter((x,i)=>!raw.r||raw.r[i]>=th).length;$('pinfo').textContent=f.length+' échanges, '+fmt(kept)+' de jeu gardées sur '+fmt(raw.d)+' ('+n+' frappes détectées). Peu d’échanges ? Baisse le seuil de frappe, puis « Recalculer ».'}
 let AX=null,AN=null,wl=null;
 function stopAn(){if(!AN)return;clearInterval(AN.iv);AN=null;vid.pause();vid.playbackRate=1;try{AX.src.disconnect();AX.src.connect(AX.ac.destination)}catch(e){}if(wl){try{wl.release()}catch(e){}wl=null}$('pgo').textContent='Lancer l’analyse'}
 function finAn(){const raw={h:AN.det.hits,r:AN.det.rs,m:AN.m,d:AN.d};stopAn();M().raw=raw;save();regroup()}
@@ -212,7 +243,7 @@ if(!vid.getAttribute('src')){$('pinfo').textContent='Choisis d’abord la vidéo
 const d=vid.duration;if(!isFinite(d)||!d){$('pinfo').textContent='Vidéo pas encore prête : attends une seconde et réessaie.';return}
 try{if(!AX){const AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),src=ac.createMediaElementSource(vid),hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),sp=ac.createScriptProcessor(2048,1,1),z=ac.createGain();hp.type='highpass';hp.frequency.value=200;lp.type='lowpass';lp.frequency.value=3000;z.gain.value=0;hp.connect(lp);lp.connect(sp);sp.connect(z);z.connect(ac.destination);src.connect(ac.destination);AX={ac,src,hp,sp}}
 await AX.ac.resume();AX.src.disconnect();AX.src.connect(AX.hp);
-const rate=+$('prate').value,sr=AX.ac.sampleRate,N=Math.round(sr/100),det=mkDet(2.2);
+const rate=+$('prate').value,sr=AX.ac.sampleRate,N=Math.round(sr/100),det=mkDet(2.0);
 AN={m:new Array(Math.ceil(d*4)+8).fill(0),det,d,rate,mx:0};let acc=0,cnt=0;
 AX.sp.onaudioprocess=e=>{if(!AN)return;const x=e.inputBuffer.getChannelData(0),tc=vid.currentTime;for(let i=0;i<x.length;i++){acc+=x[i]*x[i];if(++cnt===N){const ev=Math.sqrt(acc/N);if(ev>AN.mx)AN.mx=ev;det.feed(ev,tc-(x.length-i)/sr*rate);acc=0;cnt=0}}};
 const cv=document.createElement('canvas');cv.width=64;cv.height=15;const cx=cv.getContext('2d',{willReadFrequently:true});let prev=null,lk=-1;
