@@ -39,7 +39,7 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 </style>
 </head>
 <body>
-<div class="mut" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Morgan · n°10 · central · v14</div><h1>Stats volley</h1>
+<div class="mut" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase">Morgan · n°10 · central · v16</div><h1>Stats volley</h1>
 <div class="card"><select id="msel"></select>
 <div class="row" style="margin-top:8px"><input id="mname" placeholder="Nouveau match (ex. CCV – Mongermont)" style="flex:1"><button class="sm" id="mnew">Créer</button></div></div>
 <div class="tabs"><button id="t0" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button><button id="t1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Saisie</button><button id="t4"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>Vidéo</button><button id="t2"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analyse</button><button id="t3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/></svg>Données</button></div>
@@ -65,15 +65,20 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 </section>
 
 <section id="p4" class="hide">
-<div class="card"><video id="vid" playsinline controls style="width:100%;background:#000;border-radius:4px"></video>
+<div class="card" id="playerCard"><b>Analyse individuelle · sélectionner le joueur</b>
+<p class="mut">Choisis le joueur observé avant de saisir ses actions vidéo. L’application filtre ensuite les actions qui lui sont attribuées. Elle ne reconnaît pas automatiquement les visages ou les maillots : chaque action doit être attribuée/validée par l’utilisateur.</p>
+<div class="row"><select id="playerSelect" style="flex:1"><option value="">Sélectionner un joueur</option></select><button class="sm" id="playerAdd">+ Joueur</button></div>
+<div id="playerForm" class="hide" style="margin-top:8px"><div class="row"><input id="playerName" placeholder="Nom / prénom" style="flex:1"><input id="playerNumber" type="number" min="0" max="99" placeholder="N°" style="width:75px"></div><div class="row" style="margin-top:6px"><select id="playerPosition" style="flex:1"><option value="">Poste (facultatif)</option><option>Central</option><option>Pointu</option><option>Réceptionneur-attaquant</option><option>Passeur</option><option>Libero</option></select><button class="sm" id="playerSave">Enregistrer</button><button class="sm" id="playerCancel">Annuler</button></div></div>
+<p class="mut" id="playerStatus" aria-live="polite"></p><div id="playerReport"></div></div>
+<div class="card"><video id="vid" playsinline controls preload="auto" style="width:100%;background:#000;border-radius:4px"></video>
 <div class="row" style="margin-top:8px"><input type="file" id="vfile" accept="video/*"></div>
 <div class="row" style="margin-top:8px"><button class="sm" id="vsum">Lecture résumé : non</button><button class="sm" id="vprev">◀ Échange</button><button class="sm" id="vnext">Échange ▶</button><button class="sm" id="vrate">1×</button><button class="sm" id="vb5">−5 s</button><button class="sm" id="vf5">+5 s</button></div>
 <p class="mut" id="vinfo">Choisis la vidéo du match.</p></div>
-<div class="card"><b>Détection assistée des échanges · v14</b><p class="mut">L’analyse croise les impacts audio et l’activité visuelle. Elle ne suit pas encore le ballon individuellement : vérifie la timeline et corrige les coupes avant de considérer le résumé comme définitif.</p>
+<div class="card"><b>Détection assistée des échanges · v16</b><p class="mut">Priorité au rappel : les séquences incertaines sont conservées et signalées « à vérifier ». Les séquences de moins de 5 s ne sont pas supprimées. L’analyse reste heuristique et ne suit pas le ballon individuellement.</p>
 <div class="row"><span class="mut">Vitesse</span><select id="prate" style="width:auto"><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select><button class="sm on" id="pgo">Lancer l’analyse</button></div>
 <p class="mut" id="pinfo" aria-live="polite"></p><div id="vsummary" class="mut"></div><button class="sm" id="vvalidate" style="margin-top:8px">Valider les échanges</button><p class="mut" id="vvalidmsg" aria-live="polite"></p>
-<div class="row"><label class="mut">Écart max (s) <input id="pgap" type="number" value="2.8" step="0.2" style="width:70px"></label><label class="mut">Frappes min <input id="pk" type="number" value="2" style="width:70px"></label><label class="mut">Seuil de frappe <input id="pth" type="number" step="0.5" value="3.5" style="width:70px"></label><label class="mut">Mouvement min <input id="pm" type="number" step="0.1" value="1.2" style="width:70px"></label></div><button class="sm" id="pre" style="margin-top:8px">Recalculer avec ces réglages</button></div>
-<div class="card"><b>Liste des échanges détectés</b><p class="mut">Tu peux corriger les horaires directement dans le CSV. Les corrections sont sauvegardées avec ce match.</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" placeholder="debut_video_s,duree_s,frappes" style="margin-top:8px"></textarea></div>
+<div class="row"><label class="mut">Écart max (s) <input id="pgap" type="number" value="5.5" step="0.2" style="width:70px"></label><label class="mut">Impacts min (alerte) <input id="pk" type="number" value="2" style="width:70px"></label><label class="mut">Seuil de frappe <input id="pth" type="number" step="0.5" value="3.5" style="width:70px"></label><label class="mut">Mouvement min (alerte) <input id="pm" type="number" step="0.1" value="1.2" style="width:70px"></label></div><button class="sm" id="pre" style="margin-top:8px">Recalculer avec ces réglages</button></div>
+<div class="card"><b>Liste des échanges détectés</b><p class="mut">Modifie début/fin ici, puis utilise Ajouter ici, Fusionner, Scinder ou Supprimer. Les corrections sont sauvegardées avec ce match.</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" placeholder="debut_video_s,duree_s,frappes" style="margin-top:8px"></textarea></div>
 <div class="card"><b>Saisie pendant la vidéo</b><div class="row" style="margin:8px 0"><span class="mut">Set</span><span id="vset" class="row"></span><button class="sm" id="vl">Ligne avant</button></div><div class="g3" id="vg"></div><div class="row" id="vr" style="margin-top:8px"></div><div class="row" style="margin-top:8px"><button class="sm" id="vch">Erreur directe : non</button><button class="sm hide" id="vsv">Sauvetage : non</button></div><b style="display:block;margin-top:10px">Dernières actions (touche pour revoir)</b><ul id="vlast"></ul></div>
 </section>
 <section id="p2" class="hide"><div id="ana"></div></section>
@@ -95,6 +100,7 @@ li{padding:4px 0;border-bottom:1px solid var(--bd);font-size:14px}ul{list-style:
 <script>
 const G=['Service','Attaque','Block','Réception','Défense','Relais'];
 let S={matches:[],cur:null},cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false};
+let selectedPlayerId='';
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DB_NAME='stats-morgan-media-v13', DB_STORE='videos';
@@ -118,31 +124,52 @@ async function removeVideo(id){const db=await openMediaDB();return new Promise((
  const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete(String(id));
  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error('Suppression impossible'));
 })}
-function attachVideo(blob){if(vurl)URL.revokeObjectURL(vurl);vurl=URL.createObjectURL(blob);vid.src=vurl;vid.load();vinfo()}
+function attachVideo(blob){
+ if(vurl)URL.revokeObjectURL(vurl);
+ vurl=URL.createObjectURL(blob);vid.preload='auto';vid.src=vurl;vid.load();
+ $('vinfo').textContent='Chargement vidéo…';
+}
 async function restoreVideoForMatch(){const token=++videoLoadToken;vid.pause();if(vurl){URL.revokeObjectURL(vurl);vurl=null}vid.removeAttribute('src');vid.load();vinfo();
  try{const blob=await getVideo(M().id);if(token!==videoLoadToken)return;if(blob){attachVideo(blob);$('vinfo').textContent='Vidéo sauvegardée sur cet appareil · '+$('vinfo').textContent}}
  catch(e){if(token===videoLoadToken)$('vinfo').textContent='Stockage vidéo indisponible sur cet appareil. Tu peux sélectionner à nouveau le fichier.'}
 }
 function load(){try{const v=localStorage.getItem('vb10');if(v)S=JSON.parse(v)}catch(e){}if(!S.matches.length)newMatch('Match 1')}
 function save(){try{localStorage.setItem('vb10',JSON.stringify(S))}catch(e){}}
-function newMatch(n){const m={id:Date.now(),name:n,actions:[]};S.matches.push(m);S.cur=m.id;save()}
+function newMatch(n){const m={id:Date.now(),name:n,actions:[],players:[]};S.matches.push(m);S.cur=m.id;save()}
 const M=()=>S.matches.find(m=>m.id===S.cur)||S.matches[0];
 function tab(n){[0,1,2,3,4].forEach(i=>{$('p'+i).classList.toggle('hide',i!==n);$('t'+i).classList.toggle('on',i===n)});if(n!==4)vid.pause();if(n===0)home();if(n===4){rvid();vinfo()}if(n===2)ana();if(n===3)data()}
 function head(){$('msel').innerHTML=S.matches.map(m=>`<option value="${m.id}" ${m.id===S.cur?'selected':''}>${esc(m.name)} (${m.actions.length})</option>`).join('')}
-function ui(){head();rres();home();rvid();$('us').textContent=cs.us;$('th').textContent=cs.th;
+function ui(){head();rres();home();rvid();renderPlayers();$('us').textContent=cs.us;$('th').textContent=cs.th;
 $('sets').innerHTML=[1,2,3,4,5].map(n=>`<button class="sm ${cs.set===n?'on':''}" data-set="${n}">${n}</button>`).join('');
 $('lf').classList.toggle('on',cs.line==='Avant');$('lb').classList.toggle('on',cs.line==='Arrière');
 $('gestes').innerHTML=G.map(g=>`<button class="${cs.g===g?'on':''}" data-g="${g}">${g}</button>`).join('');
 $('ch').textContent='Erreur directe : '+(cs.ch?'oui':'non');$('sv').classList.toggle('hide',cs.g!=='Défense');$('sv').textContent='Sauvetage : '+(cs.sv?'oui':'non');$('sv').classList.toggle('on',!!cs.sv);$('ch').classList.toggle('on',cs.ch);
 $('hint').textContent=cs.g?'Geste : '+cs.g+'. Choisis le résultat.'+(cs.g==='Attaque'?' Point = attaque gagnante.':cs.g==='Block'?' Choisis ce qui s’est passé au block.':''):'Choisis un geste, puis son résultat.';
 $('last').innerHTML=M().actions.slice(-6).reverse().map(a=>`<li>Set ${a.set} · ${a.us}-${a.th} · ${a.line} · <b>${a.g}</b> · ${lab(a)}${a.ch?' · erreur directe':''}${a.sv?' · sauvetage':''}</li>`).join('')||'<li class="mut">Aucune action</li>'}
+function renderPlayers(){
+ const m=M();if(!m)return;m.players=Array.isArray(m.players)?m.players:[];
+ if(selectedPlayerId&&!m.players.some(p=>p.id===selectedPlayerId))selectedPlayerId='';
+ $('playerSelect').innerHTML='<option value="">Sélectionner un joueur</option>'+m.players.map(p=>`<option value="${esc(p.id)}" ${p.id===selectedPlayerId?'selected':''}>${p.number!==''?'N°'+esc(p.number)+' · ':''}${esc(p.name)}${p.position?' · '+esc(p.position):''}</option>`).join('');
+ const p=m.players.find(x=>x.id===selectedPlayerId);$('playerStatus').textContent=p?`Joueur actif : ${p.name}${p.number!==''?' · n°'+p.number:''}. Les nouvelles actions vidéo lui seront attribuées.`:'Aucun joueur sélectionné : les actions saisies ne seront pas rattachées à un joueur.';
+ renderPlayerReport();
+}
+function renderPlayerReport(){
+ const el=$('playerReport');if(!el)return;const m=M(),p=(m.players||[]).find(x=>x.id===selectedPlayerId);
+ if(!p){el.innerHTML='<p class="mut">Sélectionne un joueur pour afficher son bilan individuel.</p>';return}
+ const A=m.actions.filter(a=>a.playerId===p.id),o=cnt(A),pts=A.filter(a=>a.r==='Point').length,errors=A.filter(a=>a.ch||(a.r==='Faute'&&['Attaque','Service','Réception','Block'].includes(a.g))).length;
+ el.innerHTML=`<div style="margin-top:10px;border-top:1px solid var(--bd);padding-top:10px"><b>Bilan de ${esc(p.name)}</b><div class="mut">${A.length} action(s) attribuée(s) · ${pts} résultat(s) gagnant(s) · ${errors} erreur(s)</div>${tbl(o)}<div class="mut" style="margin-top:8px">Répartition par set : ${[1,2,3,4,5].map(n=>{const c=A.filter(a=>a.set===n).length;return c?`Set ${n} : ${c}`:null}).filter(Boolean).join(' · ')||'Aucune action'}</div><div class="mut">Actions non attribuées à ce joueur : ${m.actions.filter(a=>!a.playerId).length}. Les statistiques individuelles n’incluent que les actions portant son identifiant.</div></div>`;
+}
+$('playerAdd').onclick=()=>{$('playerForm').classList.remove('hide');$('playerName').focus()};
+$('playerCancel').onclick=()=>{$('playerForm').classList.add('hide');$('playerName').value='';$('playerNumber').value='';$('playerPosition').value=''};
+$('playerSave').onclick=()=>{const name=$('playerName').value.trim();if(!name){$('playerStatus').textContent='Indique au moins un nom.';return}const m=M();m.players=Array.isArray(m.players)?m.players:[];const id='pl-'+Date.now();m.players.push({id,name,number:$('playerNumber').value.trim(),position:$('playerPosition').value});selectedPlayerId=id;save();$('playerForm').classList.add('hide');$('playerName').value='';$('playerNumber').value='';$('playerPosition').value='';renderPlayers()};
+$('playerSelect').onchange=e=>{selectedPlayerId=e.target.value;renderPlayers()};
 const LB={Point:'Block gagnant',Jouable:'Touché',Faute:'Block out',Aucun:'Sans touche'};
 const BT={Service:[['Point','Ace','pt'],['Jouable','Dangereux','jo'],['Simple','Simple','fa'],['Faute','Faute','fa']],Block:[['Point','Block gagnant','pt'],['Jouable','Touché','jo'],['Faute','Block out','fa'],['Aucun','Sans touche','']],Réception:[['Point','Parfaite','pt'],['Jouable','Jouable','jo'],['Difficile','Difficile','fa'],['Faute','Ratée','fa']]};
 BT.Défense=BT.Réception;BT.Relais=BT.Réception;BT.Attaque=[['Point','Point','pt'],['Dangereuse','Dangereuse','jo'],['Simple','Simple','si'],['Faute','Faute','fa']];
 const lab=a=>{const x=(BT[a.g]||[]).find(b=>b[0]===a.r);return x?x[1]:a.r};
 function rres(){const L=BT[cs.g]||[['Point','Point','pt'],['Jouable','Jouable','jo'],['Faute','Faute','fa']];$('res').innerHTML=L.map(b=>`<button class="${b[2]}" data-r="${b[0]}">${b[1]}</button>`).join('')}
 function rres0(){$('res').innerHTML=cs.g==='Block'?`<button class="pt" data-r="Point">Block gagnant</button><button class="jo" data-r="Jouable">Touché</button><button class="fa" data-r="Faute">Block out</button><button data-r="Aucun">Sans touche</button>`:`<button class="pt" data-r="Point">Point</button><button class="jo" data-r="Jouable">Jouable</button><button class="fa" data-r="Faute">Faute</button>`}
-function commit(r){if(!cs.g)return;M().actions.push({set:cs.set,us:cs.us,th:cs.th,line:cs.line,g:cs.g,r,ch:cs.ch,sv:!!cs.sv&&cs.g==='Défense',t:cs.t});cs.g=null;cs.t=undefined;cs.ch=false;cs.sv=false;save();ui()}
+function commit(r){if(!cs.g)return;M().actions.push({set:cs.set,us:cs.us,th:cs.th,line:cs.line,g:cs.g,r,ch:cs.ch,sv:!!cs.sv&&cs.g==='Défense',t:cs.t,playerId:selectedPlayerId||null});cs.g=null;cs.t=undefined;cs.ch=false;cs.sv=false;save();ui()}
 function pc(a,b){return b?Math.round(100*a/b)+' %':'–'}
 function cnt(acts){const o={};G.forEach(g=>o[g]={n:0,Point:0,Jouable:0,Faute:0});acts.forEach(a=>{if(o[a.g]){o[a.g].n++;o[a.g][a.r]=(o[a.g][a.r]||0)+1}});return o}
 function tbl(o){return `<div class="tw"><table><tr><th>Geste</th><th>Tot</th><th>Pt</th><th>Jou</th><th>Fte</th><th>%Pt</th><th>%Fte</th></tr>${G.map(g=>{const x=o[g];return `<tr><td>${g}</td><td>${x.n}</td><td>${x.Point}</td><td>${x.Jouable}</td><td>${x.Faute}</td><td>${pc(x.Point,x.n)}</td><td>${pc(x.Faute,x.n)}</td></tr>`}).join('')}</table></div>`}
@@ -154,14 +181,14 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('[data-go]')
 function svSc(){const m=M();m.sc=m.sc||{};m.sc[cs.set]=[cs.us,cs.th];save()}
 function ldSc(){const x=(M().sc||{})[cs.set]||[0,0];cs.us=x[0];cs.th=x[1]}
 const RS=['Point','Jouable','Faute','Simple','Dangereuse','Difficile','Aucun'];
-const pack=(m,w)=>JSON.stringify({w:w||'',n:m.name,a:m.actions.map(a=>[a.set,a.us,a.th,a.line==='Arrière'?1:0,G.indexOf(a.g),RS.indexOf(a.r),a.ch?1:0,a.sv?1:0,a.t==null?-1:a.t])});
-const unpack=t=>{const o=JSON.parse(t);return{w:o.w,name:o.n,actions:o.a.map(r=>({set:r[0],us:r[1],th:r[2],line:r[3]?'Arrière':'Avant',g:G[r[4]],r:RS[r[5]],ch:!!r[6],sv:!!r[7],t:r[8]>=0?r[8]:undefined}))}};
+const pack=(m,w)=>JSON.stringify({w:w||'',n:m.name,p:m.players||[],a:m.actions.map(a=>[a.set,a.us,a.th,a.line==='Arrière'?1:0,G.indexOf(a.g),RS.indexOf(a.r),a.ch?1:0,a.sv?1:0,a.t==null?-1:a.t,a.playerId||''])});
+const unpack=t=>{const o=JSON.parse(t);return{w:o.w,name:o.n,players:Array.isArray(o.p)?o.p:[],actions:o.a.map(r=>({set:r[0],us:r[1],th:r[2],line:r[3]?'Arrière':'Avant',g:G[r[4]],r:RS[r[5]],ch:!!r[6],sv:!!r[7],t:r[8]>=0?r[8]:undefined,playerId:r[9]||null}))}};
 const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 async function pipe(S2,u){const w=S2.writable.getWriter();w.write(u);w.close();return new Uint8Array(await new Response(S2.readable).arrayBuffer())}
 async function mkLink(w){const t=pack(M(),w),u=new TextEncoder().encode(t);let c;try{c='g.'+b64(await pipe(new CompressionStream('gzip'),u))}catch(e){c='p.'+b64(u)}return location.href.split('#')[0]+'#m='+c}
 async function fromLink(s){const i=s.indexOf('#m=');if(i<0)throw 0;const c=s.slice(i+3).trim(),u=unb64(c.slice(2));const t=c[0]==='g'?new TextDecoder().decode(await pipe(new DecompressionStream('gzip'),u)):new TextDecoder().decode(u);return unpack(t)}
-async function addImp(o){const id=Date.now();S.matches.push({id,name:(o.w?o.w+' – ':'')+o.name+' (reçu)',actions:o.actions,sc:{}});S.cur=id;cs.set=1;ldSc();save();ui();tab(2);restoreVideoForMatch()}
+async function addImp(o){const id=Date.now();S.matches.push({id,name:(o.w?o.w+' – ':'')+o.name+' (reçu)',actions:o.actions,players:o.players||[],sc:{}});S.cur=id;cs.set=1;ldSc();save();ui();tab(2);restoreVideoForMatch()}
 function checkHash(){if(location.hash.indexOf('#m=')===0){fromLink(location.href).then(addImp).then(()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}).catch(()=>{})}}
 $('lkmk').onclick=async()=>{$('lk').value='…';try{$('lk').value=await mkLink($('who').value.trim())}catch(e){$('lk').value='Impossible de créer le lien.'}};
 $('lkcp').onclick=()=>{$('lk').select();try{document.execCommand('copy')}catch(e){}};
@@ -173,10 +200,56 @@ const VT=()=>$('p4').classList.contains('hide')||!vid.getAttribute('src')?undefi
 const pl=()=>{const p=vid.play();if(p&&p.catch)p.catch(()=>{})};
 function vinfo(){$('vsum').textContent='Lecture résumé : '+(VS.on?'oui':'non');$('vsum').classList.toggle('on',VS.on);
 $('vinfo').textContent=VS.segs.length?('Échange '+(VS.i+1)+'/'+VS.segs.length+' · '+fmt(VS.segs[VS.i].s)+' · total '+fmt(VS.segs.reduce((s,x)=>s+x.e-x.s,0))+' de jeu'+(vid.duration&&VS.segs[VS.segs.length-1].e>vid.duration+5?' · ATTENTION : cette liste dépasse la durée de la vidéo, ce n’est sans doute pas la bonne liste.':'')):(vid.getAttribute('src')?'Charge la liste des coupes pour le mode résumé.':'Choisis la vidéo du match.')}
-function parseCuts(){VS.segs=$('vcuts').value.split('\n').map(l=>l.split(',').map(Number)).filter(c=>c.length>=2&&isFinite(c[0])&&isFinite(c[1])&&c[1]>0).map(c=>({s:c[0],e:c[0]+c[1],hits:c[2]||0,confidence:c[3]||0}));M().cuts=$('vcuts').value;save();VS.i=Math.min(VS.i,Math.max(0,VS.segs.length-1));vinfo();renderVideoSummary()}
-function renderVideoSummary(){const el=$('vsummary');if(!el)return;const d=vid.duration||M().raw?.d||0;if(!VS.segs.length){el.innerHTML='<p class=mut>Aucun échange dans la liste. Lance une analyse ou importe un CSV.</p>';return}const total=VS.segs.reduce((a,x)=>a+x.e-x.s,0);$('vvalidmsg').textContent=M().cutsValidated?'Résumé validé pour ce match.':'Résumé à vérifier : écoute les séquences puis valide-les.';$('vvalidate').textContent=M().cutsValidated?'Échanges validés ✓':'Valider les échanges';const bars=VS.segs.map((x,i)=>{const left=d?x.s/d*100:0,width=d?Math.max(.5,(x.e-x.s)/d*100):0;return `<button class="sm" data-cut="${i}" style="position:absolute;left:${left}%;width:${Math.min(width,100-left)}%;height:24px;min-height:24px;padding:0;border-radius:3px;background:#1f8a4c;border:0" aria-label="Lire échange ${i+1}"></button>`}).join('');el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;margin:8px 0"><b>${VS.segs.length} échanges</b><span>${fmt(total)} de jeu ${d?'sur '+fmt(d):''}</span></div><div style="height:28px;position:relative;background:#e4e2da;border-radius:4px;overflow:hidden">${bars}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${VS.segs.map((x,i)=>`<button class="sm" data-cut="${i}">${i+1} · ${fmt(x.s)}–${fmt(x.e)}${x.confidence?' · '+x.confidence+'%':''}</button>`).join('')}</div><p class="mut">Vert = séquence conservée. Touchez une séquence pour la revoir. Pour ajuster précisément les bornes, modifiez le CSV ci-dessous.</p>`}
+function parseCuts(){
+ const lines=$('vcuts').value.split(/\r?\n/),segs=[];
+ for(const line of lines){
+  const c=line.trim().split(',');if(c.length<2)continue;
+  const a=Number(c[0]),dur=Number(c[1]);
+  if(!Number.isFinite(a)||!Number.isFinite(dur)||dur<=0)continue;
+  const end=a+dur;if(a<0||end<=a)continue;
+  const safeEnd=Number.isFinite(vid.duration)?Math.min(end,vid.duration):end;if(safeEnd<=a)continue;
+  segs.push({s:a,e:safeEnd,hits:Number(c[2])||0,confidence:Number(c[3])||0,review:/^(oui|1|true|a.?v.?rifier)$/i.test((c[4]||'').trim())});
+ }
+ VS.segs=segs.sort((a,b)=>a.s-b.s);VS.i=Math.min(VS.i,Math.max(0,VS.segs.length-1));
+ M().cuts=$('vcuts').value;save();vinfo();renderVideoSummary();
+}
+function syncCuts(){
+ $('vcuts').value='debut_video_s,duree_s,frappes,confiance_pct,a_verifier\n'+VS.segs.map(x=>[x.s.toFixed(1),(x.e-x.s).toFixed(1),x.hits||0,x.confidence||0,x.review?'oui':'non'].join(',')).join('\n');
+ M().cutsValidated=false;M().cuts=$('vcuts').value;save();renderVideoSummary();vinfo();
+}
+function selectedCuts(){return [...document.querySelectorAll('[data-sel]:checked')].map(x=>+x.dataset.sel).filter(Number.isInteger).sort((a,b)=>a-b)}
+function renderVideoSummary(){
+ const el=$('vsummary');if(!el)return;const d=vid.duration||M().raw?.d||0;
+ if(!VS.segs.length){el.innerHTML='<p class="mut">Aucun échange dans la liste.</p><button class="sm" id="vadd">Ajouter ici</button>';return}
+ const total=VS.segs.reduce((a,x)=>a+x.e-x.s,0);
+ $('vvalidmsg').textContent=M().cutsValidated?'Résumé validé pour ce match.':'Résumé à vérifier : écoute les séquences puis valide-les.';
+ $('vvalidate').textContent=M().cutsValidated?'Échanges validés ✓':'Valider les échanges';
+ const bars=VS.segs.map((x,i)=>{const left=d?Math.max(0,x.s/d*100):0,width=d?Math.max(.5,(x.e-x.s)/d*100):0;return `<button class="sm" data-cut="${i}" style="position:absolute;left:${left}%;width:${Math.max(0,Math.min(width,100-left))}%;height:24px;min-height:24px;padding:0;border-radius:3px;background:${x.review||x.e-x.s<5?'#c2610c':'#1f8a4c'};border:0" aria-label="Lire échange ${i+1}"></button>`}).join('');
+ const rows=VS.segs.map((x,i)=>`<div class="vseg" style="display:grid;grid-template-columns:24px 1fr 1fr auto;gap:6px;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd)"><input type="checkbox" data-sel="${i}" aria-label="Sélectionner échange ${i+1}" style="width:18px"><label class="mut">Début <input type="number" step="0.1" min="0" data-segstart="${i}" value="${x.s.toFixed(1)}" style="padding:6px;width:100%"></label><label class="mut">Fin <input type="number" step="0.1" min="0" data-segend="${i}" value="${x.e.toFixed(1)}" style="padding:6px;width:100%"></label><span class="mut" style="font-size:11px;text-align:right">${x.e-x.s<5||x.review?'⚠ À vérifier':'OK'}<br>${x.confidence?x.confidence+'%':''}</span></div>`).join('');
+ el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;margin:8px 0"><b>${VS.segs.length} échanges</b><span>${fmt(total)} de jeu ${d?'sur '+fmt(d):''}</span></div><div style="height:28px;position:relative;background:#e4e2da;border-radius:4px;overflow:hidden">${bars}</div><div class="row" style="margin:8px 0"><button class="sm" id="vadd">Ajouter ici</button><button class="sm" id="vmerge">Fusionner</button><button class="sm" id="vsplit">Scinder</button><button class="sm fa" id="vdelete">Supprimer</button></div><p class="mut">Coche une ou plusieurs séquences. Début et fin sont modifiables directement. Orange = séquence courte ou à vérifier.</p><div>${rows}</div>`;
+}
 function lcuts(){$('vcuts').value=M().cuts||'';VS.segs=[];VS.i=0;VS.on=false;parseCuts()}
-function goSeg(i){if(!VS.segs.length)return;VS.i=Math.max(0,Math.min(VS.segs.length-1,i));vid.currentTime=VS.segs[VS.i].s;vinfo()}
+let seekToken=0;
+function seekVideo(t){return new Promise(resolve=>{
+ const target=Math.max(0,Math.min(Number.isFinite(vid.duration)?Math.max(0,vid.duration-.05):t,t));
+ if(!vid.getAttribute('src')){resolve(false);return}
+ if(Math.abs(vid.currentTime-target)<.08&&!vid.seeking){resolve(true);return}
+ let done=false;const finish=ok=>{if(done)return;done=true;clearTimeout(timer);vid.removeEventListener('seeked',onSeek);resolve(ok)};
+ const onSeek=()=>finish(true),timer=setTimeout(()=>finish(Math.abs(vid.currentTime-target)<.25),2500);
+ vid.addEventListener('seeked',onSeek,{once:true});
+ try{vid.currentTime=target}catch(e){finish(false)}
+ })}
+async function goSeg(i,autoplay=false){
+ if(!VS.segs.length)return;const token=++seekToken;VS.i=Math.max(0,Math.min(VS.segs.length-1,i));const seg=VS.segs[VS.i];vinfo();
+ const ok=await seekVideo(seg.s);if(token!==seekToken)return;
+ if(!ok){$('vinfo').textContent='Saut impossible à '+fmt(seg.s)+'. '+videoErrorText();return}
+ if(autoplay){try{await vid.play()}catch(e){$('vinfo').textContent='Lecture bloquée : '+(e&&e.message?e.message:'appuie sur Lecture dans le lecteur iPhone.')}}
+}
+function videoErrorText(){const e=vid.error;if(!e)return 'Vérifie que la vidéo est bien chargée.';const names={1:'lecture interrompue',2:'erreur réseau ou fichier',3:'décodage impossible (codec ou fichier endommagé)',4:'format/codec non pris en charge'};return 'Erreur vidéo '+e.code+' : '+(names[e.code]||e.message||'erreur inconnue')+(e.message?' — '+e.message:'')+'. Pour un .MOV/HEVC, essaie une copie H.264 en MP4.'}
+vid.addEventListener('loadedmetadata',()=>{renderVideoSummary();vinfo()});
+vid.addEventListener('error',()=>{$('vinfo').textContent=videoErrorText()});
+vid.addEventListener('waiting',()=>{if(VS.on)$('vinfo').textContent='Mise en mémoire tampon…'});
+vid.addEventListener('canplay',()=>{if(VS.on)vinfo()});
 function rvid(){const L=BT[cs.g]||[['Point','Point','pt'],['Jouable','Jouable','jo'],['Faute','Faute','fa']];
 $('vg').innerHTML=G.map(g=>`<button class="sm ${cs.g===g?'on':''}" data-g="${g}">${g}</button>`).join('');
 $('vr').innerHTML=cs.g?L.map(b=>`<button class="sm ${b[2]}" data-r="${b[0]}">${b[1]}</button>`).join(''):'<span class="mut">Choisis d’abord un geste.</span>';
@@ -192,70 +265,74 @@ $('vfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;videoLoadTo
 $('vcsv').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('vcuts').value=r.result;parseCuts()};r.readAsText(f)};
 $('vcuts').oninput=()=>{M().cutsValidated=false;parseCuts()};
 $('vvalidate').onclick=()=>{if(!VS.segs.length){$('vvalidmsg').textContent='Aucun échange à valider.';return}M().cutsValidated=true;save();renderVideoSummary()};
-$('vsum').onclick=()=>{if(!VS.segs.length){VS.on=false;vinfo();return}VS.on=!VS.on;if(VS.on){const i=VS.segs.findIndex(s=>s.e>vid.currentTime);goSeg(i<0?0:i);pl()}vinfo()};
-$('vprev').onclick=()=>goSeg(VS.i-1);$('vnext').onclick=()=>goSeg(VS.i+1);
+$('vsum').onclick=async()=>{if(!VS.segs.length){VS.on=false;vinfo();return}VS.on=!VS.on;if(VS.on){const i=VS.segs.findIndex(s=>s.e>vid.currentTime);await goSeg(i<0?0:i,true)}else vid.pause();vinfo()};
+$('vprev').onclick=()=>goSeg(VS.i-1,true);$('vnext').onclick=()=>goSeg(VS.i+1,true);
 $('vrate').onclick=()=>{const r=[1,1.5,2],n=r[(r.indexOf(vid.playbackRate)+1)%3];vid.playbackRate=n;$('vrate').textContent=String(n).replace('.',',')+'×'};
 $('vb5').onclick=()=>{vid.currentTime=Math.max(0,vid.currentTime-5)};$('vf5').onclick=()=>{vid.currentTime+=5};
-vid.ontimeupdate=()=>{if(!VS.on||!VS.segs.length||vid.seeking)return;if(vid.currentTime>=VS.segs[VS.i].e){if(VS.i<VS.segs.length-1)goSeg(VS.i+1);else{vid.pause();VS.on=false;vinfo()}}};
+vid.ontimeupdate=()=>{if(!VS.on||!VS.segs.length||vid.seeking)return;if(vid.currentTime>=VS.segs[VS.i].e-.08){if(VS.i<VS.segs.length-1)goSeg(VS.i+1,true);else{vid.pause();VS.on=false;vinfo()}}};
+vid.addEventListener('ended',()=>{if(VS.on){VS.on=false;vinfo()}});
 $('vl').onclick=()=>{cs.line=cs.line==='Avant'?'Arrière':'Avant';ui()};
 $('vch').onclick=()=>{cs.ch=!cs.ch;ui()};$('vsv').onclick=()=>{cs.sv=!cs.sv;ui()};
-document.body.addEventListener('click',e=>{const c=e.target.closest('[data-cut]');if(c){goSeg(+c.dataset.cut);pl();return}const l=e.target.closest('[data-seek]');if(l){vid.currentTime=Math.max(0,+l.dataset.seek-2);pl()}});
+document.body.addEventListener('click',e=>{
+ const c=e.target.closest('[data-cut]');if(c){goSeg(+c.dataset.cut,true);return}
+ const l=e.target.closest('[data-seek]');if(l){seekVideo(Math.max(0,+l.dataset.seek-2)).then(()=>vid.play().catch(()=>{}));return}
+ if(e.target.closest('#vadd')){const t=Number.isFinite(vid.currentTime)?vid.currentTime:0,limit=Number.isFinite(vid.duration)?vid.duration:Infinity;VS.segs.push({s:Math.max(0,t-3),e:Math.min(limit,t+2),hits:0,confidence:0,review:true});VS.segs.sort((a,b)=>a.s-b.s);syncCuts();return}
+ if(e.target.closest('#vdelete')){const ids=selectedCuts();if(!ids.length){$('vvalidmsg').textContent='Coche au moins une séquence à supprimer.';return}VS.segs=VS.segs.filter((x,i)=>!ids.includes(i));syncCuts();return}
+ if(e.target.closest('#vmerge')){const ids=selectedCuts();if(ids.length<2){$('vvalidmsg').textContent='Coche au moins deux séquences à fusionner.';return}const group=ids.map(i=>VS.segs[i]).sort((a,b)=>a.s-b.s),merged={s:group[0].s,e:Math.max(...group.map(x=>x.e)),hits:group.reduce((n,x)=>n+x.hits,0),confidence:Math.min(...group.map(x=>x.confidence||0)),review:group.some(x=>x.review)};VS.segs=VS.segs.filter((x,i)=>!ids.includes(i));VS.segs.push(merged);VS.segs.sort((a,b)=>a.s-b.s);syncCuts();return}
+ if(e.target.closest('#vsplit')){const ids=selectedCuts();if(ids.length!==1){$('vvalidmsg').textContent='Coche exactement une séquence à scinder.';return}const i=ids[0],x=VS.segs[i],at=vid.currentTime>x.s+1&&vid.currentTime<x.e-1?vid.currentTime:(x.s+x.e)/2;if(x.e-x.s<2){$('vvalidmsg').textContent='Séquence trop courte pour être scindée.';return}VS.segs.splice(i,1,{...x,e:at,review:true},{...x,s:at,review:true});syncCuts();return}
+});
+document.body.addEventListener('change',e=>{const a=e.target.closest('[data-segstart]'),b=e.target.closest('[data-segend]');if(!a&&!b)return;const i=+(a||b).dataset[a?'segstart':'segend'],x=VS.segs[i];if(!x)return;if(a){const n=Math.max(0,Number(a.value));if(n>=x.e){a.value=x.s.toFixed(1);return}x.s=n}else{const n=Number(b.value);if(!Number.isFinite(n)||n<=x.s){b.value=x.e.toFixed(1);return}x.e=Number.isFinite(vid.duration)?Math.min(vid.duration,n):n}x.review=true;syncCuts()});
 function mkDet(thr){const win=[],hits=[],rs=[];let last=-9;return{hits,rs,feed(e,t){win.push(e);if(win.length>201)win.shift();if(win.length<21)return;const s=win.slice().sort((a,b)=>a-b),r=e/(s[s.length>>1]+1e-4);if(r>=thr){if(t-last>=.2){hits.push(Math.round(t*10)/10);rs.push(Math.round(r*10)/10);last=t}else if(r>rs[rs.length-1]){hits[hits.length-1]=Math.round(t*10)/10;rs[rs.length-1]=Math.round(r*10)/10}}}}}
 function mkSeq(raw,g,km,mm,th){
- // Segmentation assistée : les impacts audio proposent les actions, le mouvement
- // sert à éviter de fusionner deux rallyes séparés par un arrêt visible.
- const hits=raw.h.filter((x,i)=>!raw.r||raw.r[i]>=th), motion=raw.m||[], step=4;
- const avg=(a,i,j)=>{let x=0,n=0;for(let k=Math.max(0,i);k<Math.min(j,a.length);k++){x+=a[k]||0;n++}return n?x/n:0};
+ // Rappel prioritaire : aucun groupe n'est éliminé uniquement parce qu'il est court
+ // ou contient peu d'impacts. Les cas faibles restent visibles avec le drapeau review.
+ const hits=(raw.h||[]).map((t,i)=>({t:Number(t),r:Number(raw.r?.[i]||0)})).filter(x=>Number.isFinite(x.t)&&x.t>=0&&x.t<=raw.d).sort((a,b)=>a.t-b.t);
  if(!hits.length)return [];
- const gap=Math.max(1.2,Math.min(5,+g||2.8)), minHits=Math.max(1,+km||2), minMove=Math.max(.1,+mm||1.2);
- const groups=[];let cur=[hits[0]];
- for(let i=1;i<hits.length;i++){
-   const a=hits[i-1],b=hits[i],dt=b-a;
-   const movement=avg(motion,Math.floor(a*step),Math.ceil(b*step)+1)/10;
-   // Un long intervalle sans impacts et sans mouvement marque probablement une pause.
-   const split=dt>gap || (dt>1.45 && movement<minMove*.55);
-   if(split){groups.push(cur);cur=[b]}else cur.push(b);
- }
- groups.push(cur);
+ const maxGap=Math.max(4.5,Math.min(6.5,Number(g)||5.5)),pre=3,post=2,minHits=Math.max(1,Number(km)||2),minMove=Math.max(0,Number(mm)||0),minRatio=Math.max(0,Number(th)||3.5),groups=[];let cur=[hits[0]];
+ for(let i=1;i<hits.length;i++){if(hits[i].t-cur[cur.length-1].t>maxGap){groups.push(cur);cur=[hits[i]]}else cur.push(hits[i])}groups.push(cur);
  const out=[];
- for(const h of groups){
-   const a=h[0],b=h[h.length-1],duration=b-a;
-   const mv=avg(motion,Math.floor(Math.max(0,a-1)*step),Math.ceil((b+1)*step)+1)/10;
-   // Les échanges à un seul contact (service gagnant/faute) restent possibles
-   // uniquement si l'image présente aussi une activité nette.
-   if(h.length<minHits && !(h.length===1 && mv>=minMove*1.7))continue;
-   if(duration<.12 && mv<minMove)continue;
-   const confidence=Math.max(25,Math.min(98,Math.round(35+Math.min(h.length,7)*7+Math.min(20,mv*5))));
-   const pre=1.25,post=1.15;
-   out.push([Math.max(0,a-pre),Math.min(raw.d,b+post),h.length,confidence]);
+ for(const group of groups){const first=group[0].t,last=group[group.length-1].t,duration=last-first;
+  const avgRatio=group.reduce((n,x)=>n+x.r,0)/group.length;
+  const start=Math.max(0,first-pre),end=Math.min(raw.d,last+post);
+  const mi=raw.m||[],mi0=Math.max(0,Math.floor(start*4)),mi1=Math.min(mi.length,Math.ceil(end*4)),avgMotion=mi1>mi0?mi.slice(mi0,mi1).reduce((a,b)=>a+(b||0),0)/(mi1-mi0)/10:0;
+  const confidence=Math.max(25,Math.min(96,Math.round(30+Math.min(group.length,8)*6+Math.min(20,avgRatio*2))));
+  const review=(end-start)<5||group.length<minHits||confidence<60||avgRatio<minRatio||avgMotion<minMove;
+  out.push({s:start,e:end,hits:group.length,confidence,review});
  }
- // Fusionner seulement les segments qui se chevauchent réellement après marge.
- const merged=[];
- for(const x of out){const last=merged[merged.length-1];if(last&&x[0]<=last[1]){last[1]=Math.max(last[1],x[1]);last[2]+=x[2];last[3]=Math.min(last[3],x[3])}else merged.push(x)}
+ // Fusion des trous très courts : évite de fragmenter un même échange.
+ const merged=[];for(const x of out){const prev=merged[merged.length-1];if(prev&&x.s-prev.e<1.25){prev.e=Math.max(prev.e,x.e);prev.hits+=x.hits;prev.confidence=Math.min(prev.confidence,x.confidence);prev.review=prev.review||x.review}else merged.push({...x})}
  return merged;
 }
-function regroup(){const raw=M().raw;if(!raw||!raw.h){$('pinfo').textContent='Aucune analyse enregistrée pour ce match.';return}const th=+$('pth').value||3.5,f=mkSeq(raw,+$('pgap').value||2.8,+$('pk').value||2,+$('pm').value||1.2,th);$('vcuts').value='debut_video_s,duree_s,frappes,confiance_pct\n'+f.map(x=>x[0].toFixed(1)+','+(x[1]-x[0]).toFixed(1)+','+x[2]+','+(x[3]||0)).join('\n');parseCuts();const kept=f.reduce((s,x)=>s+x[1]-x[0],0),n=raw.h.filter((x,i)=>!raw.r||raw.r[i]>=th).length;$('pinfo').textContent=f.length+' échanges, '+fmt(kept)+' de jeu gardées sur '+fmt(raw.d)+' ('+n+' frappes détectées). Peu d’échanges ? Baisse le seuil de frappe, puis « Recalculer ».'}
+function regroup(){
+ const raw=M().raw;if(!raw||!raw.h){$('pinfo').textContent='Aucune analyse enregistrée pour ce match.';return}
+ const f=mkSeq(raw,+$('pgap').value||5.5,+$('pk').value||2,+$('pm').value||1.2,+$('pth').value||3.5);
+ $('vcuts').value='debut_video_s,duree_s,frappes,confiance_pct,a_verifier\n'+f.map(x=>[x.s.toFixed(1),(x.e-x.s).toFixed(1),x.hits,x.confidence,x.review?'oui':'non'].join(',')).join('\n');
+ parseCuts();const kept=f.reduce((n,x)=>n+x.e-x.s,0),review=f.filter(x=>x.review).length;
+ $('pinfo').textContent=f.length+' séquences conservées · '+fmt(kept)+' gardées sur '+fmt(raw.d)+' · '+review+' à vérifier. Les séquences courtes ne sont pas supprimées.';
+}
 let AX=null,AN=null,wl=null;
-function stopAn(){if(!AN)return;clearInterval(AN.iv);AN=null;vid.pause();vid.playbackRate=1;try{AX.src.disconnect();AX.src.connect(AX.ac.destination)}catch(e){}if(wl){try{wl.release()}catch(e){}wl=null}$('pgo').textContent='Lancer l’analyse'}
+vid.addEventListener('play',()=>{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l}).catch(()=>{})});
+vid.addEventListener('pause',()=>{if(!AN&&wl){try{wl.release()}catch(e){}wl=null}});
+function stopAn(){if(AN){clearInterval(AN.iv);AN=null}vid.pause();vid.playbackRate=1;if(AX){try{AX.sp.onaudioprocess=null;AX.src.disconnect();AX.src.connect(AX.ac.destination)}catch(e){}}if(wl){try{wl.release()}catch(e){}wl=null}$('pgo').textContent='Lancer l’analyse'}
 function finAn(){const raw={h:AN.det.hits,r:AN.det.rs,m:AN.m,d:AN.d};stopAn();M().raw=raw;save();regroup()}
 async function startAn(){if(AN){stopAn();$('pinfo').textContent='Analyse arrêtée.';return}
 if(!vid.getAttribute('src')){$('pinfo').textContent='Choisis d’abord la vidéo du match.';return}
 const d=vid.duration;if(!isFinite(d)||!d){$('pinfo').textContent='Vidéo pas encore prête : attends une seconde et réessaie.';return}
 try{if(!AX){const AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),src=ac.createMediaElementSource(vid),hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),sp=ac.createScriptProcessor(2048,1,1),z=ac.createGain();hp.type='highpass';hp.frequency.value=200;lp.type='lowpass';lp.frequency.value=3000;z.gain.value=0;hp.connect(lp);lp.connect(sp);sp.connect(z);z.connect(ac.destination);src.connect(ac.destination);AX={ac,src,hp,sp}}
 await AX.ac.resume();AX.src.disconnect();AX.src.connect(AX.hp);
-const rate=+$('prate').value,sr=AX.ac.sampleRate,N=Math.round(sr/100),det=mkDet(2.0);
+const rate=+$('prate').value,sr=AX.ac.sampleRate,N=Math.round(sr/100),det=mkDet(1.75);
 AN={m:new Array(Math.ceil(d*4)+8).fill(0),det,d,rate,mx:0};let acc=0,cnt=0;
 AX.sp.onaudioprocess=e=>{if(!AN)return;const x=e.inputBuffer.getChannelData(0),tc=vid.currentTime;for(let i=0;i<x.length;i++){acc+=x[i]*x[i];if(++cnt===N){const ev=Math.sqrt(acc/N);if(ev>AN.mx)AN.mx=ev;det.feed(ev,tc-(x.length-i)/sr*rate);acc=0;cnt=0}}};
 const cv=document.createElement('canvas');cv.width=64;cv.height=15;const cx=cv.getContext('2d',{willReadFrequently:true});let prev=null,lk=-1;
 const samp=()=>{if(!AN)return;const vw=vid.videoWidth,vh=vid.videoHeight;if(vw){cx.drawImage(vid,0,vh*.278,vw,vh*.417,0,0,64,15);const im=cx.getImageData(0,0,64,15).data,g=new Float32Array(960),k=Math.floor(vid.currentTime*4);for(let i=0;i<960;i++)g[i]=.299*im[i*4]+.587*im[i*4+1]+.114*im[i*4+2];if(k!==lk){if(prev){let s=0;for(let i=0;i<960;i++)s+=Math.abs(g[i]-prev[i]);if(k<AN.m.length)AN.m[k]=Math.round(s/960*10)}prev=g;lk=k}}
 if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(samp);else setTimeout(samp,100)};
 vid.currentTime=0;vid.muted=false;vid.playbackRate=rate;await vid.play();samp();
-if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>wl=l).catch(()=>{});
+
 $('pgo').textContent='Arrêter l’analyse';
 AN.iv=setInterval(()=>{if(!AN)return;const t=vid.currentTime;if(vid.ended||t>=d-.5){finAn();return}
 if(vid.paused){$('pinfo').textContent='Lecture interrompue : garde l’écran allumé et l’application ouverte.';vid.play().catch(()=>{});return}
 $('pinfo').textContent='Analyse : '+Math.round(100*t/d)+' % · '+det.hits.length+' sons repérés · reste environ '+fmt((d-t)/rate)+(t>30&&AN.mx<1e-5?' · AUCUN SON REÇU : l’iPhone bloque peut-être le son à cette vitesse, essaie 2× ou utilise la liste du script.':'')},1000)}
-catch(e){stopAn();$('pinfo').textContent='Analyse impossible sur cet appareil : utilise la liste des coupes du script.'}}
+catch(e){stopAn();$('pinfo').textContent='Analyse impossible : '+(e&&e.message?e.message:'erreur inconnue')+'. Vérifie que le format vidéo est lisible par Safari.'}}
 $('pgo').onclick=startAn;$('pre').onclick=regroup;
 let AF={set:0,line:''};
 const isCh=a=>a.ch||(a.g==='Service'&&a.r==='Faute');
@@ -300,8 +377,8 @@ document.body.addEventListener('click',e=>{const b=e.target.closest('button[data
 const csvq=s=>String(s).replace(/,/g,' ');
 function data(){$('exp').value=['Match,Set,Score nous,Score eux,Ligne,Geste,Résultat,Erreur directe,Sauvetage,Temps'].concat(M().actions.map(a=>[csvq(M().name),a.set,a.us,a.th,a.line,a.g,a.r,a.ch?'x':'',a.sv?'x':'',a.t==null?'':a.t].join(','))).join('\n')}
 $('t0').onclick=()=>tab(0);$('t4').onclick=()=>tab(4);$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
-$('msel').onchange=e=>{S.cur=+e.target.value;cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();save();ui();restoreVideoForMatch()};
-$('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return;newMatch(n);$('mname').value='';cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ui();restoreVideoForMatch()};
+$('msel').onchange=e=>{S.cur=+e.target.value;selectedPlayerId='';cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();save();ui();restoreVideoForMatch()};
+$('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return;selectedPlayerId='';newMatch(n);$('mname').value='';cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ui();restoreVideoForMatch()};
 document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.set){cs.set=+d.set;ldSc();ui()}else if(d.s){const k=d.s.slice(0,2),v=d.s[2]==='+'?1:-1;cs[k]=Math.max(0,cs[k]+v);svSc();ui()}
 else if(d.g){cs.g=d.g;cs.t=VT();ui()}else if(d.r)commit(d.r)});
