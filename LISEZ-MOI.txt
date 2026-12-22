@@ -1,0 +1,7 @@
+StatsMorgan v22 - installation depuis l'iPhone
+1. Dans Données > Sauvegarde (Sauvegarde/export dans l'ancienne version), exporte tes matchs par sécurité.
+2. Dans Fichiers, touche le zip : un dossier StatsMorgan_v22 apparaît.
+3. Sur github.com (Safari), ouvre ton dépôt > Add file > Upload files > choose your files.
+4. Choisis les fichiers DANS le dossier (pas le zip) : index.html, sw.js, manifest.webmanifest.
+5. Commit changes, attends 2 minutes, ferme et rouvre l'app deux fois.
+6. Onglet Données, tout en bas : "Version 22".

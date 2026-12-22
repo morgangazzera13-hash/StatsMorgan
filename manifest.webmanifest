@@ -1,11 +1,11 @@
 {
- "name": "Stats volley – Morgan n°10 v14",
+ "name": "Stats volley – Morgan n°10",
  "short_name": "Stats Morgan",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
- "background_color": "#f5f4ef",
- "theme_color": "#f5f4ef",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "lang": "fr",
  "icons": [
   {
