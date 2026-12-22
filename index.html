@@ -62,6 +62,15 @@ svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;str
 #vlist{max-height:420px;overflow-y:auto}.vseg .link{text-align:right;font-size:14px}.vseg{display:grid;grid-template-columns:28px 1fr 1fr 60px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}.vseg input[type=checkbox]{width:22px;height:22px}.vseg label input{min-height:44px;padding:6px 8px}
 details{margin-top:14px}summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translate(-3px,-3px);margin-right:4px}details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
 details.item{margin:0;border-bottom:1px solid var(--line)}details.item>summary{min-height:60px;font-size:18px;font-weight:600}details.item[open]{padding-bottom:18px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g2 label{font-size:14px;color:var(--mut)}.g2 label>*{margin-top:4px;color:var(--ink)}.two{display:grid;grid-template-columns:1fr 84px;gap:8px;margin:12px 0 8px}
+/* suivi */
+#ring{position:absolute;left:0;top:0;border:2.5px solid #fff;border-radius:4px;box-shadow:0 0 0 1.5px #000,inset 0 0 0 1.5px #000;pointer-events:none;z-index:1}#ring b{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);background:#000;color:#fff;font-size:12px;line-height:18px;padding:0 5px;border-radius:4px}
+#trk .prog{margin:12px 0 0}#trtl:not(:empty){margin-bottom:14px}#trk .pri+.pri{margin-top:8px}.tn{background:#d2d2d2}.key .tn{background:#d2d2d2}#trtl .tl button{border-right:0}
+#pkw{position:fixed;inset:0;z-index:20;background:#fff;max-width:560px;margin:auto;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px calc(env(safe-area-inset-bottom,0px) + 84px)}.pkh{display:flex;justify-content:space-between;align-items:center}#pkc{display:block;width:calc(100% + 32px);margin:6px -16px 0;background:#000;aspect-ratio:1280/520}
+#pkg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#pkg button{border-radius:10px;overflow:hidden;border:3px solid transparent;background:#efefef}#pkg button.on{border-color:#000}#pkg canvas{display:block;width:100%}
+.pkb{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;display:flex;gap:8px;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:#fff;border-top:1px solid var(--line)}.pkb .chip{flex:1;min-height:52px;border-radius:12px;font-weight:600}
+/* revue */
+#rv{position:fixed;inset:0;z-index:20;background:#fff;max-width:560px;margin:auto;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 16px calc(env(safe-area-inset-bottom,0px) + 24px)}#rvs{margin-left:auto;margin-right:16px;font-variant-numeric:tabular-nums}#rvc{display:block;width:calc(100% + 32px);margin:4px -16px 0;background:#000}#rvbar{margin:0 -16px;border-radius:0;height:5px}
+.rvc2{display:flex;gap:6px;margin-top:10px;min-height:44px}.rvc2 .chip{padding:0 12px;flex:1 1 auto;white-space:nowrap}#rvq{font-weight:600;font-size:17px;margin:14px 0 10px}.wide2{width:100%;border-radius:12px;min-height:50px;margin-top:8px}#rvr .big2{background:#000;color:#fff;min-height:84px;font-size:22px}#rvline{margin:16px 0 4px}#rvline button{min-height:44px;font-size:15px}
 /* analyse */
 .filt{display:grid;gap:8px}.gauge{margin-top:22px}.gauge .t{display:flex;justify-content:space-between;align-items:baseline}.gauge .t b{font-size:26px;font-weight:700}.scale{position:relative;height:14px;border-radius:7px;background:var(--soft);margin:12px 0 6px}.scale u{position:absolute;top:0;bottom:0;background:#a3a3a3}.scale i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 2px var(--bg)}.scale+small{color:var(--mut);font-size:13px}
 .say{display:grid;gap:10px;margin-top:18px}.say p{padding-left:14px;position:relative}.say p::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;background:var(--good)}.say p.w::before{background:var(--err)}
@@ -95,7 +104,7 @@ details.item{margin:0;border-bottom:1px solid var(--line)}details.item>summary{m
 </section>
 
 <section id="p4" class="hide">
-<div id="vwrap"><video id="vid" playsinline controls preload="auto"></video><div class="player"><button id="vprev" aria-label="Échange précédent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5L8 12l10 7zM5 5v14"/></svg></button><button id="vb5" aria-label="Reculer de 5 secondes">−5</button><button id="vsum" aria-label="Lire seulement les échanges">Résumé</button><button id="vf5" aria-label="Avancer de 5 secondes">+5</button><button id="vnext" aria-label="Échange suivant"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l10 7-10 7zM19 5v14"/></svg></button><button id="vrate" aria-label="Vitesse de lecture">1×</button></div></div>
+<div id="vwrap"><video id="vid" playsinline controls preload="auto"></video><div id="ring" class="hide" aria-hidden="true"><b></b></div><div class="player"><button id="vprev" aria-label="Échange précédent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5L8 12l10 7zM5 5v14"/></svg></button><button id="vb5" aria-label="Reculer de 5 secondes">−5</button><button id="vsum" aria-label="Lire seulement les échanges">Résumé</button><button id="vf5" aria-label="Avancer de 5 secondes">+5</button><button id="vnext" aria-label="Échange suivant"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l10 7-10 7zM19 5v14"/></svg></button><button id="vrate" aria-label="Vitesse de lecture">1×</button></div></div>
 <p class="note" id="vinfo"></p>
 <label class="pick" id="vpick" for="vfile">Choisir la vidéo du match</label><input type="file" id="vfile" accept="video/*" class="vh">
 <p class="note" id="vcopy" aria-live="polite"></p><div class="chips"><button class="chip hide" id="vkeep">Garder une copie dans l’app</button><button class="chip hide" id="vdrop">Supprimer la copie de l’app</button></div>
@@ -107,6 +116,8 @@ details.item{margin:0;border-bottom:1px solid var(--line)}details.item>summary{m
 <div class="g2"><label>Vitesse<select id="prate"><option value="1">1× (plus précis)</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label><label>Méthode<select id="pmode"><option value="auto">Automatique</option><option value="w">Sifflet</option><option value="h">Frappes de balle</option></select></label>
 <label>Écart max (s)<input id="pgap" type="number" value="4" step="0.5"></label><label>Frappes min<input id="pk" type="number" value="3"></label><label>Seuil de frappe<input id="pth" type="number" step="0.5" value="3.5"></label><label>Mouvement min<input id="pm" type="number" step="0.1" value="1.2"></label></div><div class="chips"><button class="chip" id="pre">Recalculer</button></div>
 <p class="note">Liste des échanges (CSV)</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" aria-label="Liste des échanges" placeholder="debut_video_s,duree_s,frappes"></textarea></details></div>
+<div class="block hide" id="trk" style="order:2"><h2>Suivi du joueur</h2><div id="trtl"></div><button class="pri wide" id="trgo">Me suivre sur le terrain</button><div class="prog hide" id="trbar"><i></i></div><button class="pri wide hide" id="trrv">Revoir mes actions</button><button class="chip wide2 hide" id="trck">Vérifier</button><p class="note" id="trmsg" aria-live="polite"></p>
+<div class="chips hide" id="trmore"><button class="chip" id="trhere">Corriger ici</button><button class="chip" id="trring">Masquer le cadre</button><button class="chip" id="trnew">Changer de joueur</button></div></div>
 <div class="block hide" id="sayv"><h2>Saisir en regardant</h2><select class="plsel soft" aria-label="Joueur observé"></select>
 <div id="vset" class="seg" role="group" aria-label="Set"></div><div class="lines"><button id="vlf">Ligne avant</button><button id="vl">Ligne arrière</button></div>
 <div class="g3" id="vg"></div><div class="gr" id="vr"></div><div class="chips"><button class="chip" id="vch">Erreur directe</button><button class="chip hide" id="vsv">Sauvetage</button></div>
@@ -122,11 +133,78 @@ details.item{margin:0;border-bottom:1px solid var(--line)}details.item>summary{m
 <details class="item"><summary>Ouvrir un match reçu</summary><textarea id="lkin" placeholder="Colle le lien reçu ici" aria-label="Lien reçu"></textarea><button class="pri" id="lkgo">Ouvrir le match</button><p class="note" id="lkmsg"></p></details>
 <details class="item"><summary>Sauvegarde</summary><p class="note">Un fichier avec tous tes matchs. Les vidéos n’y sont pas.</p><div class="chips"><button class="pri" id="backupout">Exporter la sauvegarde</button><button class="chip" id="backupinbtn">Importer une sauvegarde</button></div><input type="file" id="backupin" accept=".json,application/json" class="hide"><p class="note" id="backupmsg" aria-live="polite"></p></details>
 <details class="item"><summary>Tableau pour Excel</summary><p class="note">Copie ce texte dans Excel.</p><textarea id="exp" readonly aria-label="Export CSV"></textarea><button class="chip" id="cp">Copier</button><p class="note">Pour importer, colle des lignes dans le même ordre : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Erreur directe, Sauvetage, Temps, Joueur.</p><textarea id="imp" aria-label="Import CSV"></textarea><button class="chip" id="doimp">Importer dans ce match</button><p class="note" id="impmsg"></p></details>
-<button class="danger" id="del">Supprimer ce match</button><p class="note ver">Version 24</p>
+<button class="danger" id="del">Supprimer ce match</button><p class="note ver">Version 26</p>
 </section>
+<div id="pkw" class="hide" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="pkh"><h2 id="pkt"></h2><button class="link" id="pkx">Fermer</button></div><canvas id="pkc"></canvas><p class="note" id="pks" aria-live="polite"></p><div id="pkg"></div><div class="pkb"><button class="chip" id="pkno">Autre image</button><button class="chip" id="pkskip">Passer</button></div></div>
+<div id="rv" class="hide" role="dialog" aria-modal="true" aria-labelledby="rvt"><div class="pkh"><h2 id="rvt"></h2><b id="rvs"></b><button class="link" id="rvx">Fermer</button></div><canvas id="rvc" width="780" height="560"></canvas><div class="prog" id="rvbar"><i></i></div>
+<div class="rvc2"><button class="chip" id="rvback">−4 s</button><button class="chip" id="rvpp">Pause</button><button class="chip" id="rvrate">1,5×</button><button class="chip" id="rvskip">Fin de l’échange</button></div>
+<p id="rvq" aria-live="polite"></p><div id="rvg" class="g3"></div><div id="rvr" class="gr"></div><button class="chip wide2" id="rvno"></button><div class="lines" id="rvline"></div><ul id="rvl" class="acts"></ul></div>
 <div id="toast" role="status"></div>
 
 <script>
+// ===== Suivi d'un joueur : détection (YOLOX nano), apparence, apprentissage, trajectoire. Tout reste sur le téléphone. =====
+const TW=1280,TB=520,TS=416,TX=[0,380,760],TD=128,TQ=24,TF=1168;
+const trMat=(()=>{let a=20261222;const o=new Int8Array(TF*TD);for(let i=0;i<o.length;i++){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;o[i]=((t^t>>>14)>>>0)&1?1:-1}return o})();
+const trGrid=(()=>{const g=[];for(const s of [8,16,32])for(let n=TS/s,y=0;y<n;y++)for(let x=0;x<n;x++)g.push([x,y,s]);return g})();
+const trLin=Float32Array.from({length:256},(_,i)=>{const c=i/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4}),trCb=Float32Array.from({length:4097},(_,i)=>{const t=i/4096;return t>.008856?Math.cbrt(t):7.787*t+16/116});
+// px : bande RGBA 1280 × h ; tenseur BGR 416 × 416 d'une tuile de 520
+function trTile(px,h,x0,out){const k=TB/TS,A=TS*TS;for(let y=0;y<TS;y++){const fy=(y+.5)*k-.5,y0=Math.floor(fy),wy=fy-y0;for(let x=0;x<TS;x++){const i=y*TS+x;if(y0+1>=h){out[i]=out[i+A]=out[i+2*A]=114;continue}
+ const fx=x0+(x+.5)*k-.5,xa=Math.floor(fx),wx=fx-xa,p=(Math.max(0,y0)*TW+Math.max(0,xa))*4,q=(Math.max(0,y0+1)*TW+Math.max(0,xa))*4,a=(1-wx)*(1-wy),b=wx*(1-wy),c=(1-wx)*wy,d=wx*wy,r=xa<0?0:4;
+ for(let ch=0;ch<3;ch++)out[i+(2-ch)*A]=px[p+ch]*a+px[p+r+ch]*b+px[q+ch]*c+px[q+r+ch]*d}}return out}
+function trDecode(o,x0,res){for(let i=0;i<trGrid.length;i++){const p=i*85,s=o[p+4]*o[p+5];if(s<.3)continue;const g=trGrid[i],k=TB/TS,cx=(o[p]+g[0])*g[2]*k,cy=(o[p+1]+g[1])*g[2]*k,w=Math.exp(o[p+2])*g[2]*k,h=Math.exp(o[p+3])*g[2]*k,a=cx-w/2,b=cx+w/2;
+ if((a<4&&x0>0)||(b>TB-4&&x0+TB<TW)||h<40)continue;res.push([a+x0,cy-h/2,b+x0,cy+h/2,s])}}
+function trNms(B){B.sort((a,b)=>b[4]-a[4]);const o=[];for(const b of B){let k=true;for(const c of o){const w=Math.min(b[2],c[2])-Math.max(b[0],c[0]),h=Math.min(b[3],c[3])-Math.max(b[1],c[1]);if(w>0&&h>0){const i=w*h;if(i/((b[2]-b[0])*(b[3]-b[1])+(c[2]-c[0])*(c[3]-c[1])-i)>.6){k=false;break}}}if(k)o.push(b)}return o}
+const trBuf=new Uint8Array(64*128*3),trF=new Float32Array(TF);
+// apparence : couleurs par bande horizontale, puis réduction à 128 nombres
+function trDesc(px,h,b,ext,out,at){const x0=Math.max(0,b[0]|0),x1=Math.min(TW-1,b[2]|0),y0=Math.max(0,b[1]|0),y1=Math.min(h-1,(b[3]+(ext?.32*(b[3]-b[1]):0))|0),w=Math.max(2,x1-x0),hh=Math.max(2,y1-y0),L=trBuf;
+ for(let y=0;y<128;y++){const fy=Math.max(0,Math.min(hh-1.001,(y+.5)*hh/128-.5)),ya=fy|0,wy=fy-ya;for(let x=10;x<54;x++){const fx=Math.max(0,Math.min(w-1.001,(x+.5)*w/64-.5)),xa=fx|0,wx=fx-xa,p=((y0+ya)*TW+x0+xa)*4,q=p+TW*4,a=(1-wx)*(1-wy),bb=wx*(1-wy),c=(1-wx)*wy,d=wx*wy;
+  const R=trLin[px[p]*a+px[p+4]*bb+px[q]*c+px[q+4]*d+.5|0],G2=trLin[px[p+1]*a+px[p+5]*bb+px[q+1]*c+px[q+5]*d+.5|0],B2=trLin[px[p+2]*a+px[p+6]*bb+px[q+2]*c+px[q+6]*d+.5|0];
+  const Y=.212671*R+.71516*G2+.072169*B2,fX=trCb[Math.min(4096,(.412453*R+.35758*G2+.180423*B2)/.950456*4096+.5|0)],fY=trCb[Math.min(4096,Y*4096+.5|0)],fZ=trCb[Math.min(4096,(.019334*R+.119193*G2+.950227*B2)/1.088754*4096+.5|0)],i=(y*64+x)*3;
+  L[i]=Math.max(0,Math.min(255,(116*fY-16)*2.55+.5));L[i+1]=Math.max(0,Math.min(255,500*(fX-fY)+128.5));L[i+2]=Math.max(0,Math.min(255,200*(fY-fZ)+128.5))}}
+ const hs=[new Uint16Array(256),new Uint16Array(256),new Uint16Array(256)],J=new Uint16Array(64),n=44*8;let f=0;trF.fill(0);
+ for(let y=0;y<128;y+=8){hs[0].fill(0);hs[1].fill(0);hs[2].fill(0);J.fill(0);for(let v=y;v<y+8;v++)for(let x=10;x<54;x++){const i=(v*64+x)*3,l=L[i],a=L[i+1],c=L[i+2];hs[0][l]++;hs[1][a]++;hs[2][c]++;J[(l>>6)*16+Math.max(0,Math.min(3,((a-110)/10)|0))*4+Math.max(0,Math.min(3,((c-105)/12.5)|0))]++}
+  for(const q of [.15,.5,.85])for(let c=0;c<3;c++){const t=q*(n-1);let s=0,v=0;while((s+=hs[c][v])<=t)v++;trF[f++]=v/128}
+  for(let k=0;k<64;k++)trF[f++]=Math.sqrt(J[k]/n)*.7}
+ const S=new Float32Array(TD);for(let i=0;i<TF;i++){const v=trF[i];if(v===0)continue;for(let d=0,m=i*TD;d<TD;d++)S[d]+=v*trMat[m+d]}
+ // retrait d'une moyenne grossière inutile ici : le biais est appris
+ const z=TQ/Math.sqrt(TD);for(let d=0;d<TD;d++)out[at+d]=Math.max(-127,Math.min(127,Math.round(S[d]*z/2)))}
+// régression logistique pondérée (Newton) ; X : tableau de [Int8Array,début], y ±1, w poids
+function trFit(X,y,w){const D=TD+1,C=.3,n=X.length;let np=0,nn=0;for(let i=0;i<n;i++)y[i]>0?np+=w[i]:nn+=w[i];const sw=(np+nn)/2,cw=[sw/nn,sw/np],W=new Float64Array(D),k=2/TQ;
+ const F=new Float32Array(n*D);for(let i=0;i<n;i++){for(let d=0;d<TD;d++)F[i*D+d]=X[i][0][X[i][1]+d]*k;F[i*D+TD]=1}
+ const loss=V=>{let s=0;for(let d=0;d<TD;d++)s+=V[d]*V[d]/2;for(let i=0;i<n;i++){let z=0;for(let d=0,o=i*D;d<D;d++)z+=V[d]*F[o+d];z*=y[i];s+=C*w[i]*cw[y[i]>0?1:0]*(z>0?Math.log1p(Math.exp(-z)):-z+Math.log1p(Math.exp(z)))}return s};let cur=loss(W);
+ for(let it=0;it<14;it++){const H=new Float64Array(D*D),g=new Float64Array(D);for(let i=0;i<n;i++){const o=i*D;let z=0;for(let d=0;d<D;d++)z+=W[d]*F[o+d];const p=1/(1+Math.exp(-z)),c=C*w[i]*cw[y[i]>0?1:0],e=c*(p-(y[i]>0?1:0)),q=c*p*(1-p);for(let a=0;a<D;a++){const fa=F[o+a];g[a]+=e*fa;const qa=q*fa;if(qa>1e-9||qa<-1e-9)for(let b=0,r=a*D;b<=a;b++)H[r+b]+=qa*F[o+b]}}
+  for(let d=0;d<D;d++){if(d<TD){g[d]+=W[d];H[d*D+d]+=1}else H[d*D+d]+=1e-6}
+  for(let a=0;a<D;a++){for(let b=0;b<=a;b++){let s=H[a*D+b];for(let c=0;c<b;c++)s-=H[a*D+c]*H[b*D+c];H[a*D+b]=a===b?Math.sqrt(Math.max(s,1e-12)):s/H[b*D+b]}}
+  const u=new Float64Array(D);for(let a=0;a<D;a++){let s=g[a];for(let c=0;c<a;c++)s-=H[a*D+c]*u[c];u[a]=s/H[a*D+a]}for(let a=D-1;a>=0;a--){let s=u[a];for(let c=a+1;c<D;c++)s-=H[c*D+a]*u[c];u[a]=s/H[a*D+a]}
+  let st=1,V,l;do{V=W.map((v,d)=>v-st*u[d]);l=loss(V);st/=2}while(l>cur+1e-9&&st>1e-4);const gain=cur-l;W.set(V);cur=l;if(gain<1e-4*Math.max(1,cur))break}
+ return W}
+const trDot=(W,D,o)=>{let z=W[TD];const k=2/TQ;for(let d=0;d<TD;d++)z+=W[d]*k*D[o+d];return z};
+// meilleure trajectoire dans un échange ; F : [{t,b:[[x0,y0,x1,y1]],tap}] ; -1 = absent ou caché
+function trVit(F,S){const V=[],P=[],NO=-.6;for(let n=0;n<F.length;n++){const B=F[n].b,m=B.length,e=new Float64Array(m+1);for(let j=0;j<m;j++)e[j]=Math.max(-4,Math.min(4,S[n][j]));e[m]=NO;if(F[n].tap!=null){const q=F[n].tap<0?m:F[n].tap;for(let j=0;j<=m;j++)e[j]=j===q?40:-40}
+  if(!n){V.push(e);P.push(null);continue}const A=F[n-1].b,a=A.length,v=V[n-1],o=new Float64Array(m+1),p=new Int16Array(m+1),dt=Math.max(.05,F[n].t-F[n-1].t)/.3;
+  for(let j=0;j<=m;j++){let best=-1e18,q=a;for(let i=0;i<=a;i++){let c;if(i===a)c=j===m?0:-2.2;else if(j===m)c=-2.2;else{const x=A[i],y=B[j],h=(x[3]-x[1]+y[3]-y[1])/2,d=Math.hypot((x[0]+x[2]-y[0]-y[2])/2,(x[3]-y[3]+x[1]-y[1])/2)/h/dt;c=d<.9?-.6*d:-9}const z=v[i]+c;if(z>best){best=z;q=i}}o[j]=best+e[j];p[j]=q}V.push(o);P.push(p)}
+ const R=new Array(F.length);if(!F.length)return R;let j=0;const l=V[V.length-1];for(let i=1;i<l.length;i++)if(l[i]>l[j])j=i;for(let n=F.length-1;n>=0;n--){R[n]=j===F[n].b.length?-1:j;if(n)j=P[n][j]}return R}
+const trRnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+// rallies : [{s,e,F:[{t,b,D,tap}]}], taps : [{b,D,j}] ; apprentissage puis 5 tours sur les passages sûrs
+async function trSolve(rallies,taps,step){const base=()=>{const X=[],y=[],w=[];taps.forEach(p=>p.b.forEach((_,m)=>{for(let v=0;v<2;v++){X.push([p.D,(2*m+v)*TD]);y.push(m===p.j?1:-1);w.push(6)}}));return[X,y,w]};
+ let W=trFit(...base()),S,R,S0,C;for(let it=0;it<6;it++){S=rallies.map(r=>r.F.map(f=>f.b.map((_,m)=>Math.max(trDot(W,f.D,2*m*TD),trDot(W,f.D,(2*m+1)*TD)))));R=rallies.map((r,i)=>trVit(r.F,S[i]));if(!it)S0=S;
+  // note de l'échange avec les seuls touchers : négative si le joueur n'est pas là ou s'il est au fond ; on n'apprend pas dessus
+  C=rallies.map((r,i)=>{let a=0,c=0;R[i].forEach((k,n)=>{if(k>=0&&r.F[n].tap==null){a+=S0[i][n][k];c++}});return c?a/c:-9});if(it===5)break;
+  const P=[],N=[];rallies.forEach((r,i)=>r.F.forEach((f,n)=>{if(C[i]<-.5&&f.tap==null)return;const k=R[i][n],s=S[i][n];if(k<0||s.length<2)return;let o=-1e9;s.forEach((v,m)=>{if(m!==k&&v>o)o=v});if(f.tap===k||(s[k]>1&&s[k]-o>1.5)){for(let v=0;v<2;v++){P.push([f.D,(2*k+v)*TD]);s.forEach((_,m)=>{if(m!==k)N.push([f.D,(2*m+v)*TD])})}}}));
+  const g=trRnd(it+1),pick=(A,n)=>{for(let i=0;i<Math.min(n,A.length);i++){const j=i+Math.floor(g()*(A.length-i)),t=A[i];A[i]=A[j];A[j]=t}return A.slice(0,n)};const[X,y,w]=base();pick(P,1200).forEach(x=>{X.push(x);y.push(1);w.push(1)});pick(N,4000).forEach(x=>{X.push(x);y.push(-1);w.push(1)});W=trFit(X,y,w);if(step)await step((it+1)/6)}
+ return{R,S,C}}
+// bilan d'un échange : part suivie, passages douteux
+function trReview(r,R,S){const n=r.F.length;let v=0,ms=0,runs=[],c=null;for(let i=0;i<n;i++){const k=R[i],s=S[i];let d=k<0;if(k>=0){v++;let o=-4;s.forEach((x,m)=>{if(m!==k&&x>o)o=x});const g=s[k]-Math.max(o,-4);ms+=Math.min(6,g);d=g<1||s[k]<0}if(r.F[i].tap!=null){d=false}if(d){if(c&&i-c.b<=2)c.b=i;else{c={a:i,b:i};runs.push(c)}}}
+ return{cov:n?v/n:0,mar:v?ms/v:0,runs:runs.map(q=>({t0:r.F[q.a].t,t1:r.F[q.b].t,i:(q.a+q.b)>>1})).filter(q=>q.t1-q.t0>=1.2)}}
+// joueur en l'air près de la position suivie : la tête (et souvent les pieds) nettement plus haut que dans les secondes voisines
+function trJumps(r,R,S){const F=r.F,P=[];R.forEach((k,n)=>{if(k>=0)P.push([F[n].t,...F[n].b[k]])});const med=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]},L=[];
+ for(let n=0;n<F.length;n++){const t=F[n].t;if(t<r.s+1.8||t>r.e-.2)continue;
+  let a=null,z=null;for(const p of P){if(p[0]<t-.05)a=p;else if(p[0]>t+.05){z=p;break}}if(!a||!z||z[0]-a[0]>2)continue;const u=(t-a[0])/(z[0]-a[0]),cx=((a[1]+a[3])*(1-u)+(z[1]+z[3])*u)/2;
+  const w=P.filter(q=>{const d=Math.abs(q[0]-t);return d>.7&&d<2.6&&Math.abs((q[1]+q[3])/2-cx)<150});if(w.length<4)continue;const h=med(w.map(q=>q[4]-q[2])),T=med(w.map(q=>q[2])),B=med(w.map(q=>q[4]));
+  F[n].b.forEach((b,m)=>{const x=(b[0]+b[2])/2;if(Math.abs(x-cx)>.55*h||b[3]-b[1]<.45*h)return;const rt=(T-b[1])/h,rb=(B-b[3])/h,me=m===R[n],s=S[n][m];if(!(rt>.3&&rb>-.12||rt>.2&&rb>.25)||rt>1.1||(!me&&s<0)||(t-r.s<4.6&&rb<.25))return;
+   const q=P.filter(q=>q[0]>t-1.7&&q[0]<t-.25),dx=q.length?Math.max(...q.map(q=>Math.abs((q[1]+q[3])/2-x)))/h:0;L.push({t,k:rt+.3*Math.max(0,rb)+(me?.2:0),g:t-r.s<4.6?'Service':dx>.9?'Attaque':'Block',me,s:+s.toFixed(1)})})}
+ const o=[];L.sort((a,b)=>b.k-a.k).forEach(j=>{if(o.every(c=>Math.abs(c.t-j.t)>1.2))o.push(j)});return o.sort((a,b)=>a.t-b.t)}
+
 const G=['Service','Attaque','Block','Réception','Défense','Relais'];
 const RS=['Point','Jouable','Faute','Simple','Dangereuse','Difficile','Aucun'];
 let S={matches:[],cur:null},cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false};
@@ -154,12 +232,13 @@ async function removeVideo(id){const db=await openMediaDB();return new Promise((
  const tx=db.transaction(DB_STORE,'readwrite');tx.objectStore(DB_STORE).delete(String(id));
  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error||new Error('Suppression impossible'));
 })}
+let TR={on:false,taps:[],res:null,id:null},trS=null,trPick=null;
 function attachVideo(blob){
  if(vurl)URL.revokeObjectURL(vurl);
  vurl=URL.createObjectURL(blob);vid.preload='auto';vid.src=vurl;vid.load();
  $('vinfo').textContent='Chargement vidéo…';
 }
-async function restoreVideoForMatch(){if(AN){stopAn();$('pinfo').textContent='Analyse arrêtée : le match a changé.'}else $('pinfo').textContent='';disarm();const token=++videoLoadToken;vid.pause();if(vurl){URL.revokeObjectURL(vurl);vurl=null}vid.removeAttribute('src');vid.load();vinfo();vblob=null;$('vfile').value='';copyUi('');
+async function restoreVideoForMatch(){if(TR.on)TR.stop=true;trLoad();if(AN){stopAn();$('pinfo').textContent='Analyse arrêtée : le match a changé.'}else $('pinfo').textContent='';disarm();const token=++videoLoadToken;vid.pause();if(vurl){URL.revokeObjectURL(vurl);vurl=null}vid.removeAttribute('src');vid.load();vinfo();vblob=null;$('vfile').value='';copyUi('');
  try{const blob=await getVideo(M().id);if(token!==videoLoadToken)return;if(blob){vblob=blob;attachVideo(blob);copyUi('oui',blob)}}
  catch(e){if(token===videoLoadToken)$('vinfo').textContent='Stockage vidéo indisponible sur cet appareil. Tu peux sélectionner à nouveau le fichier.'}
 }
@@ -184,7 +263,7 @@ function cleanAct(a,strict){if(!a||!G.includes(a.g))return null;if(strict&&!RS.i
 function cleanSc(s){const o={};if(s&&typeof s==='object')for(const n of [1,2,3,4,5])if(Array.isArray(s[n]))o[n]=[int(s[n][0],0,99,0),int(s[n][1],0,99,0)];return o}
 const M=()=>S.matches.find(m=>m.id===S.cur)||S.matches[0];
 $('mname').onkeydown=e=>{if(e.key==='Enter')$('mnew').click()};
-function tab(n){[0,1,2,3,4].forEach(i=>{$('p'+i).classList.toggle('hide',i!==n);$('t'+i).classList.toggle('on',i===n)});if(n!==4&&!AN)vid.pause();$('newrow').classList.add('hide');disarm();if(n===0)home();if(n===4){rvid();vinfo()}if(n===2)ana();scrollTo(0,0);if(n===3)data()}
+function tab(n){[0,1,2,3,4].forEach(i=>{$('p'+i).classList.toggle('hide',i!==n);$('t'+i).classList.toggle('on',i===n)});if(n!==4&&!AN&&!TR.on)vid.pause();$('newrow').classList.add('hide');disarm();if(n===0)home();if(n===4){rvid();vinfo()}if(n===2)ana();scrollTo(0,0);if(n===3)data()}
 function head(){$('msel').innerHTML=S.matches.map(m=>`<option value="${m.id}" ${m.id===S.cur?'selected':''}>${esc(m.name)}</option>`).join('')}
 function ui(){head();rres();home();rvid();renderPlayers();$('us').textContent=cs.us;$('th').textContent=cs.th;
 $('sets').innerHTML=[1,2,3,4,5].map(n=>`<button class="${cs.set===n?'on':''}" data-set="${n}">Set ${n}</button>`).join('');
@@ -268,7 +347,7 @@ function syncCuts(){
  M().cutsValidated=false;M().cutsEdited=true;M().cuts=$('vcuts').value;save();renderVideoSummary();vinfo();
 }
 function selectedCuts(){return [...document.querySelectorAll('[data-sel]:checked')].map(x=>+x.dataset.sel).filter(Number.isInteger).sort((a,b)=>a-b)}
-function renderVideoSummary(){
+function renderVideoSummary(){setTimeout(()=>{if(!TR.on)trUi()},0);
  const el=$('vsummary');if(!el)return;const d=vid.duration||M().raw?.d||0;
  if(!VS.segs.length){$('vvalidmsg').textContent='';$('vvalidate').textContent='Valider les échanges';el.innerHTML='<div class="chips"><button class="chip" id="vadd">Ajouter un échange à la main</button></div>';$('vvalidate').classList.add('hide');return}
  $('vvalidate').classList.remove('hide');const total=VS.segs.reduce((a,x)=>a+x.e-x.s,0),st=$('vlist')?$('vlist').scrollTop:0;
@@ -281,7 +360,7 @@ function renderVideoSummary(){
 }
 // curseur de lecture sur la frise : suit la vidéo, se déplace au doigt
 let scr=null,curRaf=0,noClick=0;
-function drawCur(){const c=$('cur'),w=$('tlw');if(!c||!w)return;const d=vid.duration;c.classList.toggle('hide',!d||!isFinite(d)||!vid.getAttribute('src'));if(!d||!isFinite(d))return;
+function drawCur(){ring(scr&&scr.t!=null?scr.t:vid.currentTime);const c=$('cur'),w=$('tlw');if(!c||!w)return;const d=vid.duration;c.classList.toggle('hide',!d||!isFinite(d)||!vid.getAttribute('src'));if(!d||!isFinite(d))return;
  const t=scr&&scr.t!=null?scr.t:vid.currentTime,W=w.clientWidth,x=Math.max(0,Math.min(1,t/d))*W,b=c.firstElementChild;c.style.transform=`translateX(${x}px)`;b.textContent=fmt(t);
  const half=b.offsetWidth/2;b.style.setProperty('--dx',Math.max(half-x,Math.min(0,W-half-x))+'px');mark(t)}
 // surbrillance de l'échange et de l'action en cours de visionnage
@@ -294,7 +373,7 @@ function mark(t){const tl=document.querySelector('.tl');if(!tl)return;tl.classLi
 function runCur(){cancelAnimationFrame(curRaf);const f=()=>{drawCur();if(!vid.paused&&!vid.ended)curRaf=requestAnimationFrame(f)};f()}
 ['play','playing'].forEach(e=>vid.addEventListener(e,runCur));['pause','seeking','seeked','timeupdate','loadedmetadata','emptied'].forEach(e=>vid.addEventListener(e,drawCur));addEventListener('resize',drawCur);
 {const box=$('vsummary'),at=e=>{const r=$('tlw').getBoundingClientRect();return Math.max(0,Math.min(vid.duration-.1,(e.clientX-r.left)/r.width*vid.duration))};
-box.addEventListener('pointerdown',e=>{if(AN||!e.target.closest('.tlw')||!isFinite(vid.duration)||!vid.duration)return;scr={x:e.clientX,id:e.pointerId,t:null,last:0}});
+box.addEventListener('pointerdown',e=>{if(AN||TR.on||!e.target.closest('.tlw')||!isFinite(vid.duration)||!vid.duration)return;scr={x:e.clientX,id:e.pointerId,t:null,last:0}});
 addEventListener('pointermove',e=>{if(!scr||e.pointerId!==scr.id)return;if(scr.t==null&&Math.abs(e.clientX-scr.x)<8)return;scr.t=at(e);drawCur();const n=performance.now();if(n-scr.last>150&&!vid.seeking){scr.last=n;vid.currentTime=scr.t}});
 addEventListener('pointerup',e=>{if(!scr||e.pointerId!==scr.id)return;const s=scr;if(s.t!=null){noClick=performance.now();vid.currentTime=s.t}else if(!e.target.closest('[data-cut]')&&$('tlw')){vid.currentTime=at(e)}scr=null;drawCur()});
 addEventListener('pointercancel',e=>{if(scr&&e.pointerId===scr.id){scr=null;drawCur()}});
@@ -317,7 +396,7 @@ async function goSeg(i,autoplay=false){
  if(autoplay){try{await vid.play()}catch(e){$('vinfo').textContent='Lecture bloquée : '+(e&&e.message?e.message:'appuie sur Lecture dans le lecteur iPhone.')}}
 }
 function videoErrorText(){const e=vid.error;if(!e)return 'Vérifie que la vidéo est bien chargée.';const names={1:'lecture interrompue',2:'erreur réseau ou fichier',3:'décodage impossible (codec ou fichier endommagé)',4:'format/codec non pris en charge'};return 'Erreur vidéo '+e.code+' : '+(names[e.code]||e.message||'erreur inconnue')+(e.message?' — '+e.message:'')+'. Pour un .MOV/HEVC, essaie une copie H.264 en MP4.'}
-vid.addEventListener('loadedmetadata',()=>{renderVideoSummary();vinfo()});
+vid.addEventListener('loadedmetadata',()=>{renderVideoSummary();vinfo();trUi()});
 vid.addEventListener('error',()=>{$('vinfo').textContent=videoErrorText()});
 vid.addEventListener('waiting',()=>{if(VS.on)$('vinfo').textContent='Mise en mémoire tampon…'});
 vid.addEventListener('canplay',()=>{if(VS.on)vinfo()});
@@ -333,7 +412,7 @@ const BIG=300*1024*1024,mo=b=>b>=1024**3?(b/1024**3).toFixed(1).replace('.',',')
 function copyUi(state,b){$('vkeep').classList.toggle('hide',state!=='non');$('vdrop').classList.toggle('hide',state!=='oui');
  $('vcopy').textContent=state==='oui'?'Copie dans l’app : '+mo(b.size)+'.':state==='non'?'Lue depuis ton téléphone ('+mo(b.size)+'), sans copie. Il faudra la choisir à nouveau à la prochaine ouverture. Garde l’original.':''}
 async function keepCopy(b){const id=M().id;$('vcopy').textContent='Copie en cours…';try{await putVideo(id,b);if(id===M().id)copyUi('oui',b)}catch(e){if(id===M().id){copyUi('non',b);$('vcopy').textContent='Copie impossible : pas assez de place. La vidéo reste lisible maintenant, garde l’original.'}}}
-$('vfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;videoLoadToken++;vblob=f;attachVideo(f);
+$('vfile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(TR.on)TR.stop=true;videoLoadToken++;vblob=f;attachVideo(f);
  // une ancienne copie d'une autre vidéo ne sert plus
  if(f.size<=BIG)await keepCopy(f);else{try{await removeVideo(M().id)}catch(x){}copyUi('non',f)}};
 $('vkeep').onclick=()=>{if(vblob&&confirm('Cette copie prendra '+mo(vblob.size)+' de plus sur ton téléphone. Continuer ?'))keepCopy(vblob)};
@@ -452,11 +531,143 @@ function regroup(){
  $('pinfo').textContent='Trouvés grâce '+(how==='sifflet'?'au sifflet.':'aux frappes de balle.')+(review?' '+review+' à vérifier.':'')+(raw.w?'':' Relance l’analyse une fois pour utiliser le sifflet.');
 }
 let AX=null,AN=null,wl=null;
+// ----- stockage local du suivi (séparé des matchs) -----
+const trDb=()=>new Promise((ok,ko)=>{if(!('indexedDB' in window)){ko(new Error('stockage indisponible'));return}const q=indexedDB.open('stats-morgan-suivi',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)});
+const trTx=async(mode,f)=>{const db=await trDb();try{return await new Promise((ok,ko)=>{const tx=db.transaction('s',mode),q=f(tx.objectStore('s'));tx.oncomplete=()=>ok(q&&q.result);tx.onerror=tx.onabort=()=>ko(tx.error||new Error('stockage plein'))})}finally{db.close()}};
+const trPut=(k,v)=>trTx('readwrite',s=>s.put(v,k)),trGet=k=>trTx('readonly',s=>s.get(k)),trRange=id=>IDBKeyRange.bound(id+'/',id+'/\uffff'),trDel=id=>trTx('readwrite',s=>s.delete(trRange(String(id))));
+
+const trKey=r=>r.s.toFixed(1)+'-'+r.e.toFixed(1),trCv=document.createElement('canvas');
+async function trEngine(){if(trS)return trS;const u=f=>new URL(f,location.href).href;let ort;
+ try{ort=await import(u('moteur.js'));ort.env.wasm.numThreads=1;ort.env.wasm.wasmPaths={mjs:u('moteur-aide.js'),wasm:u('moteur.wasm')};const m=await fetch(u('joueurs.onnx'));if(!m.ok)throw 0;const s=await ort.InferenceSession.create(new Uint8Array(await m.arrayBuffer()),{executionProviders:['wasm'],graphOptimizationLevel:'all'});return trS={run:async d=>{const o=await s.run({[s.inputNames[0]]:new ort.Tensor('float32',d,[1,3,TS,TS])});return o[s.outputNames[0]].data}}}
+ catch(e){throw new Error('Le moteur de suivi ne se charge pas. Vérifie que moteur.js, moteur-aide.js, moteur.wasm et joueurs.onnx sont bien sur GitHub, puis réessaie avec du réseau.')}}
+const trTen=new Float32Array(3*TS*TS);
+// image courante de la vidéo : joueurs trouvés et leur apparence
+async function trGrab(want){const vw=vid.videoWidth,vh=vid.videoHeight,H=Math.round(TW*vh/vw),bh=Math.min(TB,H),Y=Math.max(0,H-TB);if(trCv.width!==TW||trCv.height!==bh){trCv.width=TW;trCv.height=bh}
+ const cx=trCv.getContext('2d',{willReadFrequently:true});cx.drawImage(vid,0,Y*vw/TW,vw,bh*vw/TW,0,0,TW,bh);const px=cx.getImageData(0,0,TW,bh).data,en=await trEngine(),B=[];
+ for(const x of TX){trTile(px,bh,x,trTen);trDecode(await en.run(trTen),x,B)}
+ let b=trNms(B).filter(q=>q[3]-q[1]>=(want||0)).map(q=>q.slice(0,4));b.sort((p,q)=>p[0]-q[0]);const D=new Int8Array(b.length*2*TD);b.forEach((q,m)=>{trDesc(px,bh,q,0,D,2*m*TD);trDesc(px,bh,q,1,D,(2*m+1)*TD)});return{b,D,Y,bh}}
+const trPaint=()=>new Promise(ok=>{let d=false;const f=()=>{if(!d){d=true;ok()}};if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(f);setTimeout(f,350)});
+const trMin=()=>{const h=TR.taps.filter(t=>t.j>=0).map(t=>t.b[t.j][3]-t.b[t.j][1]).sort((a,b)=>a-b);return h.length?.45*h[h.length>>1]:0};
+const trMsg=t=>{$('trmsg').textContent=t};
+async function trLoad(){const id=M().id;TR={on:false,taps:[],res:null,id};trUi();try{const t=await trGet(id+'/t'),p=await trGet(id+'/p');if(TR.id!==id||M().id!==id)return;TR.taps=t||[];TR.res=p||null}catch(e){}trUi()}
+
+// ----- toucher le joueur sur une image -----
+async function trAsk(t,o){if(!vid.getAttribute('src')||!vid.videoWidth){toast('Choisis d’abord la vidéo du match');return null}VS.on=false;vid.pause();vinfo();
+ $('pkw').classList.remove('hide');document.body.style.overflow='hidden';$('pkt').textContent=o.title;$('pks').textContent='Je cherche les joueurs…';$('pkg').innerHTML='';$('pkno').textContent=o.no;$('pkskip').classList.toggle('hide',!o.skip);
+ const c=$('pkc'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);let f;
+ try{await seekVideo(t);await trPaint();f=await trGrab(0)}catch(e){$('pks').textContent=e.message||'Image illisible.';return new Promise(ok=>{trPick={end:()=>ok(null),no:()=>ok(null),skip:()=>ok(null)}})}
+ f.t=vid.currentTime;c.width=TW;c.height=f.bh;g.drawImage(trCv,0,0);g.lineWidth=4;g.strokeStyle='#fff';f.b.forEach(b=>g.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]));
+ $('pks').textContent=f.b.length?(o.sub||'Touche ta photo.'):'Aucun joueur trouvé sur cette image.';
+ f.b.forEach((b,j)=>{const e=document.createElement('button'),k=document.createElement('canvas'),h=b[3]-b[1],w=Math.max(b[2]-b[0],h*.5),x=(b[0]+b[2])/2-w/2;k.width=96;k.height=168;k.getContext('2d').drawImage(trCv,x-w*.08,b[1]-h*.05,w*1.16,h*1.16,0,0,96,168);e.append(k);e.dataset.pk=j;e.setAttribute('aria-label','Joueur '+(j+1));if(o.sug&&Math.abs((b[0]+b[2])/2-o.sug)<20)e.classList.add('on');$('pkg').append(e)});
+ return new Promise(ok=>{trPick={f,end:v=>ok(v?{...f,j:v.j}:null),no:()=>ok(o.no==='Autre image'?'autre':{...f,j:-1}),skip:()=>ok('passer')}})}
+function trClose(){$('pkw').classList.add('hide');document.body.style.overflow='';trPick=null}
+$('pkg').onclick=e=>{const b=e.target.closest('[data-pk]');if(b&&trPick&&trPick.f){const p=trPick;trPick=null;p.end({j:+b.dataset.pk})}};
+$('pkc').onclick=e=>{if(!trPick||!trPick.f)return;const r=$('pkc').getBoundingClientRect(),k=TW/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;let q=-1,d=60;trPick.f.b.forEach((b,j)=>{const z=Math.max(b[0]-x,x-b[2],b[1]-y,y-b[3],0)+Math.abs((b[0]+b[2])/2-x)/20;if(z<d){d=z;q=j}});if(q>=0){const p=trPick;trPick=null;p.end({j:q})}};
+$('pkno').onclick=()=>{if(trPick){const p=trPick;trPick=null;p.no()}};$('pkskip').onclick=()=>{if(trPick){const p=trPick;trPick=null;p.skip()}};$('pkx').onclick=()=>{if(trPick){const p=trPick;trPick=null;p.end(null)}else trClose()};
+
+async function trStart(){if(TR.on){TR.stop=true;return}if(AN){toast('Attends la fin de la recherche');return}if(!VS.segs.length){toast('Trouve d’abord les échanges');return}if(!vid.getAttribute('src')){toast('Choisis d’abord la vidéo du match');return}
+ const id=M().id;if(TR.taps.filter(t=>t.j>=0).length<4){const L=VS.segs.filter(s=>s.e-s.s>4),Q=[.12,.3,.5,.72,.2,.4,.62,.85,.05,.95,.25,.56,.78],seen=new Set();let n=TR.taps.filter(t=>t.j>=0).length;
+  for(const q of Q){const s=(L.length?L:VS.segs)[Math.min((L.length||VS.segs.length)-1,Math.floor(q*(L.length||VS.segs.length)))],k=trKey(s);if(seen.has(k))continue;seen.add(k);
+   const r=await trAsk(s.s+Math.min(2.2,(s.e-s.s)*.3),{title:`Touche-toi (${n+1} sur 4)`,no:'Autre image'});if(!r){trClose();return}if(r==='autre')continue;TR.taps.push(trTap(r));trPut(id+'/t',TR.taps).catch(()=>{});if(++n===4)break}
+  trClose();if(n<2){trMsg('Il faut te toucher sur au moins 2 images. Filme depuis votre côté du terrain pour être bien visible.');return}}
+ await trScan(id)}
+const trTap=r=>({t:r.t,b:r.b,D:r.D,j:r.j});
+
+// ----- analyse échange par échange ; chaque échange terminé est enregistré, on peut reprendre -----
+async function trScan(id){const segs=VS.segs.map(s=>({s:s.s,e:s.e})),tot=segs.reduce((a,s)=>a+s.e-s.s,0),hm=trMin();TR.on=true;TR.stop=false;trUi();VS.on=false;vid.muted=true;let done=0,work=0,nf=0,err='';const t0=performance.now();TR.rate=TR.rate||1.5;
+ try{trMsg('Préparation…');await trEngine();
+  for(const r of segs){if(TR.stop||M().id!==id)break;const k=id+'/r/'+trKey(r);if(await trGet(k)){done+=r.e-r.s;continue}
+   const F=await trRally(r,hm,x=>{const w=work+x,p=(performance.now()-t0)/1000;$('trbar').firstElementChild.style.width=100*(done+x)/tot+'%';trMsg(w>4?'Encore '+fmt(p/w*(tot-done-x))+' environ. Garde l’écran allumé.':'Suivi en cours. Garde l’écran allumé.')});
+   if(TR.stop||M().id!==id)break;nf+=F.length;await trPut(k,F);done+=r.e-r.s;work+=r.e-r.s}
+ }catch(e){err=e&&e.message||'erreur inconnue'}
+ const full=done>=tot-.5,sec=(performance.now()-t0)/1000;vid.pause();vid.muted=false;vid.playbackRate=1;TR.on=false;if(wl){try{wl.release()}catch(e){}wl=null}
+ if(M().id!==id)return;trUi();if(err){trMsg('Suivi interrompu : '+err);return}if(nf)TR.spd={sec:Math.round(sec),fps:nf/sec};if(done>0)await trFinish(id);if(!full)trMsg('Suivi en pause. Les échanges déjà faits sont gardés.')}
+function trRally(r,hm,prog2){return new Promise(async(ok,ko)=>{const F=[];let last=-9,busy=false,end=false,seen=performance.now();const fin=e=>{if(end)return;end=true;clearInterval(iv);vid.pause();e?ko(e):ok(F)};
+ const iv=setInterval(()=>{if(TR.stop){fin();return}if(!busy&&performance.now()-seen>2500){if(vid.ended||vid.currentTime>=r.e-.1){fin();return}seen=performance.now();trMsg('Lecture interrompue : garde l’app ouverte et l’écran allumé.');vid.play().catch(()=>{});arm()}},500);
+ const one=async t=>{if(end||busy)return;if(t>=r.e||vid.ended){fin();return}if(t<r.s-.4||t-last<.17){arm();return}busy=true;const a=performance.now();
+  try{const f=await trGrab(hm);F.push({t:+t.toFixed(2),b:f.b.map(b=>b.map(v=>Math.round(v))),D:f.D});last=t}catch(e){fin(e);return}
+  // vitesse de lecture réglée sur ce que le téléphone arrive à suivre
+  const c=(performance.now()-a)/1000;TR.cost=TR.cost?TR.cost*.8+c*.2:c;TR.rate=Math.max(.5,Math.min(3,.22/(TR.cost+.02)));if(Math.abs(vid.playbackRate-TR.rate)>.12)vid.playbackRate=Math.round(TR.rate*10)/10;prog2(t-r.s);busy=false;seen=performance.now();arm()};
+ let armed=0;const arm=()=>{if(end)return;const me=++armed;if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback((n,m)=>{if(me===armed)one(m.mediaTime)});else setTimeout(()=>{if(me===armed)one(vid.currentTime)},40)};
+ vid.pause();await seekVideo(r.s);vid.playbackRate=Math.round(TR.rate*10)/10;arm();try{await vid.play()}catch(e){fin(new Error('la lecture est bloquée, touche Lecture puis réessaie'))}})}
+
+// ----- apprentissage, trajectoires et passages à vérifier -----
+async function trFinish(id){trMsg('Calcul du suivi…');await new Promise(r=>setTimeout(r,30));const ra=[];for(const s of VS.segs){const F=await trGet(id+'/r/'+trKey(s));if(F&&F.length)ra.push({s:s.s,e:s.e,F:F.slice()})}if(!ra.length||M().id!==id)return;
+ const hm=trMin(),used=[];TR.taps.forEach(p=>{const r=ra.find(r=>p.t>=r.s-1&&p.t<=r.e+1);if(r){r.F=r.F.filter(f=>Math.abs(f.t-p.t)>.1);r.F.push({t:p.t,b:p.b,D:p.D,tap:p.j});used.push(r)}});used.forEach(r=>r.F.sort((a,b)=>a.t-b.t));
+ const{R,S,C}=await trSolve(ra,TR.taps,x=>new Promise(r=>{trMsg('Calcul du suivi… '+Math.round(100*x)+' %');setTimeout(r,0)}));if(M().id!==id)return;
+ const out=ra.map((r,i)=>{const v=trReview(r,R[i],S[i]),st=v.cov<.5||C[i]<-.5&&!r.F.some(f=>f.tap>=0)?0:1;return{s:r.s,e:r.e,st,cov:v.cov,mar:v.mar,runs:v.runs.map(q=>{const j=R[i][q.i],b=j>=0?r.F[q.i].b[j]:null;return{t:r.F[q.i].t,t0:q.t0,t1:q.t1,d:q.t1-q.t0,x:b?(b[0]+b[2])/2:0}}),J:st?trJumps(r,R[i],S[i]).map(j=>({t:j.t,g:j.g})):[],P:r.F.flatMap((f,n)=>R[i][n]<0?[]:[[f.t,...f.b[R[i][n]]]])}});
+ TR.res={v:1,r:out,Y:Math.max(0,Math.round(TW*vid.videoHeight/vid.videoWidth)-TB),spd:TR.spd||(TR.res&&TR.res.spd)||null,skip:TR.res&&TR.res.skip||[]};try{await trPut(id+'/p',TR.res)}catch(e){trMsg('Stockage plein : le suivi ne sera pas gardé.')}trUi();drawCur()}
+// un passage déjà vérifié ou passé n'est pas proposé deux fois
+const trSeen=q=>TR.taps.some(p=>p.t>=q.t0-1&&p.t<=q.t1+1)||(TR.res.skip||[]).some(t=>t>=q.t0-1&&t<=q.t1+1);
+const trTodo=()=>!TR.res?[]:TR.res.r.filter(r=>r.st).flatMap(r=>r.runs.filter(q=>!trSeen(q))).sort((a,b)=>b.d-a.d).slice(0,10);
+async function trCheck(){const id=M().id,L=trTodo();if(!L.length)return;let n=0;for(const q of L){const r=await trAsk(q.t,{title:`Où es-tu ? (${++n} sur ${L.length})`,no:'Je n’y suis pas',skip:true,sug:q.x,sub:q.x?'J’hésite. Touche ta photo.':'Je t’ai perdu. Touche ta photo.'});if(!r){break}if(r==='passer'){(TR.res.skip=TR.res.skip||[]).push(q.t);trPut(id+'/p',TR.res).catch(()=>{});continue}TR.taps.push(trTap(r));TR.fix=true;await trPut(id+'/t',TR.taps).catch(()=>{})}
+ trClose();if(TR.fix){TR.fix=false;await trFinish(id)}else trUi()}
+async function trFixHere(){const id=M().id,r=await trAsk(vid.currentTime,{title:'Où es-tu ?',no:'Je n’y suis pas'});trClose();if(!r)return;TR.taps.push(trTap(r));await trPut(id+'/t',TR.taps).catch(()=>{});await trFinish(id)}
+
+// ===== Revue des actions : échange par échange, vue rapprochée du joueur, propositions au filet, score =====
+let RV=null;
+// sauts (service, attaque, block) repérés sur la trajectoire : la tête et les pieds montent par rapport aux secondes voisines ; l'élan sépare attaque et block
+function rvJumps(r){if(r.J)return r.J;const P=r.P,L=[],med=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]};for(let i=0;i<P.length;i++){const p=P[i];if(p[0]<r.s+1.8||p[0]>r.e-.2)continue;const w=P.filter(q=>{const d=Math.abs(q[0]-p[0]);return d>.7&&d<2.6&&Math.abs(q[1]+q[3]-p[1]-p[3])/2<140});if(w.length<4)continue;
+ const h=med(w.map(q=>q[4]-q[2])),rt=(med(w.map(q=>q[2]))-p[2])/h,rb=(med(w.map(q=>q[4]))-p[4])/h;if(rt>.3&&rb>-.12||rt>.2&&rb>.25){const a=P.filter(q=>q[0]>p[0]-1.7&&q[0]<p[0]-.25),dx=a.length?Math.max(...a.map(q=>Math.abs(q[1]+q[3]-p[1]-p[3])/2))/h:0;L.push({t:p[0],k:rt+.3*Math.max(0,rb),g:p[0]-r.s<4.6?'Service':dx>.9?'Attaque':'Block'})}}
+ const o=[];L.sort((a,b)=>b.k-a.k).forEach(z=>{if(o.every(c=>Math.abs(c.t-z.t)>1.2))o.push(z)});return o.sort((a,b)=>a.t-b.t)}
+const rvRes=s=>TR.res?TR.res.r.find(q=>trKey(q)===trKey(s)&&q.st):null;
+const rvCount=()=>TR.res?VS.segs.reduce((n,s)=>{const r=rvRes(s);return n+(r?rvJumps(r).length:0)},0):0;
+async function rvOpen(){if(TR.on||AN){toast('Attends la fin de l’analyse');return}if(!VS.segs.length||!vid.getAttribute('src'))return;const m=M();let i=m.rv&&m.rv.i||0;
+ if(i>=VS.segs.length){if(!confirm('Tu as déjà revu tout le match. Recommencer ? Tes actions actuelles sont gardées.'))return;i=0}
+ else if(!i&&m.actions.some(a=>a.t!=null)&&!confirm('Ce match a déjà des actions notées. La revue en ajoutera de nouvelles : pour éviter les doublons, tu peux d’abord les effacer dans Saisie. Continuer ?'))return;
+ VS.on=false;vid.pause();vid.muted=false;vinfo();RV={i,rate:1.5,st:'play',cx:0,cy:0,sz:0};$('rv').classList.remove('hide');document.body.style.overflow='hidden';rvGo(i);RV.raf=requestAnimationFrame(rvTick)}
+function rvClose(){if(!RV)return;cancelAnimationFrame(RV.raf);RV=null;vid.pause();vid.playbackRate=1;$('rv').classList.add('hide');document.body.style.overflow='';cs.g=null;cs.t=undefined;ui();trUi()}
+async function rvGo(i){const m=M();m.rv={i};save();if(i>=VS.segs.length){rvClose();toast('Revue terminée');tab(2);return}
+ const s=VS.segs[i],r=rvRes(s);RV.i=i;RV.s=s;RV.r=r;RV.props=r?rvJumps(r).filter(p=>!m.actions.some(a=>a.t!=null&&(a.g==='Attaque'||a.g==='Block'||a.g==='Service')&&Math.abs(a.t-p.t)<1)):[];RV.cur=null;RV.st='wait';RV.sz=0;cs.g=null;rvUi();const tok=RV.tok=(RV.tok||0)+1;await seekVideo(s.s+.5);if(!RV||RV.tok!==tok)return;RV.st='play';rvUi();rvPlay()}
+function rvPlay(){if(!RV)return;vid.playbackRate=RV.st==='prop'?1:RV.rate;vid.play().catch(()=>{});rvUi()}
+// position lissée du joueur, dans l'image de la vidéo
+function rvPos(t){const P=RV.r&&RV.r.P;if(!P||!P.length)return null;let a=0,z=P.length;while(a<z){const m=a+z>>1;P[m][0]<t?a=m+1:z=m}const p=P[Math.max(0,a-1)],q=P[Math.min(P.length-1,a)],k=q[0]>p[0]?Math.max(0,Math.min(1,(t-p[0])/(q[0]-p[0]))):0,b=[1,2,3,4].map(i=>p[i]+(q[i]-p[i])*k);b.near=Math.min(Math.abs(t-p[0]),Math.abs(q[0]-t))<.9;return b}
+function rvDraw(){const c=$('rvc'),g=c.getContext('2d'),vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;const z=vw/TW,b=rvPos(vid.currentTime),Y=TR.res?TR.res.Y:0;let sw,sh,sx,sy;
+ if(b){if(!RV.sz){const h=RV.r.P.map(p=>p[4]-p[2]).sort((x,y)=>x-y);RV.sz=Math.max(200,Math.min(560,4*h[h.length>>1]));RV.cx=(b[0]+b[2])/2;RV.cy=(b[1]+b[3])/2+Y}
+  RV.cx+=((b[0]+b[2])/2-RV.cx)*.14;RV.cy+=((b[1]+b[3])/2+Y-RV.cy)*.14;sh=Math.min(vh,RV.sz*z);sw=Math.min(vw,sh*c.width/c.height);sx=Math.max(0,Math.min(vw-sw,RV.cx*z-sw/2));sy=Math.max(0,Math.min(vh-sh,(RV.cy-RV.sz*.1)*z-sh/2))}
+ else{sw=vw;sh=Math.min(vh,vw*c.height/c.width);sx=0;sy=vh-sh}
+ g.fillRect(0,0,c.width,c.height);const k=Math.min(c.width/sw,c.height/sh);g.drawImage(vid,sx,sy,sw,sh,(c.width-sw*k)/2,(c.height-sh*k)/2,sw*k,sh*k);
+ if(b&&b.near){const x=((b[0]+b[2])/2*z-sx)*k,y=((b[1]+Y)*z-sy)*k-12;g.beginPath();g.moveTo(x,y);g.lineTo(x-11,y-16);g.lineTo(x+11,y-16);g.closePath();g.lineWidth=5;g.strokeStyle='#000';g.stroke();g.fillStyle='#fff';g.fill();g.fillStyle='#000'}}
+function rvTick(){if(!RV)return;RV.raf=requestAnimationFrame(rvTick);rvDraw();const t=vid.currentTime,p=RV.props&&RV.props[0];$('rvbar').firstElementChild.style.width=RV.s?Math.max(0,Math.min(100,100*(t-RV.s.s)/(RV.s.e-RV.s.s)))+'%':0;if(vid.seeking)return;
+ if(RV.st==='play'){if(p&&t>=p.t+.9){RV.st='prop';RV.cur=p;cs.g=p.g;cs.line=p.g==='Service'?'Arrière':'Avant';rvPlay()}else if(t>=RV.s.e-.2||vid.ended){vid.pause();RV.st='end';rvUi()}}
+ else if(RV.st==='prop'&&(t>=RV.cur.t+1||vid.ended)){vid.currentTime=Math.max(0,RV.cur.t-1.4);if(vid.paused)vid.play().catch(()=>{})}}
+function rvUi(){if(!RV)return;const s=RV.st,L=M().actions.filter(a=>RV.s&&a.t!=null&&a.t>=RV.s.s&&a.t<=RV.s.e);$('rvt').textContent=`Échange ${RV.i+1} sur ${VS.segs.length}`;$('rvs').textContent=`Set ${cs.set}, ${cs.us}–${cs.th}`;
+ $('rvline').innerHTML=['Avant','Arrière'].map(l=>`<button class="${cs.line===l?'on':''}" data-rl="${l}">${l==='Avant'?'Ligne avant':'Ligne arrière'}</button>`).join('');
+ $('rvq').textContent=s==='prop'?'C’était quoi ?':s==='res'?`${cs.g} : quel résultat ?`:s==='end'?'Qui marque ce point ?':RV.r?'Touche le geste quand tu joues le ballon.':'Pas de suivi ici : touche le geste quand tu joues le ballon.';
+ $('rvg').innerHTML=s==='end'?'':(s==='prop'?['Service','Attaque','Block']:G).map(g=>`<button class="${cs.g===g?'on':''}" data-rg="${g}">${g}</button>`).join('');
+ $('rvr').innerHTML=s==='end'?'<button class="big2" data-rw="us">Nous</button><button class="big2" data-rw="th">Eux</button>':s==='prop'||s==='res'?resBtns():'';
+ $('rvno').classList.toggle('hide',!(s==='prop'||s==='res'||s==='end'));$('rvno').textContent=s==='prop'?'Pas une action':s==='res'?'Annuler':'Point à rejouer';
+ $('rvback').classList.toggle('hide',s==='prop'||s==='res');$('rvrate').classList.toggle('hide',s==='prop'||s==='res'||s==='end');$('rvrate').textContent=String(RV.rate).replace('.',',')+'×';$('rvskip').classList.toggle('hide',!(s==='play'||s==='wait'));$('rvpp').classList.toggle('hide',s!=='play');$('rvpp').textContent=vid.paused?'Lire':'Pause';
+ $('rvl').innerHTML=actRows(L.slice().reverse(),a=>fmt(a.t))}
+function rvAct(r){const t=RV.st==='prop'?RV.cur.t:RV.t;cs.t=Math.round(t*10)/10;const g=cs.g;commit(r);const a=M().actions[M().actions.length-1];if(a.playerId==null)a.playerId=M().player||null;save();cs.g=null;const was=RV.st;if(was==='prop'){RV.props.shift();RV.cur=null}RV.st='play';if(was==='prop'&&vid.currentTime<t+.9)seekVideo(t+1).then(()=>rvPlay());rvPlay()}
+$('rvg').onclick=e=>{const b=e.target.closest('[data-rg]');if(!b||!RV)return;cs.g=b.dataset.rg;if(RV.st==='play'){RV.t=Math.max(0,vid.currentTime-.4*RV.rate);RV.st='res';vid.pause()}rvUi()};
+$('rvr').onclick=e=>{if(!RV)return;const b=e.target.closest('[data-r]'),w=e.target.closest('[data-rw]');if(b&&cs.g)rvAct(b.dataset.r);else if(w){cs[w.dataset.rw]++;svSc();const a=Math.max(cs.us,cs.th),d=Math.abs(cs.us-cs.th);if(a>=(cs.set===5?15:25)&&d>=2){toast(`Set ${cs.set} terminé : ${cs.us}–${cs.th}`);if(cs.set<5){cs.set++;cs.us=cs.th=0;svSc()}}rvGo(RV.i+1)}};
+$('rvno').onclick=()=>{if(!RV)return;if(RV.st==='end'){rvGo(RV.i+1);return}const t=RV.st==='prop'?RV.cur.t+1:null;if(RV.st==='prop'){RV.props.shift();RV.cur=null}cs.g=null;RV.st='play';if(t!=null&&vid.currentTime<t)seekVideo(t).then(()=>rvPlay());rvPlay()};
+$('rvback').onclick=()=>{if(!RV)return;if(RV.st==='end')RV.st='play';vid.currentTime=Math.max(RV.s.s,vid.currentTime-4);rvPlay()};
+$('rvrate').onclick=()=>{RV.rate=RV.rate===1?1.5:RV.rate===1.5?2:1;rvPlay()};$('rvskip').onclick=()=>{vid.pause();RV.st='end';rvUi()};$('rvpp').onclick=()=>{if(vid.paused)rvPlay();else{vid.pause();setTimeout(rvUi,60)}};
+$('rvline').onclick=e=>{const b=e.target.closest('[data-rl]');if(b){cs.line=b.dataset.rl;rvUi()}};$('rvx').onclick=rvClose;$('trrv').onclick=()=>rvOpen();
+$('rvl').addEventListener('click',e=>{e.stopPropagation()});
+// ----- cadre sur la vidéo -----
+let trLast=null;function ring(t){const e=$('ring');if(!e)return;const L=!TR.on&&TR.res&&!$('trring').matches('.off')?TR.res.r:null;let b=null;
+ if(L){const r=trLast&&t>=trLast.s-.5&&t<=trLast.e+.5&&L.includes(trLast)?trLast:L.find(r=>t>=r.s-.5&&t<=r.e+.5);trLast=r||null;if(r&&r.st){const P=r.P;let a=0,z=P.length;while(a<z){const m=a+z>>1;P[m][0]<t?a=m+1:z=m}const p=P[a-1],q=P[a];if(p&&q&&q[0]-p[0]<=1.8){const k=(t-p[0])/(q[0]-p[0]||1);b=[1,2,3,4].map(i=>p[i]+(q[i]-p[i])*k)}else if(p&&t-p[0]<.35)b=p.slice(1);else if(q&&q[0]-t<.35)b=q.slice(1)}}
+ e.classList.toggle('hide',!b);if(!b)return;const vw=vid.videoWidth,vh=vid.videoHeight,W=vid.clientWidth,H=vid.clientHeight,k=Math.min(W/vw,H/vh),z=k*vw/TW,ox=vid.offsetLeft+(W-vw*k)/2,oy=vid.offsetTop+(H-vh*k)/2,Y=TR.res.Y;
+ e.style.transform=`translate(${ox+b[0]*z-3}px,${oy+(b[1]+Y)*z-3}px)`;e.style.width=(b[2]-b[0])*z+6+'px';e.style.height=(b[3]-b[1])*z+6+'px'}
+
+function trUi(){const has=VS.segs.length>0&&!!vid.getAttribute('src'),r=TR.res,n=TR.taps.filter(t=>t.j>=0).length,p=M().players.find(p=>p.id===M().player);$('trk').classList.toggle('hide',!has);$('ring').firstElementChild.textContent=p?(p.number||p.name.slice(0,3)):'';
+ $('trgo').textContent=TR.on?'Mettre en pause':r?'Compléter le suivi':n>=4?'Reprendre le suivi':'Me suivre sur le terrain';$('trbar').classList.toggle('hide',!TR.on);
+ const miss=r?VS.segs.filter(s=>!r.r.some(q=>trKey(q)===trKey(s))).length:0;$('trgo').classList.toggle('hide',!!r&&!miss&&!TR.on);const L=trTodo();
+ const nj=r?rvCount():0,ri=M().rv&&M().rv.i||0;$('trrv').classList.toggle('hide',TR.on||!r||!r.r.some(q=>q.st));$('trrv').textContent=ri&&ri<VS.segs.length?`Continuer la revue (échange ${ri+1} sur ${VS.segs.length})`:`Revoir mes actions${nj?` (${nj} trouvée${nj>1?'s':''})`:''}`;$('trck').classList.toggle('hide',TR.on||!L.length);$('trck').textContent=`Vérifier ${L.length} passage${L.length>1?'s':''} du suivi`;$('trmore').classList.toggle('hide',TR.on||!r);
+ if(TR.on)return;const d=vid.duration||1;$('trtl').innerHTML=r?`<div class="tl">${r.r.map(q=>{const w=q.st&&q.runs.some(z=>!trSeen(z));return`<button class="${q.st?w?'tv':'tk':'tn'}" data-tr="${q.s}" style="left:${100*q.s/d}%;width:${Math.max(.4,100*(q.e-q.s)/d)}%" aria-label="Échange à ${fmt(q.s)} : ${q.st?w?'à vérifier':'suivi':'non suivi'}"></button>`}).join('')}</div><div class="headrow" style="margin-top:0"><b>Suivi sur ${r.r.filter(q=>q.st).length} échanges sur ${VS.segs.length}</b></div><div class="key"><span><i class="tk"></i>Suivi</span><span><i class="tv"></i>À vérifier</span><span><i class="tn"></i>Non suivi</span></div>`:'';
+ trMsg(r?(r.spd?`Analyse en ${fmt(r.spd.sec)}, ${r.spd.fps.toFixed(1).replace('.',',')} images par seconde.`:''):n?'':'Touche-toi sur 4 images, l’app te suit ensuite toute seule. Filme depuis votre côté du terrain.')}
+$('trgo').onclick=()=>trStart();$('trck').onclick=()=>trCheck();$('trhere').onclick=()=>trFixHere();$('trring').onclick=()=>{const o=$('trring').classList.toggle('off');$('trring').textContent=o?'Afficher le cadre':'Masquer le cadre';drawCur()};
+$('trnew').onclick=async()=>{if(!confirm('Effacer le suivi de ce match et choisir de nouveau le joueur ?'))return;await trDel(M().id).catch(()=>{});TR={on:false,taps:[],res:null,id:M().id};trUi();drawCur()};
+$('trtl').onclick=e=>{const b=e.target.closest('[data-tr]');if(b){VS.on=false;vinfo();seekVideo(+b.dataset.tr).then(()=>vid.play().catch(()=>{}))}};
+
 vid.addEventListener('play',()=>{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l}).catch(()=>{})});
-vid.addEventListener('pause',()=>{if(!AN&&wl){try{wl.release()}catch(e){}wl=null}});
+vid.addEventListener('pause',()=>{if(!AN&&!TR.on&&wl){try{wl.release()}catch(e){}wl=null}});
 function stopAn(){setProg(null);if(AN){clearInterval(AN.iv);AN=null}vid.pause();vid.playbackRate=1;$('vrate').textContent='1×';if(AX){try{AX.sp.onaudioprocess=null;AX.src.disconnect();AX.src.connect(AX.ac.destination)}catch(e){}}if(wl){try{wl.release()}catch(e){}wl=null}$('pgo').textContent='Trouver les échanges'}
 function finAn(){$('pinfo').textContent='Calcul des échanges…';const raw={h:AN.det.hits,r:AN.det.rs,m:AN.m,d:AN.d,w:AN.wh.done()};stopAn();M().raw=raw;save();regroup()}
-async function startAn(){if(AN){stopAn();$('pinfo').textContent=VS.segs.length?'Nouvelle analyse arrêtée. Les échanges déjà trouvés sont conservés.':'Analyse arrêtée avant la fin : aucun échange enregistré.';return}
+async function startAn(){if(TR.on){toast('Mets d’abord le suivi en pause');return}if(AN){stopAn();$('pinfo').textContent=VS.segs.length?'Nouvelle analyse arrêtée. Les échanges déjà trouvés sont conservés.':'Analyse arrêtée avant la fin : aucun échange enregistré.';return}
 if(!vid.getAttribute('src')){$('pinfo').textContent='Choisis d’abord la vidéo du match.';return}
 const d=vid.duration;if(!isFinite(d)||!d){$('pinfo').textContent='Vidéo pas encore prête : attends une seconde et réessaie.';return}
 VS.on=false;vinfo();
@@ -477,7 +688,7 @@ AN.iv=setInterval(()=>{if(!AN)return;const t=vid.currentTime;if(vid.ended||t>=d-
 if(vid.paused){$('pinfo').textContent='Lecture interrompue : garde l’écran allumé et l’application ouverte.';vid.play().catch(()=>{});return}
 setProg(t/d);$('pinfo').textContent='Encore '+fmt((d-t)/rate)+' environ. Garde l’écran allumé.'+(t>30&&AN.mx<1e-5?' AUCUN SON REÇU : l’iPhone bloque peut-être le son à cette vitesse, essaie 2× ou utilise la liste du script.':'')},1000)}
 catch(e){stopAn();$('pinfo').textContent='Analyse impossible : '+(e&&e.message?e.message:'erreur inconnue')+'. Vérifie que le format vidéo est lisible par Safari.'}}
-document.addEventListener('click',e=>{if(AN&&e.target.closest('#vsum,#vprev,#vnext,#vrate,#vb5,#vf5,[data-cut],[data-seek]')){e.stopPropagation();e.preventDefault();$('vinfo').textContent='Analyse en cours : arrête-la pour utiliser le lecteur.'}},true);
+document.addEventListener('click',e=>{if((AN||TR.on)&&e.target.closest('#vsum,#vprev,#vnext,#vrate,#vb5,#vf5,[data-cut],[data-seek],[data-tr],#vadd,#vmerge,#vsplit,#vdelete,#pre')){e.stopPropagation();e.preventDefault();$('vinfo').textContent=TR.on?'Suivi en cours : mets-le en pause pour utiliser le lecteur.':'Analyse en cours : arrête-la pour utiliser le lecteur.'}},true);
 $('pgo').onclick=startAn;$('pre').onclick=regroup;
 let AF={set:0,line:'',player:null}; // player null = joueur observé
 const isCh=a=>a.ch||(a.r==='Faute'&&a.g!=='Défense'&&a.g!=='Relais');
@@ -547,7 +758,7 @@ $('backupin').onchange=e=>{
  r.onerror=()=>{$('backupmsg').textContent='Lecture du fichier impossible.'};r.readAsText(f);
  e.target.value='';
 };
-$('del').onclick=()=>{if(armed!==S.cur){armed=S.cur;$('del').textContent='Confirmer : supprimer « '+M().name+' » ?';return}disarm();const removedId=S.cur;S.matches=S.matches.filter(m=>m.id!==removedId);removeVideo(removedId).catch(()=>{});if(!S.matches.length)newMatch('Match 1');S.cur=S.matches[0].id;cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();save();ui();tab(1);restoreVideoForMatch()};
+$('del').onclick=()=>{if(armed!==S.cur){armed=S.cur;$('del').textContent='Confirmer : supprimer « '+M().name+' » ?';return}disarm();const removedId=S.cur;S.matches=S.matches.filter(m=>m.id!==removedId);removeVideo(removedId).catch(()=>{});trDel(removedId).catch(()=>{});if(!S.matches.length)newMatch('Match 1');S.cur=S.matches[0].id;cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();save();ui();tab(1);restoreVideoForMatch()};
 load();S.cur=M().id;ldSc();lcuts();ui();tab(0);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});restoreVideoForMatch();checkHash();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
