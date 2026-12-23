@@ -69,77 +69,105 @@ details.item{margin:0;border-bottom:1px solid var(--line)}details.item>summary{m
 #pkg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#pkg button{border-radius:10px;overflow:hidden;border:3px solid transparent;background:#efefef}#pkg button.on{border-color:#000}#pkg canvas{display:block;width:100%}
 .pkb{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;display:flex;gap:8px;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:#fff;border-top:1px solid var(--line)}.pkb .chip{flex:1;min-height:52px;border-radius:12px;font-weight:600}
 /* revue */
-#rv{position:fixed;inset:0;z-index:20;background:#fff;max-width:560px;margin:auto;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 6px) 16px calc(env(safe-area-inset-bottom,0px) + 24px)}#rvs{margin-left:auto;margin-right:16px;font-variant-numeric:tabular-nums}#rvc{display:block;width:calc(100% + 32px);margin:4px -16px 0;background:#000}#rvbar{margin:0 -16px;border-radius:0;height:5px}
+#rv{position:fixed;inset:0;z-index:20;background:#fff;max-width:720px;margin:auto;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(env(safe-area-inset-bottom,0px) + 24px)}#rvh{position:sticky;top:0;z-index:2;background:#fff;margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 6px) 16px 4px}#rvs{margin-left:auto;margin-right:16px;font-variant-numeric:tabular-nums}
+#rvbox{position:relative;margin:0 -16px;aspect-ratio:16/10;max-height:44vh;background:#000}#rvc{position:absolute;inset:0;width:100%;height:100%;display:block}#rvbar{margin:0 -16px;border-radius:0;height:5px}#rvv{margin-top:10px}
+#rvn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}#rvn .wide2{padding:0 8px}#rvundo{display:inline-flex;align-items:center;justify-content:center;gap:4px}#rvundo svg{width:20px;height:20px}#rvundo:disabled{opacity:.35}
+#rvr .big2:only-child{grid-column:1/-1}#rvl li{display:block;padding:0}#rvl li span{color:var(--ink);font-size:16px}#rvl button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;text-align:left}#rvl em{margin-left:auto;font-style:normal;color:var(--mut);text-decoration:underline;text-underline-offset:3px}
 .rvc2{display:flex;gap:6px;margin-top:10px;min-height:44px}.rvc2 .chip{padding:0 12px;flex:1 1 auto;white-space:nowrap}#rvq{font-weight:600;font-size:17px;margin:14px 0 10px}.wide2{width:100%;border-radius:12px;min-height:50px;margin-top:8px}#rvr .big2{background:#000;color:#fff;min-height:84px;font-size:22px}#rvline{margin:16px 0 4px}#rvline button{min-height:44px;font-size:15px}
 #vslot{margin-top:12px}#vslot button{position:relative;padding:0 2px;min-width:0}#vslot .has::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:currentColor}#vslots{white-space:pre-line}#vslots:empty{display:none}
+header{display:flex;align-items:center;gap:8px}header #msel{flex:1 1 auto;min-width:0}#vsel{display:none}select#vsel:not(#msel){flex:0 0 auto;width:auto;min-height:44px;border:0;padding:8px 26px 8px 8px;font-size:16px;font-weight:600;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 2px center/20px no-repeat}body[data-tab="4"] #vsel{display:block}
+#p4{display:block}#vleft{display:contents}#vtl .tlw{margin-top:4px}#vtl .headrow{font-size:15px}#vtl .note{font-size:14px}#vinfo:empty,#pinfo:empty,#trmsg:empty{display:none}
+#steps{list-style:none;margin:14px 0 12px;padding:0}#steps li{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--mut)}#steps i{width:28px;height:28px;border-radius:50%;border:1.5px solid #8a8a8a;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600}#steps b{font-weight:500}#steps span{margin-left:auto;font-size:15px;font-variant-numeric:tabular-nums}#steps .ok{color:var(--ink)}#steps .ok i{background:var(--ink);border-color:var(--ink);color:#fff}#steps .ok svg{width:18px;height:18px;stroke-width:2.6}#steps .now{color:var(--ink)}#steps .now i{border:2.5px solid var(--ink)}#steps .now b{font-weight:700}#steps .ok span,#steps .now span{color:var(--mut)}
+.alt{display:flex;justify-content:space-between;gap:16px;margin-top:6px}#vplus{margin-left:auto}#vmore{margin-top:10px;border-top:1px solid var(--line)}#vmore .lines{margin-top:10px}#vsummary .key{margin-top:14px}
+h1{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:0}body.hlist[data-tab="0"] header{display:none}#home .headrow{margin:0 0 6px}#home.l .hd,#home.d .hl{display:none}.hn{display:none}
+.mlist,.pll{list-style:none;margin:0;padding:0}.mlist li{border-bottom:1px solid var(--line)}.mlist button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;text-align:left;padding:14px 0}.mn{font-size:18px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms{grid-row:1/3;grid-column:2;font-size:30px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mi{display:flex;gap:12px;color:var(--mut);font-size:15px;min-width:0}.mi b{font-weight:600;color:var(--ink)}.mi b.lost,.setline b.lost{color:var(--mut);font-weight:400}.mi em{font-style:normal;margin-left:auto}.mlist .bar2{grid-column:1/3;display:flex;height:6px;gap:2px;margin-top:8px}.mlist .bar2 i{border-radius:3px;min-width:3px}
+.back{display:inline-flex;align-items:center;margin:-4px 0 4px}.back::before{content:"";width:8px;height:8px;border-left:2px solid;border-bottom:2px solid;transform:rotate(45deg);margin:0 8px 0 3px}
+.pll li{display:flex;align-items:center;justify-content:space-between;min-height:48px;border-bottom:1px solid var(--line)}#last [data-ed]{cursor:pointer}.acts li button.row{display:contents;text-align:left}.acts li .row div{text-align:left}
+#ed{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}.sheet{width:100%;max-width:560px;max-height:100%;overflow-y:auto;background:#fff;border-radius:18px 18px 0 0;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 16px)}.sheet .g3{margin-top:8px}.sheet .g3 button{min-height:52px}.sheet .gr button{min-height:52px;font-size:16px}.sheet .gr .dim{opacity:.38}.sheet .gr .sel{box-shadow:inset 0 0 0 3px #000}.sheet .pri{margin-top:14px}.sheet .pri:disabled{opacity:.4}#edh.on{background:var(--err);border-color:var(--err);color:#fff}
+@media (max-width:759px),(max-height:480px){#rv[data-st=res] #rvv,#rv[data-st=edit] #rvv,#rv[data-st=res] #rvl{display:none}#rv .g3 button{min-height:52px}#rv .gr button:not(.big2){min-height:52px}}
 /* analyse */
 .filt{display:grid;gap:8px}.gauge{margin-top:22px}.gauge .t{display:flex;justify-content:space-between;align-items:baseline}.gauge .t b{font-size:26px;font-weight:700}.scale{position:relative;height:14px;border-radius:7px;background:var(--soft);margin:12px 0 6px}.scale u{position:absolute;top:0;bottom:0;background:#a3a3a3}.scale i{position:absolute;top:-5px;width:6px;height:24px;border-radius:3px;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 2px var(--bg)}.scale+small{color:var(--mut);font-size:13px}
-.say{display:grid;gap:10px;margin-top:18px}.say p{padding-left:14px;position:relative}.say p::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;background:var(--good)}.say p.w::before{background:var(--err)}
+.say{display:grid;gap:10px;margin-top:18px}.say p{padding-left:14px;position:relative}.say p::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:5px;border-radius:3px;background:var(--good)}.say p.few{padding:0;color:var(--mut)}.say p.few::before{display:none}.say p.w::before{background:var(--err)}
 .stack{margin-top:16px}.stack .t{display:flex;justify-content:space-between;font-weight:600;font-size:15px}.stack .t span{font-weight:400;color:var(--mut)}.stack .b{display:flex;height:30px;gap:2px;margin-top:5px;border-radius:7px;overflow:hidden;background:var(--soft)}.stack .b i{font-style:normal;font-size:13px;font-weight:600;display:grid;place-items:center;overflow:hidden}
 .cols{display:flex;align-items:stretch;gap:8px;height:150px;margin-top:12px}.cols div{flex:1;max-width:72px;display:grid;grid-template-rows:1fr 1fr 34px;text-align:center;font-size:13px;color:var(--mut);min-width:0}.cols .u{display:flex;flex-direction:column;justify-content:flex-end;border-bottom:2px solid var(--ink)}.cols .d{display:flex;flex-direction:column}.cols i{display:block;border-radius:4px 4px 0 0;background:var(--good)}.cols .d i{border-radius:0 0 4px 4px;background:var(--err)}.cols b{color:var(--ink);font-size:14px}.cols span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-top:6px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:500}
 .empty{padding:40px 0;text-align:center;color:var(--mut)}.empty .pri{margin-top:16px}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.18s;z-index:7;white-space:nowrap}#toast.on{opacity:1;transform:translate(-50%,0)}
 #alertbar{position:sticky;top:0;z-index:9;background:var(--ink);color:#fff;padding:12px;border-radius:10px;margin-bottom:10px;font-size:15px}
+@media (min-width:600px){.tabs{max-width:none;padding-left:calc((100% - 560px)/2);padding-right:calc((100% - 560px)/2)}}
+@media (min-width:760px) and (orientation:landscape){#rv:not(.hide){max-width:none;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(320px,400px);column-gap:20px;overflow:hidden;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}#rvh{grid-column:1/3}#rvA{display:flex;flex-direction:column;min-height:0;margin-left:-16px}#rvbox{flex:0 1 auto;min-height:0;max-height:none;margin:0}#rvbar{margin:0}#rvv,#rvA .rvc2{margin-left:16px}#rvR{min-height:0;overflow-y:auto;overscroll-behavior:contain}#rvq{margin-top:4px}}
+@media (min-width:700px){body{max-width:680px}.court{max-width:560px;margin:0 auto}#ed{align-items:center}.sheet{border-radius:18px}}
+@media (min-width:960px) and (orientation:landscape){body.vw{max-width:1180px}
+body.vw #p4:not(.hide){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);column-gap:32px;align-items:start}#vleft{display:block;position:sticky;top:env(safe-area-inset-top,0px)}body.vw #vwrap{position:static;margin:0}body.vw #vid{max-height:calc(100vh - 330px)}#p4:has(#vwrap.hide){grid-template-columns:minmax(0,560px)!important;justify-content:center}#p4:has(#vwrap.hide) #vleft{display:none}
+body.vw #p1:not(.hide){display:grid;grid-template:"a b" auto "c b" 1fr/minmax(0,1fr) minmax(0,1fr);column-gap:40px}.ca{grid-area:a}.cb{grid-area:b}.cc{grid-area:c}.cb .lines{margin-top:0}.cb .g3 button{min-height:76px}.cb .gr button{min-height:72px}
+body.vw #ana.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:48px;align-items:start}#ana .an2>.block:first-child{margin-top:0}
+body.vw[data-tab="0"] header{display:none}body.vw #home:not(.one){display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);column-gap:48px;align-items:start}body.vw #home:not(.one)>div{display:block}body.vw #home:not(.one) .back{display:none}body.vw #home .hn{display:block;margin:4px 0 2px}body.vw #home.one{max-width:760px;margin:auto}.hc{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:28px;align-items:center}.hc .court{margin:0;max-width:none}.hc .bal{grid-row:1;grid-column:2;margin:0}.hc .key{grid-column:1;margin-top:-14px}.hc .bal .top{display:grid;grid-template-columns:1fr;gap:2px}.hc .bal .top b{order:-1;font-size:72px;line-height:1}.hc .bal .bar2{margin-top:12px}#home .acta{margin-top:18px}body.vw .mlist .here{box-shadow:-14px 0 0 var(--soft),14px 0 0 var(--soft);background:var(--soft)}}
 @media (max-width:359px){.acta{grid-template-columns:1fr}.vseg{grid-template-columns:24px 1fr 1fr 50px;gap:5px}.player{grid-template-columns:40px 40px 1fr 40px 40px 40px}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
 <body>
 <div id="alertbar" class="hide" role="alert"></div>
-<header><select id="msel" aria-label="Match affiché"></select></header>
+<header><select id="msel" aria-label="Match affiché"></select><select id="vsel" aria-label="Vidéo du match complet ou d’un set"></select></header>
 <div id="newrow" class="newrow hide"><input id="mname" placeholder="Nom du match" aria-label="Nom du nouveau match" enterkeyhint="done"><button class="pri" id="mnew">Créer</button></div>
 <nav class="tabs" aria-label="Écrans"><button id="t0" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-6v-6h-4v6H4z"/></svg> Accueil</button><button id="t1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg> Saisie</button><button id="t4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg> Vidéo</button><button id="t2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-11"/></svg> Analyse</button><button id="t3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg> Données</button></nav>
 
 <section id="p0"><div id="home"></div></section>
 
 <section id="p1" class="hide">
-<div class="board"><div id="sets" class="seg" role="group" aria-label="Set"></div>
+<div class="ca"><div class="board"><div id="sets" class="seg" role="group" aria-label="Set"></div>
 <div class="score"><button data-s="us-" aria-label="Retirer un point à nous">−</button><button class="big" data-s="us+" aria-label="Ajouter un point à nous"><span id="us">0</span><small>Nous</small></button><button class="big" data-s="th+" aria-label="Ajouter un point à eux"><span id="th">0</span><small>Eux</small></button><button data-s="th-" aria-label="Retirer un point à eux">−</button></div></div>
-<select class="plsel soft" aria-label="Joueur observé"></select>
-<div class="lines"><button id="lf" class="on">Ligne avant</button><button id="lb">Ligne arrière</button></div>
+<select class="plsel soft" aria-label="Joueur observé"></select></div>
+<div class="cb"><div class="lines"><button id="lf" class="on">Ligne avant</button><button id="lb">Ligne arrière</button></div>
 <div class="g3" id="gestes"></div>
 <div id="resbox"><p id="hint"></p><div class="gr" id="res"></div>
 <div class="chips"><button class="chip" id="ch">Erreur directe</button><button class="chip hide" id="sv">Sauvetage</button></div></div>
-<div class="headrow"><h2>Dernières actions</h2><button class="link" id="undo">Annuler la dernière</button></div><ul id="last" class="acts"></ul>
+</div><div class="cc"><div class="headrow"><h2>Dernières actions</h2><button class="link" id="undo">Annuler la dernière</button></div><ul id="last" class="acts"></ul><button class="link hide" id="lall"></button></div>
 </section>
 
 <section id="p4" class="hide">
-<div id="vwrap"><video id="vid" playsinline controls preload="auto"></video><div id="ring" class="hide" aria-hidden="true"><b></b></div><div class="player"><button id="vprev" aria-label="Échange précédent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5L8 12l10 7zM5 5v14"/></svg></button><button id="vb5" aria-label="Reculer de 5 secondes">−5</button><button id="vsum" aria-label="Lire seulement les échanges">Résumé</button><button id="vf5" aria-label="Avancer de 5 secondes">+5</button><button id="vnext" aria-label="Échange suivant"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l10 7-10 7zM19 5v14"/></svg></button><button id="vrate" aria-label="Vitesse de lecture">1×</button></div></div>
-<div id="vslot" class="seg" role="group" aria-label="Match complet ou set par set"></div><p class="note" id="vinfo"></p>
-<label class="pick" id="vpick" for="vfile">Choisir la vidéo du match</label><input type="file" id="vfile" accept="video/*" multiple class="vh"><p class="note" id="vslots"></p>
-<p class="note" id="vcopy" aria-live="polite"></p><div class="chips"><button class="chip hide" id="vkeep">Garder une copie dans l’app</button><button class="chip hide" id="vdrop">Supprimer la copie de l’app</button></div>
-<div class="block" style="order:2"><h2>Échanges</h2>
-<button class="pri wide" id="pgo">Trouver les échanges</button><div class="prog hide" id="prog"><i></i></div>
-<p class="note" id="pinfo" aria-live="polite"></p><div id="vsummary"></div>
-<div class="chips"><button class="chip" id="vvalidate">Valider les échanges</button></div><p class="note" id="vvalidmsg" aria-live="polite"></p>
-<details><summary>Réglages de la détection</summary><p class="note">L’app écoute le sifflet de l’arbitre. Sans arbitre, elle suit le ballon en vol au-dessus des têtes : pose le téléphone sur un support, sans le bouger. Garde l’écran allumé pendant l’analyse.</p>
-<div class="g2"><label>Vitesse<select id="prate"><option value="1">1× (plus précis)</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label><label>Méthode<select id="pmode"><option value="auto">Automatique</option><option value="w">Sifflet</option><option value="b">Ballon en vol</option><option value="h">Frappes de balle</option></select></label>
-<label>Écart max (s)<input id="pgap" type="number" value="4" step="0.5"></label><label>Frappes min<input id="pk" type="number" value="3"></label><label>Seuil de frappe<input id="pth" type="number" step="0.5" value="3.5"></label><label>Mouvement min<input id="pm" type="number" step="0.1" value="1.2"></label></div><div class="chips"><button class="chip" id="pre">Recalculer</button></div>
-<p class="note">Liste des échanges (CSV)</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" aria-label="Liste des échanges" placeholder="debut_video_s,duree_s,frappes"></textarea></details></div>
-<div class="block hide" id="trk" style="order:2"><h2>Suivi du joueur</h2><div id="trtl"></div><button class="pri wide" id="trgo">Me suivre sur le terrain</button><div class="prog hide" id="trbar"><i></i></div><button class="pri wide hide" id="trrv">Revoir mes actions</button><button class="chip wide2 hide" id="trck">Vérifier</button><p class="note" id="trmsg" aria-live="polite"></p>
-<div class="chips hide" id="trmore"><button class="chip" id="trhere">Corriger ici</button><button class="chip" id="trring">Masquer le cadre</button><button class="chip" id="trnew">Changer de joueur</button></div></div>
-<div class="block hide" id="sayv"><h2>Saisir en regardant</h2><select class="plsel soft" aria-label="Joueur observé"></select>
+<div id="vleft"><div id="vwrap"><video id="vid" playsinline controls preload="auto"></video><div id="ring" class="hide" aria-hidden="true"><b></b></div><div class="player"><button id="vprev" aria-label="Échange précédent"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5L8 12l10 7zM5 5v14"/></svg></button><button id="vb5" aria-label="Reculer de 5 secondes">−5</button><button id="vsum" aria-label="Lire seulement les échanges">Résumé</button><button id="vf5" aria-label="Avancer de 5 secondes">+5</button><button id="vnext" aria-label="Échange suivant"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l10 7-10 7zM19 5v14"/></svg></button><button id="vrate" aria-label="Vitesse de lecture">1×</button></div></div><div id="vtl"></div></div>
+<div id="vmain"><p class="note" id="vslots"></p><p class="note" id="vinfo"></p>
+<ol id="steps"></ol>
+<button class="pri wide" id="vgo"></button><div class="prog hide" id="prog"><i></i></div><div class="prog hide" id="trbar"><i></i></div>
+<p class="note" id="pinfo" aria-live="polite"></p><p class="note" id="trmsg" aria-live="polite"></p>
+<div class="alt"><button class="link" id="valt"></button><button class="link" id="vplus" aria-expanded="false" aria-controls="vmore">Plus d’options</button></div>
+<div id="vmore" class="hide">
+<details class="item" id="dzs"><summary>Noter à la main</summary><div id="sayv"><select class="plsel soft" aria-label="Joueur observé"></select>
 <div id="vset" class="seg" role="group" aria-label="Set"></div><div class="lines"><button id="vlf">Ligne avant</button><button id="vl">Ligne arrière</button></div>
 <div class="g3" id="vg"></div><div class="gr" id="vr"></div><div class="chips"><button class="chip" id="vch">Erreur directe</button><button class="chip hide" id="vsv">Sauvetage</button></div>
-<div class="headrow"><h2>Toucher pour revoir</h2><button class="link" id="vundo">Annuler la dernière</button></div><ul id="vlast" class="acts"></ul></div>
+<div class="headrow"><h2>Toucher pour revoir</h2><button class="link" id="vundo">Annuler la dernière</button></div><ul id="vlast" class="acts"></ul></div></details>
+<details class="item" id="dze"><summary>Échanges</summary><button class="chip" id="pgo">Trouver les échanges</button><div id="vsummary"></div><div class="chips"><button class="chip" id="vvalidate">Valider les échanges</button></div><p class="note" id="vvalidmsg" aria-live="polite"></p></details>
+<details class="item" id="dzt"><summary>Suivi du joueur</summary><div id="trk"><div id="trtl"></div><button class="chip wide2" id="trgo">Me suivre sur le terrain</button><button class="chip wide2 hide" id="trrv">Revoir mes actions</button><button class="chip wide2 hide" id="trck">Vérifier</button>
+<div class="chips hide" id="trmore"><button class="chip" id="trhere">Corriger ici</button><button class="chip" id="trring">Masquer le cadre</button><button class="chip" id="trnew">Changer de joueur</button></div></div></details>
+<details class="item" id="dzv"><summary>Vidéo</summary><label class="pick" id="vpick" for="vfile">Choisir la vidéo</label><input type="file" id="vfile" accept="video/*" multiple class="vh">
+<p class="note" id="vcopy" aria-live="polite"></p><div class="chips"><button class="chip hide" id="vkeep">Garder une copie dans l’app</button><button class="chip hide" id="vdrop">Supprimer la copie de l’app</button></div></details>
+<details class="item"><summary>Réglages de la détection</summary><p class="note">L’app écoute le sifflet de l’arbitre. Sans arbitre, elle suit le ballon en vol au-dessus des têtes : pose le téléphone sur un support, sans le bouger. Garde l’écran allumé pendant l’analyse.</p>
+<div class="g2"><label>Vitesse<select id="prate"><option value="1">1× (plus précis)</option><option value="2" selected>2×</option><option value="3">3×</option><option value="4">4×</option></select></label><label>Méthode<select id="pmode"><option value="auto">Automatique</option><option value="w">Sifflet</option><option value="b">Ballon en vol</option><option value="h">Frappes de balle</option></select></label>
+<label>Écart max (s)<input id="pgap" type="number" value="4" step="0.5"></label><label>Frappes min<input id="pk" type="number" value="3"></label><label>Seuil de frappe<input id="pth" type="number" step="0.5" value="3.5"></label><label>Mouvement min<input id="pm" type="number" step="0.1" value="1.2"></label></div><div class="chips"><button class="chip" id="pre">Recalculer</button></div>
+<p class="note">Liste des échanges (CSV)</p><input type="file" id="vcsv" accept=".csv,.txt"><textarea id="vcuts" aria-label="Liste des échanges" placeholder="debut_video_s,duree_s,frappes"></textarea></details>
+</div></div>
 </section>
 
 <section id="p2" class="hide"><div id="ana"></div></section>
 
 <section id="p3" class="hide">
-<details class="item" id="playerCard"><summary>Joueurs</summary><p class="note" id="playerStatus" aria-live="polite"></p><button class="chip" id="playerAdd">Ajouter un joueur</button>
+<details class="item"><summary>Nom du match</summary><div class="newrow"><input id="rn" aria-label="Nom du match" enterkeyhint="done"><button class="pri" id="rnok">Renommer</button></div></details>
+<details class="item" id="playerCard"><summary>Joueurs</summary><ul id="pllist" class="pll"></ul><p class="note" id="playerStatus" aria-live="polite"></p><button class="chip" id="playerAdd">Ajouter un joueur</button>
 <div id="playerForm" class="hide"><div class="two"><input id="playerName" placeholder="Nom ou prénom" aria-label="Nom ou prénom"><input id="playerNumber" type="number" min="0" max="99" placeholder="N°" aria-label="Numéro"></div><select id="playerPosition" aria-label="Poste"><option value="">Poste (facultatif)</option><option>Central</option><option>Pointu</option><option>Réceptionneur-attaquant</option><option>Passeur</option><option>Libero</option></select><div class="chips"><button class="pri" id="playerSave">Enregistrer</button><button class="chip" id="playerCancel">Annuler</button></div></div></details>
 <details class="item"><summary>Envoyer ce match</summary><p class="note">Le lien contient les actions et le score de chaque set.</p><input id="who" placeholder="Ton prénom (facultatif)" aria-label="Ton prénom"><div class="chips"><button class="pri" id="lkmk">Créer le lien</button><button class="chip" id="lkcp">Copier</button><button class="chip" id="lksh">Partager</button></div><textarea id="lk" readonly aria-label="Lien du match"></textarea></details>
 <details class="item"><summary>Ouvrir un match reçu</summary><textarea id="lkin" placeholder="Colle le lien reçu ici" aria-label="Lien reçu"></textarea><button class="pri" id="lkgo">Ouvrir le match</button><p class="note" id="lkmsg"></p></details>
-<details class="item"><summary>Sauvegarde</summary><p class="note">Un fichier avec tous tes matchs. Les vidéos n’y sont pas.</p><div class="chips"><button class="pri" id="backupout">Exporter la sauvegarde</button><button class="chip" id="backupinbtn">Importer une sauvegarde</button></div><input type="file" id="backupin" accept=".json,application/json" class="hide"><p class="note" id="backupmsg" aria-live="polite"></p></details>
-<details class="item"><summary>Tableau pour Excel</summary><p class="note">Copie ce texte dans Excel.</p><textarea id="exp" readonly aria-label="Export CSV"></textarea><button class="chip" id="cp">Copier</button><p class="note">Pour importer, colle des lignes dans le même ordre : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Erreur directe, Sauvetage, Temps, Joueur.</p><textarea id="imp" aria-label="Import CSV"></textarea><button class="chip" id="doimp">Importer dans ce match</button><p class="note" id="impmsg"></p></details>
-<button class="danger" id="del">Supprimer ce match</button><p class="note ver">Version 28</p>
+<details class="item"><summary>Sauvegarde</summary><p class="note">Un fichier avec tous tes matchs, tes échanges, ton suivi et ta revue. Sert aussi à passer de l’iPhone à la tablette : importer ajoute les matchs, sans effacer ceux déjà présents. Les vidéos n’y sont pas.</p><div class="chips"><button class="pri" id="backupout">Exporter la sauvegarde</button><button class="chip" id="backupinbtn">Importer une sauvegarde</button></div><input type="file" id="backupin" accept=".json,application/json" class="hide"><p class="note" id="backupmsg" aria-live="polite"></p></details>
+<details class="item"><summary>Tableau pour Excel</summary><p class="note">Copie ce texte, puis colle-le dans Excel : chaque information va dans sa colonne.</p><textarea id="exp" readonly aria-label="Export CSV"></textarea><button class="chip" id="cp">Copier</button><p class="note">Pour importer, colle des lignes dans le même ordre : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Erreur directe, Sauvetage, Temps, Joueur, Vidéo.</p><textarea id="imp" aria-label="Import CSV"></textarea><button class="chip" id="doimp">Importer dans ce match</button><p class="note" id="impmsg"></p></details>
+<button class="danger" id="del">Supprimer ce match</button><p class="note ver">Version 30</p>
 </section>
 <div id="pkw" class="hide" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="pkh"><h2 id="pkt"></h2><button class="link" id="pkx">Fermer</button></div><canvas id="pkc"></canvas><p class="note" id="pks" aria-live="polite"></p><div id="pkg"></div><div class="pkb"><button class="chip" id="pkno">Autre image</button><button class="chip" id="pkskip">Passer</button></div></div>
-<div id="rv" class="hide" role="dialog" aria-modal="true" aria-labelledby="rvt"><div class="pkh"><h2 id="rvt"></h2><b id="rvs"></b><button class="link" id="rvx">Fermer</button></div><canvas id="rvc" width="780" height="560"></canvas><div class="prog" id="rvbar"><i></i></div>
-<div class="rvc2"><button class="chip" id="rvback">−4 s</button><button class="chip" id="rvpp">Pause</button><button class="chip" id="rvrate">1,5×</button><button class="chip" id="rvskip">Fin de l’échange</button></div>
-<p id="rvq" aria-live="polite"></p><div id="rvg" class="g3"></div><div id="rvr" class="gr"></div><button class="chip wide2" id="rvno"></button><div class="lines" id="rvline"></div><ul id="rvl" class="acts"></ul></div>
+<div id="rv" class="hide" role="dialog" aria-modal="true" aria-labelledby="rvt"><div class="pkh" id="rvh"><h2 id="rvt"></h2><b id="rvs"></b><button class="link" id="rvx">Fermer</button></div>
+<div id="rvA"><div id="rvbox"><canvas id="rvc"></canvas></div><div class="prog" id="rvbar"><i></i></div>
+<div id="rvv" class="seg" role="group" aria-label="Vue"><button data-rv="j">Joueur</button><button data-rv="b">Ballon</button><button data-rv="l">Terrain</button></div>
+<div class="rvc2"><button class="chip" id="rvundo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 010 10h-3"/></svg>Annuler</button><button class="chip" id="rvback">−4 s</button><button class="chip" id="rvpp">Pause</button><button class="chip" id="rvrate">1,5×</button><button class="chip" id="rvskip">Fin</button></div></div>
+<div id="rvR"><p id="rvq" aria-live="polite"></p><div id="rvg" class="g3"></div><div id="rvr" class="gr"></div><div id="rvn"><button class="chip wide2" id="rvno"></button><button class="chip wide2" id="rvn2"></button></div><div class="lines" id="rvline"></div><ul id="rvl" class="acts"></ul></div></div>
+<div id="ed" class="hide" role="dialog" aria-modal="true" aria-labelledby="edt"><div class="sheet"><div class="pkh"><h2 id="edt">Corriger l’action</h2><button class="link" id="edx">Fermer</button></div><div class="g3" id="edg"></div><div class="gr" id="edr"></div><div class="lines" id="edl"></div><div class="seg" id="eds" role="group" aria-label="Set"></div><div class="chips"><button class="chip" id="edh">Erreur directe</button><button class="chip" id="edv">Voir la vidéo</button><button class="chip" id="eddel">Supprimer</button></div><button class="pri wide" id="edok">Enregistrer</button></div></div>
 <div id="toast" role="status"></div>
 
 <script>
@@ -236,10 +264,10 @@ async function removeVideo(id){const db=await openMediaDB();return new Promise((
 let TR={on:false,taps:[],ext:[],res:null,id:null},trS=null,trPick=null;
 function attachVideo(blob){
  if(vurl)URL.revokeObjectURL(vurl);
- vurl=URL.createObjectURL(blob);vid.preload='auto';vid.src=vurl;vid.load();
+ vurl=URL.createObjectURL(blob);vid.preload='auto';vid.src=vurl;vid.load();slotUi();
  $('vinfo').textContent='Chargement vidéo…';
 }
-async function restoreVideoForMatch(){if(TR.on)TR.stop=true;trLoad();if(AN){stopAn();$('pinfo').textContent='Analyse arrêtée : le match a changé.'}else $('pinfo').textContent='';disarm();const token=++videoLoadToken;vid.pause();if(vurl){URL.revokeObjectURL(vurl);vurl=null}vid.removeAttribute('src');vid.load();vinfo();vblob=null;$('vfile').value='';copyUi('');
+async function restoreVideoForMatch(){if(TR.on)TR.stop=true;trLoad();if(AN){anSave();stopAn();$('pinfo').textContent='Recherche en pause : le match a changé.'}else $('pinfo').textContent='';disarm();RAW=null;rawGet().then(()=>ptLoad());const token=++videoLoadToken;vid.pause();if(vurl){URL.revokeObjectURL(vurl);vurl=null}vid.removeAttribute('src');vid.load();vinfo();vblob=null;$('vfile').value='';copyUi('');
  try{const k=VK();let blob=null,er=null;try{blob=await getVideo(k)}catch(e){er=e}if(token!==videoLoadToken)return;const f=blob||VF[k];if(f){vblob=f;attachVideo(f);copyUi(blob?'oui':'non',f)}else if(er)throw er}
  catch(e){if(token===videoLoadToken)$('vinfo').textContent='Stockage vidéo indisponible sur cet appareil. Tu peux sélectionner à nouveau le fichier.'}
 }
@@ -247,10 +275,12 @@ function alertBar(t){$('alertbar').textContent=t;$('alertbar').classList.toggle(
 function load(){let v=null;try{v=localStorage.getItem('vb10')}catch(e){}
  if(v){try{const o=JSON.parse(v);if(!o||!Array.isArray(o.matches))throw 0;S={matches:o.matches.filter(m=>m&&Array.isArray(m.actions)),cur:o.cur}}
  catch(e){try{localStorage.setItem('vb10-secours',v)}catch(x){}alertBar('Tes données étaient illisibles. Une copie est gardée sur ce téléphone. Importe ta dernière sauvegarde dans Données.')}}
- S.matches.forEach(m=>{m.name=String(m.name??'Match');m.actions=m.actions.map(a=>cleanAct(a,false)).filter(Boolean);ensurePl(m);cleanVs(m)});
+ S.matches.forEach(m=>{m.name=String(m.name??'Match');m.actions=m.actions.map(a=>cleanAct(a,false)).filter(Boolean);ensurePl(m);cleanVs(m);upG[m.id]=bkSig(m)});
  if(!S.matches.length)newMatch('Match 1')}
-let saveKo=false;
-function save(){try{localStorage.setItem('vb10',JSON.stringify(S));if(saveKo){saveKo=false;alertBar('')}return true}
+// date de dernière vraie modification d'un match, pour choisir la bonne version à l'import
+let saveKo=false;const upG={};
+function save(){try{const m=M();if(m){const g=bkSig(m);if(upG[m.id]!==g){if(upG[m.id]!==undefined||!m.up)m.up=Date.now();upG[m.id]=g}}}catch(e){}
+ try{localStorage.setItem('vb10',JSON.stringify(S));if(saveKo){saveKo=false;alertBar('')}return true}
  catch(e){saveKo=true;alertBar('Enregistrement impossible : le stockage est plein ou bloqué. Va dans Données > Exporter la sauvegarde avant de fermer l’application.');return false}}
 function newMatch(n){const c=S.matches.find(m=>m.id===S.cur),m={id:Date.now(),name:n,actions:[],players:c&&c.players?c.players.map(p=>({...p})):[],player:c?c.player:undefined};ensurePl(m);S.matches.push(m);S.cur=m.id;save()}
 // Un match sans joueur est un match de Morgan : ses actions lui sont rattachées.
@@ -264,7 +294,8 @@ function cleanAct(a,strict){if(!a||!G.includes(a.g))return null;if(strict&&!RS.i
 function cleanSc(s){const o={};if(s&&typeof s==='object')for(const n of [1,2,3,4,5])if(Array.isArray(s[n]))o[n]=[int(s[n][0],0,99,0),int(s[n][1],0,99,0)];return o}
 const M=()=>S.matches.find(m=>m.id===S.cur)||S.matches[0];
 $('mname').onkeydown=e=>{if(e.key==='Enter')$('mnew').click()};
-function tab(n){[0,1,2,3,4].forEach(i=>{$('p'+i).classList.toggle('hide',i!==n);$('t'+i).classList.toggle('on',i===n)});if(n!==4&&!AN&&!TR.on)vid.pause();$('newrow').classList.add('hide');disarm();if(n===0)home();if(n===4){ui();vinfo()}if(n===2)ana();scrollTo(0,0);if(n===3)data()}
+let keepSet=null;
+function tab(n){const was=!$('p4').classList.contains('hide');if(n===4&&!was)keepSet={id:S.cur,set:cs.set};if(n!==4&&was){if(slot()){cs.set=keepSet&&keepSet.id===S.cur?keepSet.set:1;cs.g=null;ldSc()}keepSet=null}document.body.dataset.tab=n;[0,1,2,3,4].forEach(i=>{$('p'+i).classList.toggle('hide',i!==n);$('t'+i).classList.toggle('on',i===n)});document.body.classList.toggle('vw',n!==3);if(n!==4)ui();if(n!==4&&!AN&&!TR.on)vid.pause();$('newrow').classList.add('hide');disarm();if(n===0)home();if(n===4){ui();vinfo()}if(n===2)ana();scrollTo(0,0);if(n===3)data()}
 function head(){$('msel').innerHTML=S.matches.map(m=>`<option value="${m.id}" ${m.id===S.cur?'selected':''}>${esc(m.name)}</option>`).join('')}
 function ui(){if(slot()&&cs.set!==slot()&&!$('p4').classList.contains('hide')){cs.set=slot();ldSc()}head();rres();home();rvid();renderPlayers();$('us').textContent=cs.us;$('th').textContent=cs.th;
 $('sets').innerHTML=[1,2,3,4,5].map(n=>`<button class="${cs.set===n?'on':''}" data-set="${n}">Set ${n}</button>`).join('');
@@ -272,12 +303,13 @@ $('lf').classList.toggle('on',cs.line==='Avant');$('lb').classList.toggle('on',c
 $('gestes').innerHTML=G.map(g=>`<button class="${cs.g===g?'on':''}" data-g="${g}">${g}</button>`).join('');
 $('ch').setAttribute('aria-pressed',!!cs.ch);$('sv').classList.toggle('hide',cs.g!=='Défense');$('sv').setAttribute('aria-pressed',!!cs.sv);$('sv').classList.toggle('on',!!cs.sv);$('ch').classList.toggle('on',cs.ch);
 $('hint').textContent=cs.g?'Résultat : '+cs.g.toLowerCase():'Choisis un geste.';$('ch').classList.toggle('hide',!cs.g);
-$('last').innerHTML=actRows(M().actions.slice(-6).reverse(),a=>`Set ${a.set}, ${a.us}–${a.th}`)||'<li class="none">Tes actions apparaîtront ici.</li>'}
+{const N=M().actions.length;$('lall').classList.toggle('hide',N<7);$('lall').textContent=allA?'Voir moins':`Voir les ${N} actions`}
+$('last').innerHTML=M().actions.map((a,k)=>[a,k]).slice(allA?0:-6).reverse().map(([a,k])=>`<li data-ed="${k}"><i class="c${cat(a)}"></i><button class="row" aria-label="Corriger : ${a.g} ${lab(a)}"><div>${a.g} <b>${lab(a)}</b>${a.sv?', sauvetage':''}</div><span>Set ${a.set}, ${a.us}–${a.th}</span></button></li>`).join('')||'<li class="none">Tes actions apparaîtront ici.</li>'}
 function renderPlayers(){
  const m=M();if(!m)return;if(m.player&&!m.players.some(p=>p.id===m.player))m.player='';selectedPlayerId=m.player||'';
  const opts=m.players.map(p=>`<option value="${esc(p.id)}" ${p.id===selectedPlayerId?'selected':''}>${esc(p.name)}${p.number!==''?' n°'+esc(p.number):''}</option>`).join('')+`<option value="" ${selectedPlayerId?'':'selected'}>Sans joueur</option><option value="+">+ Ajouter un joueur…</option>`;
  document.querySelectorAll('.plsel').forEach(s=>s.innerHTML=opts);
- $('playerStatus').textContent=m.players.map(p=>(p.number!==''?'n°'+p.number+' ':'')+p.name).join(', ')+'. Choisis le joueur observé dans Saisie ou Vidéo.';
+ $('playerStatus').textContent=m.players.map(p=>(p.number!==''?'n°'+p.number+' ':'')+p.name).join(', ')&&'Choisis le joueur observé dans Saisie ou Vidéo.';
 }
 function openPlayerForm(){$('playerCard').open=true;$('playerForm').classList.remove('hide');$('playerName').focus()}
 let backTab=null;
@@ -300,9 +332,6 @@ const pts=A=>A.filter(a=>a.r==='Point'&&['Attaque','Block','Service'].includes(a
 function balance(A){const p=pts(A),e=errs(A),s=p-e;return `<div class="bal"><div class="top"><span>${p} point${p>1?'s':''} marqué${p>1?'s':''}</span><b aria-label="Solde">${s>0?'+':s<0?'−':''}${Math.abs(s)}</b><span>${e} erreur${e>1?'s':''}</span></div><div class="bar2">${p+e?`<i class="cB" style="flex:${p}"></i><i class="cC" style="flex:${e}"></i>`:'<i class="cN" style="flex:1;opacity:.5"></i>'}</div></div>`}
 function court(T){const pos={Attaque:[19,22],Block:[50,22],Relais:[81,22],'Réception':[30,58],'Défense':[70,58],Service:[74,90]};
  return `<div class="court"><svg viewBox="0 0 100 102" preserveAspectRatio="none" aria-hidden="true"><rect x="4" y="5" width="92" height="33" fill="var(--front)"/><rect x="4" y="38" width="92" height="42" fill="var(--court)"/><path d="M4 5V80H96V5M4 38H96" fill="none" stroke="#fff" stroke-width=".8"/><rect y="2.6" width="100" height="2.4" fill="#000"/><path d="M4 0V5M96 0V5" stroke="#000" stroke-width="1.4"/></svg>${G.map(g=>{const t=T[g];let a=0;const st=['B','M','F','C','N'].filter(k=>t[k]).map(k=>{const f=a;a+=360*t[k]/t.n;return `var(${CV[k]}) ${f}deg ${a}deg`}).join(',');return `<button class="spot ${g==='Service'?'side':''} ${t.n?'':'nil'}" style="left:${pos[g][0]}%;top:${pos[g][1]}%" data-spot="${g}" aria-label="${g} : ${t.n} action${t.n>1?'s':''}, ${pc(t.B,t.n)} bonnes">${g==='Service'?g:''}<span class="ring" style="${t.n?`background:conic-gradient(${st})`:''}"><b>${t.n}</b></span>${g==='Service'?'':g}</button>`}).join('')}</div><div class="key">${CK.map(k=>`<span><i class="c${k[0]}"></i>${k[1]}</span>`).join('')}</div>`}
-function home(){const P=M().players.find(p=>p.id===M().player),A=M().actions.filter(a=>!P||a.playerId===P.id),sc=M().sc||{};
- const sl=[1,2,3,4,5].filter(n=>sc[n]&&(sc[n][0]||sc[n][1])).map(n=>`<b>${sc[n][0]}–${sc[n][1]}</b>`).join('');
- $('home').innerHTML=`<div class="setline"><span>${P?esc(P.name)+(P.number!==''?' n°'+esc(P.number):''):'Tous les joueurs'}</span>${sl}</div>${court(tally(A))}${balance(A)}<div class="acta"><button class="pri wide" data-go="1">${A.length?'Continuer la saisie':'Commencer la saisie'}</button><button class="chip" data-go="new">Nouveau match</button></div>`}
 document.body.addEventListener('click',e=>{const s=e.target.closest('[data-spot]');if(!s)return;const g=s.dataset.spot;tab(2);const x=document.querySelector(`[data-stack="${g}"]`);if(x)x.scrollIntoView({block:'center'});else scrollTo(0,0)});
 document.body.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='new'){$('newrow').classList.remove('hide');scrollTo(0,0);$('mname').focus()}else tab(+b.dataset.go)});
 function svSc(){const m=M();m.sc=m.sc||{};m.sc[cs.set]=[cs.us,cs.th];save()}
@@ -330,7 +359,7 @@ const VT=()=>$('p4').classList.contains('hide')||!vid.getAttribute('src')?undefi
 const pl=()=>{const p=vid.play();if(p&&p.catch)p.catch(()=>{})};
 function setProg(x){$('prog').classList.toggle('hide',x==null);$('prog').firstElementChild.style.width=(x||0)*100+'%'}
 function vinfo(){$('vsum').setAttribute('aria-pressed',VS.on);$('vsum').classList.toggle('on',VS.on);
-const hasV=!!vid.getAttribute('src');$('vpick').classList.toggle('small',hasV);$('sayv').classList.toggle('hide',!hasV);$('sayv').style.order=VS.segs.length?1:3;slotUi();$('vpick').textContent=hasV?'Changer de vidéo':'Choisir la vidéo '+sName(slot());$('vinfo').textContent=VS.segs.length?('Échange '+(VS.i+1)+' sur '+VS.segs.length+', à '+fmt(VS.segs[VS.i].s)+(vid.duration&&VS.segs[VS.segs.length-1].e>vid.duration+5?' · ATTENTION : cette liste dépasse la durée de la vidéo, ce n’est sans doute pas la bonne liste.':'')):(vid.getAttribute('src')?'Lance la recherche des échanges pour lire le résumé.':'')}
+const hasV=!!vid.getAttribute('src');$('vpick').classList.toggle('small',hasV);$('sayv').classList.toggle('hide',!hasV);slotUi();$('vpick').textContent=hasV?'Changer de vidéo':'Choisir la vidéo '+sName(slot());$('vinfo').textContent=VS.segs.length&&vid.duration&&VS.segs[VS.segs.length-1].e>vid.duration+5?'Attention : cette liste dépasse la durée de la vidéo. Ce n’est sans doute pas la bonne vidéo.':''}
 function parseCuts(){
  const lines=$('vcuts').value.split(/\r?\n/),segs=[];
  for(const line of lines){
@@ -349,15 +378,15 @@ function syncCuts(){
 }
 function selectedCuts(){return [...document.querySelectorAll('[data-sel]:checked')].map(x=>+x.dataset.sel).filter(Number.isInteger).sort((a,b)=>a-b)}
 function renderVideoSummary(){setTimeout(()=>{if(!TR.on)trUi()},0);
- const el=$('vsummary');if(!el)return;const d=vid.duration||M().raw?.d||0;
- if(!VS.segs.length){$('vvalidmsg').textContent='';$('vvalidate').textContent='Valider les échanges';el.innerHTML='<div class="chips"><button class="chip" id="vadd">Ajouter un échange à la main</button></div>';$('vvalidate').classList.add('hide');return}
+ const el=$('vsummary');if(!el)return;const d=vid.duration||M().vd||0;
+ if(!VS.segs.length){$('vtl').innerHTML='';$('vvalidmsg').textContent='';$('vvalidate').textContent='Valider les échanges';el.innerHTML='<div class="chips"><button class="chip" id="vadd">Ajouter un échange à la main</button></div>';$('vvalidate').classList.add('hide');return}
  $('vvalidate').classList.remove('hide');const total=VS.segs.reduce((a,x)=>a+x.e-x.s,0),st=$('vlist')?$('vlist').scrollTop:0;
  $('vvalidmsg').textContent=M().cutsValidated?'Résumé validé pour ce match.':'';
  $('vvalidate').textContent=M().cutsValidated?'Échanges validés ✓':'Valider les échanges';
- const od=el.querySelector('details'),op=od&&od.open;
  const bars=VS.segs.map((x,i)=>{const left=d?Math.max(0,x.s/d*100):0,width=d?Math.max(.4,(x.e-x.s)/d*100):0;return `<button class="${x.review?'tv':'tk'}" data-cut="${i}" style="left:${left}%;width:${Math.max(0,Math.min(width,100-left))}%" aria-label="Lire l’échange ${i+1}"></button>`}).join('');
  const rows=VS.segs.map((x,i)=>`<div class="vseg"><input type="checkbox" data-sel="${i}" aria-label="Sélectionner l’échange ${i+1}"><label>Début<input type="text" inputmode="numeric" autocomplete="off" placeholder="0:00" data-segstart="${i}" value="${fmt(x.s)}"></label><label>Fin<input type="text" inputmode="numeric" autocomplete="off" placeholder="0:00" data-segend="${i}" value="${fmt(x.e)}"></label><button class="link" data-cut="${i}">${x.review?'Vérifier':'Lire'}</button></div>`).join('');
- el.innerHTML=`<div class="tlw" id="tlw"><div class="tl">${bars}</div><div class="cur hide" id="cur" aria-hidden="true"><b></b></div></div><div class="headrow" style="margin-top:0"><b id="segn">${VS.segs.length} échange${VS.segs.length>1?'s':''}</b><span class="note" style="margin:0">${fmt(total)} de jeu${d?' sur '+fmt(d):''}</span></div>${VS.segs.some(x=>x.review)?'<div class="key"><span><i class="tv"></i>À vérifier</span></div>':''}<details ${op?'open':''}><summary>Corriger les échanges</summary><div class="chips"><button class="chip" id="vadd">Ajouter ici</button><button class="chip" id="vmerge">Fusionner</button><button class="chip" id="vsplit">Scinder</button><button class="chip" id="vdelete">Supprimer</button></div><p class="note">Coche des échanges, ou change leur début et leur fin : tape 220 pour 2:20.</p><div id="vlist">${rows}</div></details>`;$('vlist').scrollTop=st;drawCur();
+ $('vtl').innerHTML=`<div class="tlw" id="tlw"><div class="tl">${bars}</div><div class="cur hide" id="cur" aria-hidden="true"><b></b></div></div><div class="headrow" style="margin-top:0"><b id="segn">${VS.segs.length} échange${VS.segs.length>1?'s':''}</b><span class="note" style="margin:0">${fmt(total)} de jeu${d?' sur '+fmt(d):''}</span></div>`;
+ el.innerHTML=`${VS.segs.some(x=>x.review)?'<div class="key"><span><i class="tv"></i>À vérifier</span></div>':''}<div class="chips"><button class="chip" id="vadd">Ajouter ici</button><button class="chip" id="vmerge">Fusionner</button><button class="chip" id="vsplit">Scinder</button><button class="chip" id="vdelete">Supprimer</button></div><p class="note">Coche des échanges, ou change leur début et leur fin : tape 220 pour 2:20.</p><div id="vlist">${rows}</div>`;$('vlist').scrollTop=st;drawCur();
 }
 // curseur de lecture sur la frise : suit la vidéo, se déplace au doigt
 let scr=null,curRaf=0,noClick=0;
@@ -373,7 +402,7 @@ function mark(t){const tl=document.querySelector('.tl');if(!tl)return;tl.classLi
  const L=$('vlist'),r=L&&L.children[i];if(r){r.classList.add('now');if(L.offsetParent&&!L.contains(document.activeElement))L.scrollTop=r.offsetTop-L.offsetTop-L.clientHeight/3}}
 function runCur(){cancelAnimationFrame(curRaf);const f=()=>{drawCur();if(!vid.paused&&!vid.ended)curRaf=requestAnimationFrame(f)};f()}
 ['play','playing'].forEach(e=>vid.addEventListener(e,runCur));['pause','seeking','seeked','timeupdate','loadedmetadata','emptied'].forEach(e=>vid.addEventListener(e,drawCur));addEventListener('resize',drawCur);
-{const box=$('vsummary'),at=e=>{const r=$('tlw').getBoundingClientRect();return Math.max(0,Math.min(vid.duration-.1,(e.clientX-r.left)/r.width*vid.duration))};
+{const box=$('vtl'),at=e=>{const r=$('tlw').getBoundingClientRect();return Math.max(0,Math.min(vid.duration-.1,(e.clientX-r.left)/r.width*vid.duration))};
 box.addEventListener('pointerdown',e=>{if(AN||TR.on||!e.target.closest('.tlw')||!isFinite(vid.duration)||!vid.duration)return;scr={x:e.clientX,id:e.pointerId,t:null,last:0}});
 addEventListener('pointermove',e=>{if(!scr||e.pointerId!==scr.id)return;if(scr.t==null&&Math.abs(e.clientX-scr.x)<8)return;scr.t=at(e);drawCur();const n=performance.now();if(n-scr.last>150&&!vid.seeking){scr.last=n;vid.currentTime=scr.t}});
 addEventListener('pointerup',e=>{if(!scr||e.pointerId!==scr.id)return;const s=scr;if(s.t!=null){noClick=performance.now();vid.currentTime=s.t}else if(!e.target.closest('[data-cut]')&&$('tlw')){vid.currentTime=at(e)}scr=null;drawCur()});
@@ -469,16 +498,16 @@ function mkSeq(raw,g,km,mm,th,KEEP2){
 }
 // ----- le ballon en vol au-dessus des têtes (matchs sans sifflet) -----
 const BW=640,TH=18;
-function mkBall(H){const W=BW,N=W*H,st=new Int32Array(N),M=new Uint8Array(N),R=Math.ceil(H/10),hs=[],B=[],bg=new Float32Array(N);let n=0,l=-9;
+function mkBall(H,o){const W=BW,N=W*H,st=new Int32Array(N),M=new Uint8Array(N),R=Math.ceil(H/10),hs=o?o.hs:[],B=o?Array.from(o.B):[],bg=new Float32Array(N);let n=o?o.n:0,l=o?o.l:-9,w0=0;
  // g : image grise. Le décor est appris en continu (la caméra ne bouge pas) ; une tache = ce qui en diffère.
- const feed=(t,g)=>{if(t<=l)return;if(!n){for(let i=0;i<N;i++)bg[i]=g[i]}l=t;n++;const u=n<60?2:.6,C=t/600|0,h0=hs[C]=hs[C]||{n:0,h:new Array(R).fill(0)};h0.n++;
+ const feed=(t,g)=>{if(!w0)bg.set(g);const u=w0++<60?2:.6;if(t<=l){if(o)for(let i=0;i<N;i++){const e=g[i]-bg[i];bg[i]+=e>u?u:e<-u?-u:e}return}l=t;n++;const C=t/600|0,h0=hs[C]=hs[C]||{n:0,h:new Array(R).fill(0)};h0.n++;
   for(let i=0;i<N;i++){const e=g[i]-bg[i];M[i]=e>TH||e<-TH?1:0;bg[i]+=e>u?u:e<-u?-u:e}
   for(let i=0;i<N;i++)if(M[i]){let sp=0,c=0,sx=0,sy=0,x0=W,x1=0,y0=H,y1=0;st[sp++]=i;M[i]=0;
    while(sp){const j=st[--sp],x=j%W,y=(j-x)/W;c++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
     for(let Y=y?y-1:0;Y<=y+1&&Y<H;Y++)for(let X=x?x-1:0;X<=x+1&&X<W;X++){const k=Y*W+X;if(M[k]){M[k]=0;st[sp++]=k}}}
    const w=x1-x0+1,h=y1-y0+1,s=w>h?w:h,m=w>h?h:w;if(c<6||s<4||s>30||s>2.8*m||c<.4*w*h)continue;
    const y=sy/c,r=y/10|0;h0.h[r]++;if(h0.n<150||h0.h[r]/h0.n<1.2)B.push(t,sx/c,y,Math.sqrt(c))}};
- return{feed,done:()=>({n,hs,B})}}
+ return{H,feed,len:()=>B.length,cut:a=>Float32Array.from(B.slice(a)),st:()=>({n,l,hs:JSON.parse(JSON.stringify(hs))}),done:()=>({n,hs,B})}}
 // ligne des têtes : on remonte depuis la zone où tout bouge jusqu'au calme ; médiane des tranches de 10 min
 function ballLine(o){const X=o.hs.filter(Boolean),big=X.filter(c=>c.n>1500),L=(big.length?big:X).map(c=>{const h=c.h.map((v,i,a)=>(v+(a[i-1]||0)+(a[i+1]||0))/3);let k=0;h.forEach((v,i)=>{if(v>h[k])k=i});const m=h[k];while(k>0&&h[k]>.1*m)k--;return(k+1)*10}).sort((a,b)=>a-b);return L.length?L[L.length>>1]:0}
 function ballArcs(o,line){const B=o.B,L=B.length/4,out=[];let live=[],i=0;const end=q=>{if(q.length<4)return;const n=q.length,t0=q[0].t,t1=q[n-1].t,T=(t0+t1)/2;let S=[0,0,0,0,0],X=[0,0],Y=[0,0,0],top=1e9;
@@ -521,7 +550,7 @@ function mkWh(sr,dur,rate){
   let near=0;for(let i=k-half;i<=k+half;i++)near+=pw[i];
   const q=Math.round(t*100);if(q>=0&&q<n){F[q]=k*df;P[q]=near;Tn[q]=near/(sum+1e-20);Sh[q]=near/(hi+1e-20)}
  }
- return{
+ return{cut:(a,b)=>[F,P,Tn,Sh].map(x=>x.slice(a,b)),put:(a,L)=>[F,P,Tn,Sh].forEach((x,i)=>{if(a<n)x.set(L[i].subarray(0,n-a),a)}),
   // x : échantillons ; tEnd : instant de la vidéo au dernier échantillon
   feed(x,tEnd){for(let i=0;i<x.length;i++){buf[w]=x[i];w=(w+1)%N;if(++cnt>=next){next+=hop;frame(tEnd-(x.length-1-i+N/2)/sr*rate)}}},
   done(){
@@ -558,7 +587,7 @@ function decodeWh(W,m,dur){
  return out.reverse()}
 
 function regroup(){
- const raw=M().raw;if(!raw||!raw.h){$('pinfo').textContent='Aucune analyse enregistrée pour ce match.';return}
+ const raw=RAW&&RAW.k===VK()?RAW.v:null;if(!raw||!raw.h){$('pinfo').textContent='Aucune analyse enregistrée pour ce match.';return}
  if((M().cuts||'').split('\n').length>1&&(M().cutsValidated||M().cutsEdited!==false)&&!confirm('Remplacer la liste actuelle ? Tes corrections à la main seront perdues.')){$('pinfo').textContent='Liste actuelle conservée.';return}
  M().cutsEdited=false;M().cutsValidated=false;VS.i=0;
  const mode=$('pmode').value,hits=(a,b)=>raw.h.filter((t,i)=>t>=a&&t<=b&&(!raw.r||raw.r[i]>=3.5)).length;let f=[],how='sifflet';
@@ -574,7 +603,7 @@ function regroup(){
 let AX=null,AN=null,wl=null;
 // ----- une vidéo pour le match, ou une par set (v28) -----
 // la case ouverte garde ses échanges, son analyse et sa revue directement dans le match ; les autres attendent dans m.parts
-const PF=['cuts','raw','rv','cutsValidated','cutsEdited','vf'],VF={};let AQ=[],AQd=[];
+const PF=['cuts','raw','rv','cutsValidated','cutsEdited','vf','vd'],VF={};let AQ=[],AQd=[];
 const VK=n=>{const m=M(),k=n??(m.vs||0);return k?m.id+'-s'+k:m.id},slot=()=>M().vs||0,sName=n=>n?'du set '+n:'du match';
 const sD=n=>n===slot()?M():(M().parts||{})[n]||{},sHas=n=>String(sD(n).cuts||'').trim().split('\n').length>1;
 const AV=()=>M().actions.filter(a=>(a.v||0)===slot());
@@ -583,18 +612,18 @@ async function slotGo(n){const m=M(),c=slot();if(n===c)return true;if(AN||TR.on)
  const o={};m.parts=m.parts||{};PF.forEach(k=>{if(m[k]!==undefined)o[k]=m[k];delete m[k]});m.parts[c]=o;Object.assign(m,m.parts[n]||{});delete m.parts[n];m.vs=n;
  cs.g=null;cs.t=undefined;if(n){cs.set=n;ldSc()}lcuts();save();ui();await restoreVideoForMatch();return true}
 const vReady=()=>new Promise(ok=>{if(vid.readyState>0&&vid.duration)return ok(true);if(!vid.getAttribute('src'))return ok(false);const f=v=>{clearTimeout(z);vid.removeEventListener('loadedmetadata',y);vid.removeEventListener('error',x);ok(v)},y=()=>f(true),x=()=>f(false),z=setTimeout(x,20000);vid.addEventListener('loadedmetadata',y);vid.addEventListener('error',x)});
-function slotUi(){const c=slot(),L=[0,1,2,3,4,5];$('vslot').innerHTML=L.map(n=>`<button class="${n===c?'on':''}${sHas(n)?' has':''}" data-slot="${n}" aria-pressed="${n===c}" aria-label="${n?'Vidéo du set '+n:'Vidéo du match complet'}${sHas(n)?', échanges trouvés':''}">${n?'Set '+n:'Match'}</button>`).join('');
+function slotUi(){const c=slot(),L=[0,1,2,3,4,5];$('vsel').innerHTML=L.map(n=>`<option value="${n}" ${n===c?'selected':''}>${n?'Set '+n:'Match'}${n!==c&&sHas(n)?' ✓':''}</option>`).join('');
  const F=L.filter(n=>n&&sD(n).vf),cut=s=>s.length>24?s.slice(0,10)+'…'+s.slice(-11):s;
  $('vslots').textContent=F.length>1?F.map(n=>'Set '+n+' : '+cut(String(sD(n).vf.n||'vidéo'))).join('\n'):!L.some(n=>sD(n).vf||sHas(n))&&!vid.getAttribute('src')?'Filmé set par set ? Choisis toutes tes vidéos d’un coup, elles se rangent dans les sets.':'';
- const q=anTodo();if(!AN)$('pgo').textContent=q.length>1?`Trouver les échanges des ${q.length} sets`:'Trouver les échanges';$('vset').classList.toggle('hide',!!c)}
+ const q=anTodo();if(!AN)$('pgo').textContent=q.length>1?`Trouver les échanges des ${q.length} sets`:sHas(c)?'Chercher de nouveau':'Trouver les échanges';$('vset').classList.toggle('hide',!!c);stepUi()}
 // sets dont la vidéo est ouverte et pas encore analysés, à partir du set affiché
 function anTodo(){const c=slot();if(!c||sHas(c))return[];return[c,...[1,2,3,4,5].filter(n=>n!==c&&VF[VK(n)]&&!sHas(n))]}
-$('vslot').onclick=e=>{const b=e.target.closest('[data-slot]');if(b)slotGo(+b.dataset.slot)};
+$('vsel').onchange=async e=>{if(!await slotGo(+e.target.value))slotUi()};
 // ordre des vidéos choisies ensemble : heure de tournage si elle est fiable, sinon numéro du fichier, sinon ordre choisi
 function vOrder(F){const T=F.map(f=>f.lastModified||0).sort((a,b)=>a-b),N=F.map(f=>(/^([a-z_ -]*)(\d+)\D*$/i.exec(f.name.replace(/\.\w+$/,''))||[]));
  if(T.every((t,i)=>!i||t-T[i-1]>3e5))return F.slice().sort((a,b)=>a.lastModified-b.lastModified);
  if(N.every(x=>x[2]&&x[1]===N[0][1])&&new Set(N.map(x=>x[2])).size===F.length)return F.slice().sort((a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true}));return F}
-async function pickMany(F){if(F.length>5)toast('5 vidéos au maximum');F=vOrder(F.slice(0,5));if(AN)stopAn();if(TR.on){toast('Mets d’abord le suivi en pause');return}
+async function pickMany(F){if(F.length>5)toast('5 vidéos au maximum');F=vOrder(F.slice(0,5));if(AN){anSave();stopAn()}if(TR.on){toast('Mets d’abord le suivi en pause');return}
  // une vidéo déjà connue retourne dans son set
  const to={},free=[];for(const f of F){const k=[1,2,3,4,5].find(n=>!to[n]&&sD(n).vf&&sD(n).vf.s===f.size);if(k)to[k]=f;else free.push(f)}
  let n=Math.max(1,slot());if(n+free.length>6)n=1;for(const f of free){while(to[n])n=n%5+1;to[n]=f}
@@ -678,12 +707,12 @@ async function trFinish(id){trMsg('Calcul du suivi…');await new Promise(r=>set
  TR.res={v:1,r:out,Y:Math.max(0,Math.round(TW*vid.videoHeight/vid.videoWidth)-TB),spd:TR.spd||(TR.res&&TR.res.spd)||null,skip:TR.res&&TR.res.skip||[]};try{await trPut(id+'/p',TR.res)}catch(e){trMsg('Stockage plein : le suivi ne sera pas gardé.')}trUi();drawCur()}
 // un passage déjà vérifié ou passé n'est pas proposé deux fois
 const trSeen=q=>TR.taps.some(p=>p.t>=q.t0-1&&p.t<=q.t1+1)||(TR.res.skip||[]).some(t=>t>=q.t0-1&&t<=q.t1+1);
-const trTodo=()=>!TR.res?[]:TR.res.r.filter(r=>r.st).flatMap(r=>r.runs.filter(q=>!trSeen(q))).sort((a,b)=>b.d-a.d).slice(0,10);
+const trTodo=()=>!TR.res||TR.res.lite?[]:TR.res.r.filter(r=>r.st).flatMap(r=>r.runs.filter(q=>!trSeen(q))).sort((a,b)=>b.d-a.d).slice(0,10);
 async function trCheck(){const id=VK(),L=trTodo();if(!L.length)return;let n=0;for(const q of L){const r=await trAsk(q.t,{title:`Où es-tu ? (${++n} sur ${L.length})`,no:'Je n’y suis pas',skip:true,sug:q.x,sub:q.x?'J’hésite. Touche ta photo.':'Je t’ai perdu. Touche ta photo.'});if(!r){break}if(r==='passer'){(TR.res.skip=TR.res.skip||[]).push(q.t);trPut(id+'/p',TR.res).catch(()=>{});continue}TR.taps.push(trTap(r));TR.fix=true;await trPut(id+'/t',TR.taps).catch(()=>{})}
  trClose();if(TR.fix){TR.fix=false;await trFinish(id)}else trUi()}
 async function trFixHere(){const id=VK(),r=await trAsk(vid.currentTime,{title:'Où es-tu ?',no:'Je n’y suis pas'});trClose();if(!r)return;TR.taps.push(trTap(r));await trPut(id+'/t',TR.taps).catch(()=>{});await trFinish(id)}
 
-// ===== Revue des actions : échange par échange, vue rapprochée du joueur, propositions au filet, score =====
+// ===== Revue des actions : échange par échange, vue au choix, propositions au filet, score, retour en arrière =====
 let RV=null;
 // sauts (service, attaque, block) repérés sur la trajectoire : la tête et les pieds montent par rapport aux secondes voisines ; l'élan sépare attaque et block
 function rvJumps(r){if(r.J)return r.J;const P=r.P,L=[],med=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]};for(let i=0;i<P.length;i++){const p=P[i];if(p[0]<r.s+1.8||p[0]>r.e-.2)continue;const w=P.filter(q=>{const d=Math.abs(q[0]-p[0]);return d>.7&&d<2.6&&Math.abs(q[1]+q[3]-p[1]-p[3])/2<140});if(w.length<4)continue;
@@ -691,42 +720,83 @@ function rvJumps(r){if(r.J)return r.J;const P=r.P,L=[],med=a=>{a.sort((x,y)=>x-y
  const o=[];L.sort((a,b)=>b.k-a.k).forEach(z=>{if(o.every(c=>Math.abs(c.t-z.t)>1.2))o.push(z)});return o.sort((a,b)=>a.t-b.t)}
 const rvRes=s=>TR.res?TR.res.r.find(q=>trKey(q)===trKey(s)&&q.st):null;
 const rvCount=()=>TR.res?VS.segs.reduce((n,s)=>{const r=rvRes(s);return n+(r?rvJumps(r).length:0)},0):0;
-async function rvOpen(){if(TR.on||AN){toast('Attends la fin de l’analyse');return}if(!VS.segs.length||!vid.getAttribute('src'))return;const m=M();let i=m.rv&&m.rv.i||0;
- if(i>=VS.segs.length){if(!confirm('Tu as déjà tout revu. Recommencer ? Tes actions actuelles sont gardées.'))return;i=0}
- else if(!i&&AV().some(a=>a.t!=null)&&!confirm('Ce match a déjà des actions notées. La revue en ajoutera de nouvelles : pour éviter les doublons, tu peux d’abord les effacer dans Saisie. Continuer ?'))return;
- if(slot()){cs.set=slot();ldSc();if(!i&&(cs.us||cs.th)&&confirm(`Le set ${cs.set} a déjà un score (${cs.us}–${cs.th}). Repartir de 0–0 pour cette revue ?`)){cs.us=cs.th=0;svSc()}}
- VS.on=false;vid.pause();vid.muted=false;vinfo();RV={i,rate:1.5,st:'play',cx:0,cy:0,sz:0};$('rv').classList.remove('hide');document.body.style.overflow='hidden';rvGo(i);RV.raf=requestAnimationFrame(rvTick)}
-function rvClose(){if(!RV)return;cancelAnimationFrame(RV.raf);RV=null;vid.pause();vid.playbackRate=1;$('rv').classList.add('hide');document.body.style.overflow='';cs.g=null;cs.t=undefined;ui();trUi()}
-async function rvGo(i){const m=M();m.rv={i};save();if(i>=VS.segs.length){const c=slot(),n=c&&[1,2,3,4,5].find(k=>k>c&&sHas(k));rvClose();if(n){toast(`Set ${c} revu, passe au set ${n}`);slotGo(n);return}toast('Revue terminée');tab(2);return}
- const s=VS.segs[i],r=rvRes(s);RV.i=i;RV.s=s;RV.r=r;RV.props=r?rvJumps(r).filter(p=>!AV().some(a=>a.t!=null&&(a.g==='Attaque'||a.g==='Block'||a.g==='Service')&&Math.abs(a.t-p.t)<1)):[];RV.cur=null;RV.st='wait';RV.sz=0;cs.g=null;rvUi();const tok=RV.tok=(RV.tok||0)+1;await seekVideo(s.s+.5);if(!RV||RV.tok!==tok)return;RV.st='play';rvUi();rvPlay()}
+// vue choisie : j joueur, b ballon, l tout le terrain ; gardée sur l'appareil
+const rvPref=v=>{try{if(v)localStorage.setItem('vb10-vue',v);return localStorage.getItem('vb10-vue')||'j'}catch(e){return v||'j'}};
+// signature du match : si quelque chose a changé hors de la revue, l'historique ne vaut plus rien
+const rvSig=()=>{const m=M();return[m.actions.length,VS.segs.length,Math.round(VS.segs.reduce((a,s)=>a+s.s,0)),JSON.stringify(m.sc||{})].join('|')};
+function rvKeep(){const m=M();m.rv.q=rvSig();save()}
+// avant chaque choix : tout ce qu'il faut pour y revenir
+function rvSnap(x){const m=M();m.rv.H=m.rv.H||[];m.rv.H.push({i:RV.i,n:m.actions.length,sc:JSON.parse(JSON.stringify(m.sc||{})),set:cs.set,us:cs.us,th:cs.th,line:cs.line,st:RV.st,t:+vid.currentTime.toFixed(2),g:cs.g,p:(RV.props||[]).map(p=>({t:p.t,g:p.g})),rt:RV.t==null?undefined:+RV.t.toFixed(2),...x});if(m.rv.H.length>80)m.rv.H.shift()}
+async function rvUndo(){const m=M(),H=m.rv&&m.rv.H,h=H&&H.pop();if(!RV||!h)return;vid.pause();let msg='Retour en arrière';
+ if(h.a){const[k,old,del]=h.a;if(del)m.actions.splice(k,0,old);else m.actions[k]=old;msg='Correction annulée'}else if(m.actions.length>h.n){const a=m.actions[m.actions.length-1];m.actions.length=h.n;msg=`${a.g} annulé${/^(Attaque|Réception|Défense)$/.test(a.g)?'e':''}`}
+ if(h.x){VS.segs.splice(h.x[0],0,h.x[1]);syncCuts();msg='Échange remis'}
+ if(h.w)msg='Point annulé';m.sc=h.sc;cs.set=h.set;cs.us=h.us;cs.th=h.th;cs.line=h.line;toast(msg);await rvGo(h.i,h)}
+async function rvOpen(){if(TR.on||AN){toast('Attends la fin de l’analyse');return}if(!VS.segs.length||!vid.getAttribute('src'))return;const m=M();let i=rvIdx();
+ if(!i&&!(m.rv&&(m.rv.H||[]).length)&&AV().some(a=>a.t!=null)&&!confirm('Ce match a déjà des actions notées. La revue en ajoutera de nouvelles : pour éviter les doublons, tu peux d’abord les supprimer dans Saisie, en touchant chaque action. Continuer ?'))return;
+ if(slot()){cs.set=slot();ldSc();if(!i&&(cs.us||cs.th)&&!(m.rv&&(m.rv.H||[]).length)&&confirm(`Le set ${cs.set} a déjà un score (${cs.us}–${cs.th}). Repartir de 0–0 pour cette revue ?`)){cs.us=cs.th=0;svSc()}}
+ if(m.rv&&m.rv.H&&m.rv.q!==rvSig())m.rv.H=[];
+ VS.on=false;vid.pause();vid.muted=false;vinfo();RV={i,rate:1.5,st:'play',v:rvPref(),cam:null,sz:0,ball:null};$('rv').classList.remove('hide');document.body.style.overflow='hidden';$('rvR').scrollTop=$('rv').scrollTop=0;
+ const me=RV,k=VK();trGet('b:'+k).then(b=>{if(RV===me&&b){RV.ball=b;RV.bp=RV.s?rvBall(RV.s):null}}).catch(()=>{});rvGo(i);RV.raf=requestAnimationFrame(rvTick)}
+function rvClose(){if(!RV)return;cancelAnimationFrame(RV.raf);RV=null;vid.pause();vid.playbackRate=1;$('rv').classList.add('hide');document.body.style.overflow='';cs.g=null;cs.t=undefined;ui();trUi();renderVideoSummary()}
+async function rvGo(i,h){const m=M();m.rv={i,at:VS.segs[i]?+VS.segs[i].s.toFixed(1):1e9,H:m.rv&&m.rv.H||[]};rvKeep();$('rvR').scrollTop=$('rv').scrollTop=0;
+ if(i>=VS.segs.length){vid.pause();Object.assign(RV,{i,s:null,r:null,props:[],cur:null,ed:null,st:'fin',v:'l',bp:null});cs.g=null;rvUi();return}
+ const s=VS.segs[i],r=rvRes(s);Object.assign(RV,{i,s,r,cur:null,ed:null,st:'wait',sz:0,cam:null,v:rvPref(),bp:rvBall(s)});cs.g=null;
+ RV.props=h?h.p.slice():r?rvJumps(r).filter(p=>!AV().some(a=>a.t!=null&&(a.g==='Attaque'||a.g==='Block'||a.g==='Service')&&Math.abs(a.t-p.t)<1)):[];rvUi();
+ const tok=RV.tok=(RV.tok||0)+1;await seekVideo(h?h.t:s.s+.5);if(!RV||RV.tok!==tok)return;
+ if(h&&h.st!=='wait'&&h.st!=='edit'){RV.st=h.st;RV.t=h.rt;cs.g=h.g;if(h.st==='prop'){RV.cur=RV.props[0]||null;if(!RV.cur)RV.st='play'}if(h.st==='end'||h.st==='res'){if(h.st==='end')RV.v='l';vid.pause();rvUi();return}}else RV.st='play';
+ rvUi();rvPlay()}
 function rvPlay(){if(!RV)return;vid.playbackRate=RV.st==='prop'?1:RV.rate;vid.play().catch(()=>{});rvUi()}
 // position lissée du joueur, dans l'image de la vidéo
 function rvPos(t){const P=RV.r&&RV.r.P;if(!P||!P.length)return null;let a=0,z=P.length;while(a<z){const m=a+z>>1;P[m][0]<t?a=m+1:z=m}const p=P[Math.max(0,a-1)],q=P[Math.min(P.length-1,a)],k=q[0]>p[0]?Math.max(0,Math.min(1,(t-p[0])/(q[0]-p[0]))):0,b=[1,2,3,4].map(i=>p[i]+(q[i]-p[i])*k);b.near=Math.min(Math.abs(t-p[0]),Math.abs(q[0]-t))<.9;return b}
-function rvDraw(){const c=$('rvc'),g=c.getContext('2d'),vw=vid.videoWidth,vh=vid.videoHeight;if(!vw)return;const z=vw/TW,b=rvPos(vid.currentTime),Y=TR.res?TR.res.Y:0;let sw,sh,sx,sy;
- if(b){if(!RV.sz){const h=RV.r.P.map(p=>p[4]-p[2]).sort((x,y)=>x-y);RV.sz=Math.max(200,Math.min(560,4*h[h.length>>1]));RV.cx=(b[0]+b[2])/2;RV.cy=(b[1]+b[3])/2+Y}
-  RV.cx+=((b[0]+b[2])/2-RV.cx)*.14;RV.cy+=((b[1]+b[3])/2+Y-RV.cy)*.14;sh=Math.min(vh,RV.sz*z);sw=Math.min(vw,sh*c.width/c.height);sx=Math.max(0,Math.min(vw-sw,RV.cx*z-sw/2));sy=Math.max(0,Math.min(vh-sh,(RV.cy-RV.sz*.1)*z-sh/2))}
- else{sw=vw;sh=Math.min(vh,vw*c.height/c.width);sx=0;sy=vh-sh}
- g.fillRect(0,0,c.width,c.height);const k=Math.min(c.width/sw,c.height/sh);g.drawImage(vid,sx,sy,sw,sh,(c.width-sw*k)/2,(c.height-sh*k)/2,sw*k,sh*k);
- if(b&&b.near){const x=((b[0]+b[2])/2*z-sx)*k,y=((b[1]+Y)*z-sy)*k-12;g.beginPath();g.moveTo(x,y);g.lineTo(x-11,y-16);g.lineTo(x+11,y-16);g.closePath();g.lineWidth=5;g.strokeStyle='#000';g.stroke();g.fillStyle='#fff';g.fill();g.fillStyle='#000'}}
-function rvTick(){if(!RV)return;RV.raf=requestAnimationFrame(rvTick);rvDraw();const t=vid.currentTime,p=RV.props&&RV.props[0];$('rvbar').firstElementChild.style.width=RV.s?Math.max(0,Math.min(100,100*(t-RV.s.s)/(RV.s.e-RV.s.s)))+'%':0;if(vid.seeking)return;
- if(RV.st==='play'){if(p&&t>=p.t+.9){RV.st='prop';RV.cur=p;cs.g=p.g;cs.line=p.g==='Service'?'Arrière':'Avant';rvPlay()}else if(t>=RV.s.e-.2||vid.ended){vid.pause();RV.st='end';rvUi()}}
+// trajet du ballon pendant un échange, tous les dixièmes : arcs trouvés à l'analyse, reliés entre eux puis lissés ; [x, y, confiance] en fractions d'image
+function rvBall(s){const B=RV&&RV.ball;if(!B)return null;const at=(a,t)=>{const d=t-(a[0]+a[1])/2;return[a[2]+a[3]*d,a[4]+a[5]*d+a[6]/2*d*d]},L=B.a.filter(a=>a[1]>s.s-1&&a[0]<s.e+1),P=[],n=Math.ceil((s.e-s.s)*10)+1;if(!L.length)return null;
+ for(let i=0;i<n;i++){const t=s.s+i/10,c=L.filter(a=>t>=a[0]&&t<=a[1]).sort((a,b)=>b[7]-a[7])[0];if(c){P.push([...at(c,t),1]);continue}let p=null,q=null;for(const a of L){if(a[1]<t&&(!p||a[1]>p[1]))p=a;if(a[0]>t&&(!q||a[0]<q[0]))q=a}
+  if(p&&q&&q[0]-p[1]<4){const u=(t-p[1])/(q[0]-p[1]),a=at(p,p[1]),b=at(q,q[0]);P.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,1])}else if(p&&t-p[1]<1.5)P.push([...at(p,p[1]),1]);else if(q&&q[0]-t<1.5)P.push([...at(q,q[0]),1]);else P.push([320,B.H*.55,0])}
+ return P.map((_,i)=>{let x=0,y=0,c=0,w=0;for(let j=Math.max(0,i-9);j<=Math.min(n-1,i+9);j++){const g=Math.exp(-((j-i)**2)/18);x+=g*P[j][0];y+=g*P[j][1];c+=g*P[j][2];w+=g}return[x/w/BW,y/w/B.H,c/w]})}
+// cadre visé : centre et largeur, en pixels de la vidéo
+function rvAim(A,vw,vh){const z=vw/TW,t=vid.currentTime,full={x:vw/2,y:vh/2,w:Math.max(vw,vh*A),k:.14};if(RV.v==='j'){const b=rvPos(t);if(!b)return full;if(!RV.sz){const h=RV.r.P.map(p=>p[4]-p[2]).sort((x,y)=>x-y);RV.sz=Math.max(200,Math.min(560,4*h[h.length>>1]))}
+  return{x:(b[0]+b[2])/2*z,y:((b[1]+b[3])/2+TR.res.Y-RV.sz*.1)*z,w:Math.min(full.w,RV.sz*z*A),k:.14}}
+ if(RV.v==='b'&&RV.bp&&RV.s){const p=RV.bp[Math.max(0,Math.min(RV.bp.length-1,Math.round((t-RV.s.s)*10)))],f=.55+.45*(1-p[2]),w=vw*f;return{x:p[0]*vw,y:p[1]*vh+w/A*.12,w,k:.3}}return full}
+function rvDraw(){const c=$('rvc'),g=c.getContext('2d'),vw=vid.videoWidth,vh=vid.videoHeight;if(!vw||!RV)return;const bw=c.clientWidth,bh=c.clientHeight;if(!bw||!bh)return;const d=Math.min(devicePixelRatio||1,1500/bw,2),W=Math.round(bw*d),Hh=Math.round(bh*d);if(c.width!==W||c.height!==Hh){c.width=W;c.height=Hh}
+ const A=W/Hh,o=rvAim(A,vw,vh);let q=RV.cam;if(!q)q=RV.cam={x:o.x,y:o.y,w:o.w};else{q.x+=(o.x-q.x)*o.k;q.y+=(o.y-q.y)*o.k;q.w+=(o.w-q.w)*.14}
+ const sw=q.w,sh=sw/A,x=sw>=vw?(vw-sw)/2:Math.max(0,Math.min(vw-sw,q.x-sw/2)),y=sh>=vh?(vh-sh)/2:Math.max(0,Math.min(vh-sh,q.y-sh/2)),k=W/sw;
+ g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,W,Hh);g.drawImage(vid,-x*k,-y*k,vw*k,vh*k);
+ const b=rvPos(vid.currentTime);if(b&&b.near){const z=vw/TW,X=((b[0]+b[2])/2*z-x)*k,Y=((b[1]+TR.res.Y)*z-y)*k-6*d,r=7*d;g.beginPath();g.moveTo(X,Y);g.lineTo(X-r,Y-r*1.45);g.lineTo(X+r,Y-r*1.45);g.closePath();g.lineWidth=3*d;g.strokeStyle='#000';g.stroke();g.fillStyle='#fff';g.fill()}}
+function rvTick(){if(!RV)return;RV.raf=requestAnimationFrame(rvTick);rvDraw();if(!RV.s)return;const t=vid.currentTime,p=RV.props&&RV.props[0];$('rvbar').firstElementChild.style.width=Math.max(0,Math.min(100,100*(t-RV.s.s)/(RV.s.e-RV.s.s)))+'%';if(vid.seeking)return;
+ if(RV.st==='play'){if(p&&t>=p.t+.9){RV.st='prop';RV.cur=p;cs.g=p.g;cs.line=p.g==='Service'?'Arrière':'Avant';rvPlay()}else if(t>=RV.s.e-.2||vid.ended){vid.pause();rvEnd()}}
  else if(RV.st==='prop'&&(t>=RV.cur.t+1||vid.ended)){vid.currentTime=Math.max(0,RV.cur.t-1.4);if(vid.paused)vid.play().catch(()=>{})}}
-function rvUi(){if(!RV)return;const s=RV.st,L=AV().filter(a=>RV.s&&a.t!=null&&a.t>=RV.s.s&&a.t<=RV.s.e);$('rvt').textContent=`Échange ${RV.i+1} sur ${VS.segs.length}`;$('rvs').textContent=`Set ${cs.set}, ${cs.us}–${cs.th}`;
- $('rvline').innerHTML=['Avant','Arrière'].map(l=>`<button class="${cs.line===l?'on':''}" data-rl="${l}">${l==='Avant'?'Ligne avant':'Ligne arrière'}</button>`).join('');
- $('rvq').textContent=s==='prop'?'C’était quoi ?':s==='res'?`${cs.g} : quel résultat ?`:s==='end'?'Qui marque ce point ?':RV.r?'Touche le geste quand tu joues le ballon.':'Pas de suivi ici : touche le geste quand tu joues le ballon.';
- $('rvg').innerHTML=s==='end'?'':(s==='prop'?['Service','Attaque','Block']:G).map(g=>`<button class="${cs.g===g?'on':''}" data-rg="${g}">${g}</button>`).join('');
- $('rvr').innerHTML=s==='end'?'<button class="big2" data-rw="us">Nous</button><button class="big2" data-rw="th">Eux</button>':s==='prop'||s==='res'?resBtns():'';
- $('rvno').classList.toggle('hide',!(s==='prop'||s==='res'||s==='end'));$('rvno').textContent=s==='prop'?'Pas une action':s==='res'?'Annuler':'Pas un point';
- $('rvback').classList.toggle('hide',s==='prop'||s==='res');$('rvrate').classList.toggle('hide',s==='prop'||s==='res'||s==='end');$('rvrate').textContent=String(RV.rate).replace('.',',')+'×';$('rvskip').classList.toggle('hide',!(s==='play'||s==='wait'));$('rvpp').classList.toggle('hide',s!=='play');$('rvpp').textContent=vid.paused?'Lire':'Pause';
- $('rvl').innerHTML=actRows(L.slice().reverse(),a=>fmt(a.t))}
-function rvAct(r){const t=RV.st==='prop'?RV.cur.t:RV.t;cs.t=Math.round(t*10)/10;const g=cs.g;commit(r);const a=M().actions[M().actions.length-1];if(a.playerId==null)a.playerId=M().player||null;save();cs.g=null;const was=RV.st;if(was==='prop'){RV.props.shift();RV.cur=null}RV.st='play';if(was==='prop'&&vid.currentTime<t+.9)seekVideo(t+1).then(()=>rvPlay());rvPlay()}
+// pour juger le point, on montre tout le terrain
+function rvEnd(){RV.st='end';RV.v='l';rvUi()}
+const rvL=()=>RV.s?AV().filter(a=>a.t!=null&&a.t>=RV.s.s&&a.t<=RV.s.e).reverse():[];
+function rvUi(){if(!RV)return;$('rv').dataset.st=RV.st;const s=RV.st,L=rvL(),run=s==='play'||s==='wait',fin=s==='fin',m=M(),nx=fin&&slot()&&[1,2,3,4,5].find(k=>k>slot()&&sHas(k)),hide=(id,v)=>$(id).classList.toggle('hide',v);
+ $('rvt').textContent=fin?'Revue terminée':`Échange ${RV.i+1} sur ${VS.segs.length}`;$('rvs').textContent=`Set ${cs.set}, ${cs.us}–${cs.th}`;
+ $('rvline').innerHTML=fin?'':['Avant','Arrière'].map(l=>`<button class="${cs.line===l?'on':''}" data-rl="${l}">${l==='Avant'?'Ligne avant':'Ligne arrière'}</button>`).join('');
+ $('rvq').textContent=fin?'Tout est revu.':s==='prop'?'C’était quoi ?':s==='res'?`${cs.g} : quel résultat ?`:s==='edit'?'Corrige le geste ou le résultat.':s==='end'?'Qui marque ce point ?':RV.s&&RV.s.review?'Extrait douteux : est-ce un vrai échange ?':RV.r?'Touche le geste quand tu joues le ballon.':'Pas de suivi ici : touche le geste quand tu joues le ballon.';
+ $('rvg').innerHTML=s==='end'||fin?'':(s==='prop'?['Service','Attaque','Block']:G).map(g=>`<button class="${cs.g===g?'on':''}" data-rg="${g}">${g}</button>`).join('');
+ $('rvr').innerHTML=fin?(nx?`<button class="big2" data-rf="${nx}">Passer au set ${nx}</button>`:'')+'<button class="big2" data-rf="ana">Voir mon analyse</button>':s==='end'?'<button class="big2" data-rw="us">Nous</button><button class="big2" data-rw="th">Eux</button>':s==='prop'||s==='res'||s==='edit'?resBtns():'';
+ const n1=s==='prop'?'Pas une action':s==='res'?'Changer de geste':s==='edit'?'Supprimer cette action':s==='end'?'Point à rejouer':fin?'Recommencer la revue':'',n2=s==='edit'?'Ne rien changer':run||s==='end'?'Pas un échange':'';$('rvno').textContent=n1;$('rvn2').textContent=n2;hide('rvno',!n1);hide('rvn2',!n2);
+ $('rvundo').disabled=!((m.rv&&m.rv.H||[]).length)||s==='edit';hide('rvback',!(run||s==='end'));hide('rvrate',!run);$('rvrate').textContent=String(RV.rate).replace('.',',')+'×';hide('rvskip',!run);hide('rvpp',s!=='play');$('rvpp').textContent=vid.paused?'Lire':'Pause';
+ $('rvv').querySelectorAll('button').forEach(b=>{const on=b.dataset.rv===RV.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $('rvl').innerHTML=s==='edit'||fin?'':L.map((a,k)=>`<li><button data-re="${k}" aria-label="Corriger : ${a.g} ${lab(a)}"><i class="c${cat(a)}"></i><span>${a.g} <b>${lab(a)}</b></span><em>Corriger</em></button></li>`).join('')}
+function rvAct(r){const m=M();if(RV.st==='edit'){const a=RV.ed,k=m.actions.indexOf(a);if(k>=0){rvSnap({a:[k,{...a}]});m.actions[k]={...a,g:cs.g,r,line:cs.line,ch:a.ch&&r!=='Point',sv:a.sv&&cs.g==='Défense'};rvKeep();toast('Corrigé : '+cs.g+' '+lab(m.actions[k]).toLowerCase())}rvBack();return}
+ rvSnap();const t=RV.st==='prop'?RV.cur.t:RV.t;cs.t=Math.round(t*10)/10;commit(r);const a=m.actions[m.actions.length-1];if(a.playerId==null)a.playerId=m.player||null;rvKeep();cs.g=null;const was=RV.st;if(was==='prop'){RV.props.shift();RV.cur=null}RV.st='play';if(was==='prop'&&vid.currentTime<t+.9)seekVideo(t+1).then(()=>rvPlay());rvPlay()}
+// fin d'une correction : on reprend là où on était
+function rvBack(){const b=RV.bk||{st:'play'};RV.ed=RV.bk=null;RV.st=b.st;cs.g=b.g||null;cs.line=b.line||cs.line;if(b.play)rvPlay();else rvUi()}
+function rvDrop(){const x=VS.segs[RV.i];rvSnap({x:[RV.i,x]});VS.segs.splice(RV.i,1);syncCuts();toast('Retiré de la liste');rvGo(RV.i)}
 $('rvg').onclick=e=>{const b=e.target.closest('[data-rg]');if(!b||!RV)return;cs.g=b.dataset.rg;if(RV.st==='play'){RV.t=Math.max(0,vid.currentTime-.4*RV.rate);RV.st='res';vid.pause()}rvUi()};
-$('rvr').onclick=e=>{if(!RV)return;const b=e.target.closest('[data-r]'),w=e.target.closest('[data-rw]');if(b&&cs.g)rvAct(b.dataset.r);else if(w){cs[w.dataset.rw]++;svSc();const a=Math.max(cs.us,cs.th),d=Math.abs(cs.us-cs.th);if(a>=(cs.set===5?15:25)&&d>=2){toast(`Set ${cs.set} terminé : ${cs.us}–${cs.th}`);if(cs.set<5&&!slot()){cs.set++;cs.us=cs.th=0;svSc()}}rvGo(RV.i+1)}};
-$('rvno').onclick=()=>{if(!RV)return;if(RV.st==='end'){rvGo(RV.i+1);return}const t=RV.st==='prop'?RV.cur.t+1:null;if(RV.st==='prop'){RV.props.shift();RV.cur=null}cs.g=null;RV.st='play';if(t!=null&&vid.currentTime<t)seekVideo(t).then(()=>rvPlay());rvPlay()};
+$('rvr').onclick=e=>{if(!RV)return;const b=e.target.closest('[data-r]'),w=e.target.closest('[data-rw]'),f=e.target.closest('[data-rf]');if(b&&cs.g)rvAct(b.dataset.r);
+ else if(f){const n=+f.dataset.rf;rvClose();if(n)slotGo(n);else tab(2)}
+ else if(w){rvSnap({w:1});cs[w.dataset.rw]++;svSc();const a=Math.max(cs.us,cs.th),d=Math.abs(cs.us-cs.th);if(a>=(cs.set===5?15:25)&&d>=2){toast(`Set ${cs.set} terminé : ${cs.us}–${cs.th}`);if(cs.set<5&&!slot()){cs.set++;cs.us=cs.th=0;svSc()}}rvGo(RV.i+1)}};
+$('rvno').onclick=()=>{if(!RV)return;const m=M();if(RV.st==='fin'){if(confirm('Recommencer la revue au premier échange ? Les actions déjà notées restent : pense à les supprimer dans Saisie pour éviter les doublons.')){m.rv={i:0,H:[]};rvGo(0)}return}
+ if(RV.st==='edit'){const k=m.actions.indexOf(RV.ed);if(k>=0){rvSnap({a:[k,{...RV.ed},1]});m.actions.splice(k,1);rvKeep();toast('Action supprimée')}rvBack();return}
+ if(RV.st==='end'){rvSnap({w:1});rvGo(RV.i+1);return}const t=RV.st==='prop'?RV.cur.t+1:null;if(RV.st==='prop'){rvSnap();RV.props.shift();RV.cur=null;rvKeep()}cs.g=null;RV.st='play';if(t!=null&&vid.currentTime<t)seekVideo(t).then(()=>rvPlay());rvPlay()};
+$('rvn2').onclick=()=>{if(!RV)return;if(RV.st==='edit')rvBack();else rvDrop()};$('rvundo').onclick=()=>rvUndo();
 $('rvback').onclick=()=>{if(!RV)return;if(RV.st==='end')RV.st='play';vid.currentTime=Math.max(RV.s.s,vid.currentTime-4);rvPlay()};
-$('rvrate').onclick=()=>{RV.rate=RV.rate===1?1.5:RV.rate===1.5?2:1;rvPlay()};$('rvskip').onclick=()=>{vid.pause();RV.st='end';rvUi()};$('rvpp').onclick=()=>{if(vid.paused)rvPlay();else{vid.pause();setTimeout(rvUi,60)}};
+$('rvrate').onclick=()=>{RV.rate=RV.rate===1?1.5:RV.rate===1.5?2:1;rvPlay()};$('rvskip').onclick=()=>{vid.pause();rvEnd()};$('rvpp').onclick=()=>{if(vid.paused)rvPlay();else{vid.pause();setTimeout(rvUi,60)}};
 $('rvline').onclick=e=>{const b=e.target.closest('[data-rl]');if(b){cs.line=b.dataset.rl;rvUi()}};$('rvx').onclick=rvClose;$('trrv').onclick=()=>rvOpen();
-$('rvl').addEventListener('click',e=>{e.stopPropagation()});
+$('rvv').onclick=e=>{const b=e.target.closest('[data-rv]');if(!b||!RV)return;const v=b.dataset.rv;if(v==='b'&&!RV.ball){if(confirm('Pour suivre le ballon, l’app doit relire la vidéo une fois (« Trouver les échanges »). Ta liste, ton suivi et ta revue sont gardés. Lancer maintenant ?')){rvClose();AQ=[];AQd=[];startAn()}return}
+ if(v==='j'&&!RV.r)toast('Joueur non suivi sur cet échange');if(v==='b'&&!RV.bp)toast('Ballon non trouvé sur cet échange');rvPref(v);RV.v=v;rvUi()};
+$('rvl').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-re]');if(!b||!RV)return;const a=rvL()[+b.dataset.re];if(!a)return;RV.bk={st:RV.st==='wait'?'play':RV.st,g:cs.g,line:cs.line,play:!vid.paused};vid.pause();RV.ed=a;RV.st='edit';cs.g=a.g;cs.line=a.line;$('rvR').scrollTop=0;rvUi()});
 // ----- cadre sur la vidéo -----
 let trLast=null;function ring(t){const e=$('ring');if(!e)return;const L=!TR.on&&TR.res&&!$('trring').matches('.off')?TR.res.r:null;let b=null;
  if(L){const r=trLast&&t>=trLast.s-.5&&t<=trLast.e+.5&&L.includes(trLast)?trLast:L.find(r=>t>=r.s-.5&&t<=r.e+.5);trLast=r||null;if(r&&r.st){const P=r.P;let a=0,z=P.length;while(a<z){const m=a+z>>1;P[m][0]<t?a=m+1:z=m}const p=P[a-1],q=P[a];if(p&&q&&q[0]-p[0]<=1.8){const k=(t-p[0])/(q[0]-p[0]||1);b=[1,2,3,4].map(i=>p[i]+(q[i]-p[i])*k)}else if(p&&t-p[0]<.35)b=p.slice(1);else if(q&&q[0]-t<.35)b=q.slice(1)}}
@@ -736,9 +806,9 @@ let trLast=null;function ring(t){const e=$('ring');if(!e)return;const L=!TR.on&&
 function trUi(){const has=VS.segs.length>0&&!!vid.getAttribute('src'),r=TR.res,n=TR.taps.filter(t=>t.j>=0).length,p=M().players.find(p=>p.id===M().player);$('trk').classList.toggle('hide',!has);$('ring').firstElementChild.textContent=p?(p.number||p.name.slice(0,3)):'';
  $('trgo').textContent=TR.on?'Mettre en pause':r?'Compléter le suivi':n>=trNeed()?'Reprendre le suivi':'Me suivre sur le terrain';$('trbar').classList.toggle('hide',!TR.on);
  const miss=r?VS.segs.filter(s=>!r.r.some(q=>trKey(q)===trKey(s))).length:0;$('trgo').classList.toggle('hide',!!r&&!miss&&!TR.on);const L=trTodo();
- const nj=r?rvCount():0,ri=M().rv&&M().rv.i||0;$('trrv').classList.toggle('hide',TR.on||!r||!r.r.some(q=>q.st));$('trrv').textContent=ri&&ri<VS.segs.length?`Continuer la revue (échange ${ri+1} sur ${VS.segs.length})`:`Revoir mes actions${nj?` (${nj} trouvée${nj>1?'s':''})`:''}`;$('trck').classList.toggle('hide',TR.on||!L.length);$('trck').textContent=`Vérifier ${L.length} passage${L.length>1?'s':''} du suivi`;$('trmore').classList.toggle('hide',TR.on||!r);
- if(TR.on)return;const d=vid.duration||1;$('trtl').innerHTML=r?`<div class="tl">${r.r.map(q=>{const w=q.st&&q.runs.some(z=>!trSeen(z));return`<button class="${q.st?w?'tv':'tk':'tn'}" data-tr="${q.s}" style="left:${100*q.s/d}%;width:${Math.max(.4,100*(q.e-q.s)/d)}%" aria-label="Échange à ${fmt(q.s)} : ${q.st?w?'à vérifier':'suivi':'non suivi'}"></button>`}).join('')}</div><div class="headrow" style="margin-top:0"><b>Suivi sur ${r.r.filter(q=>q.st).length} échanges sur ${VS.segs.length}</b></div><div class="key"><span><i class="tk"></i>Suivi</span><span><i class="tv"></i>À vérifier</span><span><i class="tn"></i>Non suivi</span></div>`:'';
- trMsg(r?(r.spd?`Analyse en ${fmt(r.spd.sec)}, ${r.spd.fps.toFixed(1).replace('.',',')} images par seconde.`:''):n?'':trNeed()<4?'Touche-toi sur 2 images seulement : l’app te connaît déjà grâce aux autres sets.':'Touche-toi sur 4 images, l’app te suit ensuite toute seule. Filme depuis votre côté du terrain.')}
+ const nj=r?rvCount():0,ri=rvIdx();$('trrv').classList.toggle('hide',TR.on||!r||!r.r.some(q=>q.st));$('trrv').textContent=ri&&ri<VS.segs.length?`Continuer la revue (échange ${ri+1} sur ${VS.segs.length})`:`Revoir mes actions${nj?` (${nj} trouvée${nj>1?'s':''})`:''}`;$('trck').classList.toggle('hide',TR.on||!L.length);$('trck').textContent=`Vérifier ${L.length} passage${L.length>1?'s':''} du suivi`;$('trmore').classList.toggle('hide',TR.on||!r);$('trhere').classList.toggle('hide',!!(r&&r.lite));stepUi();
+ if(TR.on)return;const d=vid.duration||1;const rr=r?r.r.filter(q=>VS.segs.some(s=>trKey(s)===trKey(q))):[];$('trtl').innerHTML=r?`<div class="tl">${rr.map(q=>{const w=q.st&&q.runs.some(z=>!trSeen(z));return`<button class="${q.st?w?'tv':'tk':'tn'}" data-tr="${q.s}" style="left:${100*q.s/d}%;width:${Math.max(.4,100*(q.e-q.s)/d)}%" aria-label="Échange à ${fmt(q.s)} : ${q.st?w?'à vérifier':'suivi':'non suivi'}"></button>`}).join('')}</div><div class="headrow" style="margin-top:0"><b>Suivi sur ${rr.filter(q=>q.st).length} échanges sur ${VS.segs.length}</b></div><div class="key"><span><i class="tk"></i>Suivi</span><span><i class="tv"></i>À vérifier</span><span><i class="tn"></i>Non suivi</span></div>`:'';
+ trMsg(r?(r.lite?'Suivi venu d’un autre appareil. Pour le corriger, relance-le ici avec « Changer de joueur ».':r.spd?`Analyse en ${fmt(r.spd.sec)}, ${r.spd.fps.toFixed(1).replace('.',',')} images par seconde.`:''):n?'':trNeed()<4?'Touche-toi sur 2 images seulement : l’app te connaît déjà grâce aux autres sets.':VS.segs.length?'Touche-toi sur 4 images, l’app te suit ensuite toute seule. Filme depuis votre côté du terrain.':'')}
 $('trgo').onclick=()=>trStart();$('trck').onclick=()=>trCheck();$('trhere').onclick=()=>trFixHere();$('trring').onclick=()=>{const o=$('trring').classList.toggle('off');$('trring').textContent=o?'Afficher le cadre':'Masquer le cadre';drawCur()};
 $('trnew').onclick=async()=>{if(!confirm('Effacer le suivi de ce match, tous les sets compris, et choisir de nouveau le joueur ?'))return;for(const n of [0,1,2,3,4,5])await trDel(VK(n)).catch(()=>{});TR={on:false,taps:[],ext:[],res:null,id:VK()};trUi();drawCur()};
 $('trtl').onclick=e=>{const b=e.target.closest('[data-tr]');if(b){VS.on=false;vinfo();seekVideo(+b.dataset.tr).then(()=>vid.play().catch(()=>{}))}};
@@ -746,40 +816,44 @@ $('trtl').onclick=e=>{const b=e.target.closest('[data-tr]');if(b){VS.on=false;vi
 vid.addEventListener('play',()=>{if(navigator.wakeLock&&!wl)navigator.wakeLock.request('screen').then(l=>{wl=l}).catch(()=>{})});
 vid.addEventListener('pause',()=>{if(!AN&&!TR.on&&wl){try{wl.release()}catch(e){}wl=null}});
 function stopAn(){setProg(null);if(AN){clearInterval(AN.iv);AN=null}vid.pause();vid.playbackRate=1;$('vrate').textContent='1×';if(AX){try{AX.sp.onaudioprocess=null;AX.src.disconnect();AX.src.connect(AX.ac.destination)}catch(e){}}if(wl){try{wl.release()}catch(e){}wl=null}slotUi()}
-function ballRaw(bl,d){if(!bl)return{};const o=bl.done(),l=ballLine(o),b=[];for(const a of ballArcs(o,l)){const k=ballKind(a,l);if(k)b.push(Math.round(a.s*100),Math.round(a.e*100),k)}return{b,bf:Math.round(10*o.n/d)/10}}
-function finAn(){$('pinfo').textContent='Calcul des échanges…';const raw={h:AN.det.hits,r:AN.det.rs,m:AN.m,d:AN.d,w:AN.wh.done(),...ballRaw(AN.bl,AN.d)};stopAn();M().raw=raw;save();regroup();vinfo();anEnd()}
-async function startAn(){if(TR.on){toast('Mets d’abord le suivi en pause');return}if(AN){stopAn();$('pinfo').textContent=VS.segs.length?'Nouvelle analyse arrêtée. Les échanges déjà trouvés sont conservés.':'Analyse arrêtée avant la fin : aucun échange enregistré.';return}
+let bPath=null;
+function ballRaw(bl,d){bPath=null;if(!bl)return{};const o=bl.done(),l=ballLine(o),b=[],P=[];for(const a of ballArcs(o,l)){const k=ballKind(a,l);if(k){b.push(Math.round(a.s*100),Math.round(a.e*100),k);P.push([a.s,a.e,a.x,a.vx,a.y,a.vy,a.g,a.n].map(v=>+v.toFixed(2)))}}bPath={v:1,H:bl.H,a:P};return{b,bf:Math.round(10*o.n/d)/10}}
+function finAn(){$('pinfo').textContent='Calcul des échanges…';const raw={h:AN.det.hits,r:AN.det.rs,m:AN.m,d:AN.d,w:AN.wh.done(),...ballRaw(AN.bl,AN.d)};{const k=AN.key;trDel('a:'+k).catch(()=>{})}PT=null;stopAn();M().vd=raw.d;rawSet(VK(),raw).catch(()=>{});save();if(bPath)trPut('b:'+VK(),bPath).catch(()=>{});
+ // une revue ou un suivi est commencé : on ne touche pas à la liste
+ if(sHas(slot())&&(TR.res||M().rv&&(rvIdx()||(M().rv.H||[]).length)))$('pinfo').textContent='Ballon repéré. Ta liste d’échanges est gardée. Pour la refaire : Plus d’options > Réglages > Recalculer.';else regroup();vinfo();anEnd()}
+async function startAn(){if(TR.on){toast('Mets d’abord le suivi en pause');return}if(AN){AQ=[];anSave();stopAn();$('pinfo').textContent=VS.segs.length?'Recherche en pause. Les échanges déjà trouvés sont gardés.':'Recherche en pause. Tu pourras reprendre ici.';return}
 if(!vid.getAttribute('src')){$('pinfo').textContent='Choisis d’abord la vidéo.';return}
 const d=vid.duration;if(!isFinite(d)||!d){$('pinfo').textContent='Vidéo pas encore prête : attends une seconde et réessaie.';return}
 VS.on=false;vinfo();
 try{if(!AX){const AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),src=ac.createMediaElementSource(vid),hp=ac.createBiquadFilter(),lp=ac.createBiquadFilter(),sp=ac.createScriptProcessor(2048,2,1),mg=ac.createChannelMerger(2),z=ac.createGain();hp.type='highpass';hp.frequency.value=200;lp.type='lowpass';lp.frequency.value=3000;z.gain.value=0;hp.connect(lp);lp.connect(mg,0,0);mg.connect(sp);sp.connect(z);z.connect(ac.destination);src.connect(ac.destination);AX={ac,src,hp,sp,mg}}
 await AX.ac.resume();AX.src.disconnect();AX.src.connect(AX.hp);AX.src.connect(AX.mg,0,1);vid.preservesPitch=vid.webkitPreservesPitch=true;
 const rate=+$('prate').value,sr=AX.ac.sampleRate,N=Math.round(sr/100),det=mkDet(1.75);
-AN={m:new Array(Math.ceil(d*4)+8).fill(0),det,d,rate,mx:0,wh:mkWh(sr,d,rate),clk:null,bl:null,bt:-9};let acc=0,cnt=0;
+AN={m:new Array(Math.ceil(d*4)+8).fill(0),det,d,rate,mx:0,wh:mkWh(sr,d,rate),clk:null,bl:null,bt:-9,key:VK(),size:vblob?vblob.size:0,from:0,sv:null};const me=AN,pt=await anLoad(me.key,me.size,d);if(AN!==me)return;if(pt){const p=pt.h;me.from=p.t;det.hits.push(...p.det[0]);det.rs.push(...p.det[1]);p.m.forEach((v,i)=>{if(i<me.m.length)me.m[i]=v});pt.L.forEach(c=>me.wh.put(c.q,c.w))}
+setTimeout(trWarm,8000);let acc=0,cnt=0;
 AX.sp.onaudioprocess=e=>{if(!AN)return;const x=e.inputBuffer.getChannelData(0),y=e.inputBuffer.getChannelData(1),tc=vid.currentTime;if(vid.paused||vid.seeking)return;
 // horloge lissée : currentTime avance par à-coups
-AN.clk=AN.clk==null||Math.abs(AN.clk+x.length/sr*rate-tc)>.3?tc:AN.clk+x.length/sr*rate;AN.wh.feed(y,AN.clk);for(let i=0;i<x.length;i++){acc+=x[i]*x[i];if(++cnt===N){const ev=Math.sqrt(acc/N);if(ev>AN.mx)AN.mx=ev;det.feed(ev,tc-(x.length-i)/sr*rate);acc=0;cnt=0}}};
+AN.clk=AN.clk==null||Math.abs(AN.clk+x.length/sr*rate-tc)>.3?tc:AN.clk+x.length/sr*rate;AN.wh.feed(y,AN.clk);for(let i=0;i<x.length;i++){acc+=x[i]*x[i];if(++cnt===N){const ev=Math.sqrt(acc/N);if(ev>AN.mx)AN.mx=ev;if(tc>=AN.from)det.feed(ev,tc-(x.length-i)/sr*rate);acc=0;cnt=0}}};
 const cv=document.createElement('canvas');cv.width=64;cv.height=15;const cx=cv.getContext('2d',{willReadFrequently:true});let prev=null,lk=-1;
-const bc=document.createElement('canvas'),bh=Math.max(90,Math.min(1200,Math.round(BW*vid.videoHeight/vid.videoWidth)||360));bc.width=BW;bc.height=bh;const bx=bc.getContext('2d',{willReadFrequently:true});AN.bl=mkBall(bh);
+const bc=document.createElement('canvas'),bh=Math.max(90,Math.min(1200,Math.round(BW*vid.videoHeight/vid.videoWidth)||360));bc.width=BW;bc.height=bh;const bx=bc.getContext('2d',{willReadFrequently:true});AN.bl=mkBall(bh,pt&&{...pt.h.ball,B:pt.B});AN.sv=pt?{t:pt.h.t,q:pt.L.reduce((a,c)=>Math.max(a,c.q+c.w[0].length),0),b:pt.B.length,n:pt.h.n}:{t:0,q:0,b:0,n:0};
 const samp=(_,md)=>{if(!AN)return;const vw=vid.videoWidth,vh=vid.videoHeight,bt=md&&md.mediaTime!=null?md.mediaTime:vid.currentTime;
 if(vw&&(bt-AN.bt>=.058||bt<AN.bt)){AN.bt=bt;bx.drawImage(vid,0,0,BW,bh);const q=bx.getImageData(0,0,BW,bh).data,g=new Uint8Array(BW*bh);for(let i=0,j=0;i<g.length;i++,j+=4)g[i]=q[j]*77+q[j+1]*150+q[j+2]*29>>8;AN.bl.feed(bt,g)}
 if(vw){cx.drawImage(vid,0,vh*.278,vw,vh*.417,0,0,64,15);const im=cx.getImageData(0,0,64,15).data,g=new Float32Array(960),k=Math.floor(vid.currentTime*4);for(let i=0;i<960;i++)g[i]=.299*im[i*4]+.587*im[i*4+1]+.114*im[i*4+2];if(k!==lk){if(prev){let s=0;for(let i=0;i<960;i++)s+=Math.abs(g[i]-prev[i]);if(k<AN.m.length)AN.m[k]=Math.round(s/960*10)}prev=g;lk=k}}
 if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback(samp);else setTimeout(samp,100)};
-vid.currentTime=0;vid.muted=false;vid.playbackRate=rate;await vid.play();samp();
+vid.currentTime=pt?Math.max(0,pt.h.t-3):0;vid.muted=false;vid.playbackRate=rate;await vid.play();samp();
 
-$('pgo').textContent='Arrêter l’analyse';
+$('pgo').textContent='Arrêter la recherche';stepUi();
 AN.iv=setInterval(()=>{if(!AN)return;const t=vid.currentTime;if(vid.ended||t>=d-.5){finAn();return}
 if(vid.paused){$('pinfo').textContent='Lecture interrompue : garde l’écran allumé et l’application ouverte.';vid.play().catch(()=>{});return}
-setProg(t/d);$('pinfo').textContent=(slot()&&(AQ.length||AQd.length)?'Set '+slot()+'. ':'')+'Encore '+fmt((d-t)/rate)+' environ. Garde l’écran allumé.'+(t>30&&AN.mx<1e-5?' AUCUN SON REÇU : l’iPhone bloque peut-être le son à cette vitesse, essaie 2× ou utilise la liste du script.':'')},1000)}
+if(t-AN.sv.t>=40)anSave();setProg(t/d);const st2=$('steps').children[1];if(st2)st2.lastElementChild.textContent=Math.round(100*t/d)+' %';$('pinfo').textContent=(slot()&&(AQ.length||AQd.length)?'Set '+slot()+'. ':'')+'Encore '+fmt((d-t)/rate)+' environ. Garde l’écran allumé.'+(t>30&&AN.mx<1e-5?' AUCUN SON REÇU : l’iPhone bloque peut-être le son à cette vitesse, essaie 2× ou utilise la liste du script.':'')},1000)}
 catch(e){AQ=[];stopAn();$('pinfo').textContent=e&&e.name==='NotAllowedError'?'Le téléphone attend ton accord : touche « Trouver les échanges » pour continuer.':'Analyse impossible : '+(e&&e.message?e.message:'erreur inconnue')+'. Vérifie que le format vidéo est lisible par Safari.'}}
 document.addEventListener('click',e=>{if((AN||TR.on)&&e.target.closest('#vsum,#vprev,#vnext,#vrate,#vb5,#vf5,[data-cut],[data-seek],[data-tr],#vadd,#vmerge,#vsplit,#vdelete,#pre')){e.stopPropagation();e.preventDefault();$('vinfo').textContent=TR.on?'Suivi en cours : mets-le en pause pour utiliser le lecteur.':'Analyse en cours : arrête-la pour utiliser le lecteur.'}},true);
-$('pgo').onclick=()=>{AQd=[];AQ=AN?[]:anTodo().slice(1);startAn()};$('pre').onclick=regroup;
+$('pgo').onclick=()=>anGo();$('pre').onclick=async()=>{await rawGet();regroup()};
 let AF={set:0,line:'',player:null}; // player null = joueur observé
 const isCh=a=>a.ch||(a.r==='Faute'&&a.g!=='Défense'&&a.g!=='Relais');
 function cat(a){if(isCh(a))return'C';if(a.r==='Point')return'B';if(a.r==='Dangereuse')return'B';if(a.r==='Simple'&&a.g==='Attaque')return'M';if(a.r==='Jouable')return a.g==='Service'?'B':'M';if(a.r==='Aucun')return'N';return'F'}
 function gauge(t,v,txt,lo,hi,a,b,cap){const x=v===null?null:100*Math.min(1,Math.max(0,(v-lo)/(hi-lo))),p=y=>100*(y-lo)/(hi-lo);return `<div class="gauge"><div class="t"><span>${t}</span><b>${v===null?'–':txt}</b></div><div class="scale"><u style="left:${p(a)}%;width:${p(b)-p(a)}%"></u>${x===null?'':`<i style="left:${x}%"></i>`}</div><small>${cap}</small></div>`}
 function colsH(L){const mx=Math.max(1,...L.flatMap(x=>[x.p,x.e]));return `<div class="cols">${L.map(x=>`<div><div class="u"><b>${x.p}</b><i style="height:${48*x.p/mx}px"></i></div><div class="d"><i style="height:${36*x.e/mx}px"></i><b>${x.e}</b></div><span>${x.n}</span></div>`).join('')}</div>`}
-function ana(){
+function ana(){$('ana').className='';
 const AA=M().actions,pid=AF.player===null?(M().player||'*'):AF.player,mine=a=>pid==='*'||(pid===''?!a.playerId:a.playerId===pid),A0=AA.filter(mine);
 if(!AA.length){$('ana').innerHTML='<div class="empty">Saisis des actions pour voir ton analyse.<br><button class="pri" data-go="1">Commencer la saisie</button></div>';return}
 const sets=[...new Set(A0.map(a=>a.set))].sort((x,y)=>x-y);if(AF.set&&!sets.includes(AF.set))AF.set=0;
@@ -787,63 +861,145 @@ const A=A0.filter(a=>(!AF.set||a.set===AF.set)&&(!AF.line||a.line===AF.line)),bt
 let h=`<div class="filt"><select id="afp" aria-label="Joueur analysé">${M().players.map(p=>`<option value="${esc(p.id)}" ${p.id===pid?'selected':''}>${esc(p.name)}${p.number!==''?' n°'+esc(p.number):''}</option>`).join('')}<option value="*" ${pid==='*'?'selected':''}>Tous les joueurs</option>${orph?`<option value="" ${pid===''?'selected':''}>Actions sans joueur</option>`:''}</select><div class="seg">${btn('set',0,'Match',!AF.set)}${sets.map(s=>btn('set',s,'Set '+s,AF.set===s)).join('')}</div><div class="seg">${btn('line','','Partout',!AF.line)}${btn('line','Avant','Avant',AF.line==='Avant')}${btn('line','Arrière','Arrière',AF.line==='Arrière')}</div></div>`;
 if(!A.length){$('ana').innerHTML=h+'<div class="empty">Aucune action pour ce choix.</div>';return}
 const T=tally(A),of=(g,r)=>A.filter(a=>a.g===g&&a.r===r).length,dec=(v,n)=>v.toFixed(n).replace('.',',').replace('-','−');
-const eff=T.Attaque.n?(of('Attaque','Point')-of('Attaque','Faute'))/T.Attaque.n:null,ns=AF.set?1:(new Set(A.map(a=>a.set)).size||1),bps=T.Block.n?of('Block','Point')/ns:null;
+const eff=T.Attaque.n?(of('Attaque','Point')-T.Attaque.C)/T.Attaque.n:null,ns=AF.set?1:(new Set(A.map(a=>a.set)).size||1),bps=T.Block.n?of('Block','Point')/ns:null;
 const sv=T.Service.n?T.Service.B/T.Service.n:null,rc=T.Réception.n?T.Réception.B/T.Réception.n:null,nch=errs(A),nsv=A.filter(a=>a.sv).length;
-const fo=[],wk=[];if(eff!==null)(eff>=.25?fo:wk).push('l’attaque');if(bps!==null)(bps>=.5?fo:wk).push('le block');if(rc!==null){if(rc>=.5)fo.push('la réception');else if(rc<.3)wk.push('la réception')}if(sv!==null){if(sv>=.5)fo.push('le service');else if(sv<.3)wk.push('le service')}
+const fo=[],wk=[];if(T.Attaque.n>=5)(eff>=.25?fo:wk).push('l’attaque');if(T.Block.n>=3)(bps>=.5?fo:wk).push('le block');if(T.Réception.n>=5){if(rc>=.5)fo.push('la réception');else if(rc<.3)wk.push('la réception')}if(T.Service.n>=5){if(sv>=.5)fo.push('le service');else if(sv<.3)wk.push('le service')}
 const mg=G.reduce((m,g)=>T[g].C>T[m].C?g:m,G[0]),J=l=>l.length>1?l.slice(0,-1).join(', ')+' et '+l[l.length-1]:l[0];
-h+=balance(A)+`<div class="say">${fo.length?`<p>Point fort : ${J(fo)}.</p>`:''}${wk.length||nch?`<p class="w">À travailler : ${wk.length?J(wk)+'.':''}${nch?` ${nch} erreur${nch>1?'s':''}, surtout ${{Service:'au service',Attaque:'à l’attaque',Block:'au block',Réception:'en réception',Défense:'en défense',Relais:'au relais'}[mg]}.`:''}</p>`:''}</div>`;
-h+=gauge('Efficacité d’attaque',eff,eff===null?'':dec(eff,2),-.2,.6,.25,.35,'Zone grise : bon niveau club, 0,25 à 0,35.')+gauge('Blocks gagnants par set',bps,bps===null?'':dec(bps,1),0,2,.5,1,'Zone grise : bon niveau club, 0,5 à 1.');
+h+=balance(A)+`<div class="say">${fo.length?`<p>Point fort : ${J(fo)}.</p>`:''}${!fo.length&&!wk.length&&A.length<15?'<p class="few">Encore trop peu d’actions pour dégager un point fort.</p>':''}${wk.length||nch?`<p class="w">${wk.length?'À travailler : '+J(wk)+'. ':''}${nch?`${nch} erreur${nch>1?'s':''}${nch<3?'':', surtout '+{Service:'au service',Attaque:'à l’attaque',Block:'au block',Réception:'en réception',Défense:'en défense',Relais:'au relais'}[mg]}.`:''}</p>`:''}</div>`;
+h+=gauge('Efficacité d’attaque',eff,eff===null?'':dec(eff,2),-.2,.6,.25,.35,T.Attaque.n&&T.Attaque.n<5?`Sur ${T.Attaque.n} attaque${T.Attaque.n>1?'s':''} seulement : trop peu pour comparer.`:'Zone grise : bon niveau club, 0,25 à 0,35.')+gauge('Blocks gagnants par set',bps,bps===null?'':dec(bps,1),0,2,.5,1,'Zone grise : bon niveau club, 0,5 à 1.');
 h+=`<div class="block"><h2>Par geste</h2><div class="key">${CK.map(k=>`<span><i class="c${k[0]}"></i>${k[1]}</span>`).join('')}</div>${G.filter(g=>T[g].n).map(g=>{const t=T[g];return `<div class="stack" data-stack="${g}"><div class="t">${g}<span>${t.n} action${t.n>1?'s':''}</span></div><div class="b">${['B','M','F','C','N'].filter(k=>t[k]).map(k=>`<i class="c${k}" style="flex:${t[k]}">${t[k]/t.n>.11?Math.round(100*t[k]/t.n)+' %':''}</i>`).join('')}</div></div>`}).join('')}${nsv?`<p class="note">${nsv} sauvetage${nsv>1?'s':''} en défense.</p>`:''}</div>`;
 if(!AF.set&&sets.length>1)h+=`<div class="block"><h2>Points et erreurs par set</h2>${colsH(sets.map(s=>{const X=A.filter(a=>a.set===s);return{n:'Set '+s,p:pts(X),e:errs(X)}}))}</div>`;
 const pn=(M().players.find(p=>p.id===pid)||{}).name,ms=S.matches.map(m=>{const q=m.players.find(p=>p.name===pn);return{n:esc(m.name),X:q?m.actions.filter(a=>a.playerId===q.id):[]}}).filter(x=>x.X.length).slice(-6);
 if(pn&&ms.length>1)h+=`<div class="block"><h2>Tes derniers matchs</h2>${colsH(ms.map(x=>({n:x.n,p:pts(x.X),e:errs(x.X)})))}</div>`;
-h+=`<details><summary>Voir tous les chiffres</summary><div class="tw"><table><tr><th>Geste</th><th>Total</th><th>Bon</th><th>Moyen</th><th>Faible</th><th>Erreur</th></tr>${G.map(g=>{const t=T[g];return `<tr><td>${g}</td><td>${t.n}</td><td>${t.B}</td><td>${t.M}</td><td>${t.F}</td><td>${t.C}</td></tr>`}).join('')}</table></div><p class="note">Efficacité d’attaque = (points − fautes) ÷ attaques. Les repères viennent surtout du volley américain. Une erreur est une action qui donne le point à l’adversaire, ou que tu as marquée « Erreur directe ».</p></details>`;
-$('ana').innerHTML=h}
+h+=`<details><summary>Voir tous les chiffres</summary><div class="tw"><table><tr><th>Geste</th><th>Total</th><th>Bon</th><th>Moyen</th><th>Faible</th><th>Erreur</th></tr>${G.map(g=>{const t=T[g];return `<tr><td>${g}</td><td>${t.n}</td><td>${t.B}</td><td>${t.M}</td><td>${t.F}</td><td>${t.C}</td></tr>`}).join('')}</table></div><p class="note">Efficacité d’attaque = (points − erreurs) ÷ attaques. Les repères viennent surtout du volley américain. Une erreur est une action qui donne le point à l’adversaire, ou que tu as marquée « Erreur directe ».</p></details>`;
+$('ana').className='two2';$('ana').innerHTML='<div class="an1">'+h.replace('<div class="block"><h2>Par geste','</div><div class="an2"><div class="block"><h2>Par geste')+'</div>'}
 document.body.addEventListener('click',e=>{const b=e.target.closest('button[data-af]');if(!b)return;const [k,v]=b.dataset.af.split(':');if(k==='set')AF.set=+v;else AF.line=v;ana()});
 document.body.addEventListener('change',e=>{if(e.target.id==='afp'){AF.player=e.target.value;ana()}});
-const csvq=s=>String(s).replace(/[,\r\n]+/g,' ').trim(),pname=id=>{const p=M().players.find(p=>p.id===id);return p?csvq(p.name):''};
-function data(){$('exp').value=['Match,Set,Score nous,Score eux,Ligne,Geste,Résultat,Erreur directe,Sauvetage,Temps,Joueur,Vidéo'].concat(M().actions.map(a=>[csvq(M().name),a.set,a.us,a.th,a.line,a.g,a.r,a.ch?'x':'',a.sv?'x':'',a.t==null?'':a.t,pname(a.playerId),a.t==null?'':a.v?'Set '+a.v:'Match'].join(','))).join('\n')}
-$('t0').onclick=()=>tab(0);$('t4').onclick=()=>tab(4);$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
-$('msel').onchange=e=>{S.cur=+e.target.value;AF={set:0,line:'',player:null};cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();save();ui();restoreVideoForMatch()};
-$('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return;selectedPlayerId='';newMatch(n);$('mname').value='';$('newrow').classList.add('hide');cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};AF={set:0,line:'',player:null};lcuts();ui();restoreVideoForMatch()};
-document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+const csvq=s=>String(s).replace(/[,;\t\r\n]+/g,' ').trim(),pname=id=>{const p=M().players.find(p=>p.id===id);return p?csvq(p.name):''};
+function data(){$('exp').value=['Match,Set,Score nous,Score eux,Ligne,Geste,Résultat,Erreur directe,Sauvetage,Temps,Joueur,Vidéo'.replace(/,/g,'\t')].concat(M().actions.map(a=>[csvq(M().name),a.set,a.us,a.th,a.line,a.g,a.r,a.ch?'x':'',a.sv?'x':'',a.t==null?'':a.t,pname(a.playerId),a.t==null?'':a.v?'Set '+a.v:'Match'].join('\t'))).join('\n');$('rn').value=M().name;plList()}
+$('t0').onclick=()=>{HV=S.matches.length>1?'l':'d';tab(0)};$('t4').onclick=()=>tab(4);$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
+$('msel').onchange=e=>matchGo(+e.target.value);
+$('mnew').onclick=()=>{const n=$('mname').value.trim();if(!n)return;selectedPlayerId='';newMatch(n);$('mname').value='';$('newrow').classList.add('hide');cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};AF={set:0,line:'',player:null};keepSet=null;HV='d';lcuts();ui();restoreVideoForMatch()};
+document.body.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||RV||ED)return;const d=b.dataset;
 if(d.set){cs.set=+d.set;ldSc();ui()}else if(d.s){const k=d.s.slice(0,2),v=d.s[2]==='+'?1:-1;cs[k]=Math.max(0,cs[k]+v);svSc();ui()}
 else if(d.g){cs.g=d.g;cs.t=VT();ui()}else if(d.r)commit(d.r)});
 $('lf').onclick=()=>{cs.line='Avant';ui()};$('lb').onclick=()=>{cs.line='Arrière';ui()};
 $('ch').onclick=()=>{cs.ch=!cs.ch;ui()};$('sv').onclick=()=>{cs.sv=!cs.sv;ui()};
-$('undo').onclick=$('vundo').onclick=()=>{M().actions.pop();save();ui()};
+$('undo').onclick=()=>{const a=M().actions.pop();save();ui();if(a)toast(a.g+' '+lab(a).toLowerCase()+' : annulé')};
+// sous la vidéo : la dernière action de cette vidéo, celle qui est affichée
+$('vundo').onclick=()=>{const L=AV().filter(a=>a.t!=null),a=L[L.length-1];if(!a)return;M().actions.splice(M().actions.indexOf(a),1);save();ui();toast(a.g+' '+lab(a).toLowerCase()+' : annulé')};
 $('cp').onclick=()=>{$('exp').select();try{document.execCommand('copy')}catch(e){}$('cp').textContent='Sélectionné : copie-le'};
-$('doimp').onclick=()=>{let n=0,ko=0;const m=M();$('imp').value.split(/\r?\n/).forEach(l=>{if(!l.trim())return;const c=l.split(/[,;\t]/).map(x=>x.trim());if(c[0]==='Match'&&c[1]==='Set')return;
+$('doimp').onclick=()=>{let n=0,ko=0;const m=M();$('imp').value.split(/\r?\n/).forEach(l=>{if(!l.trim())return;const c=l.split(l.includes('\t')?'\t':/[,;]/).map(x=>x.trim());if(c[0]==='Match'&&c[1]==='Set')return;
  let pid=m.player||null;const nm=c[10];if(nm){let p=m.players.find(p=>csvq(p.name).toLowerCase()===nm.toLowerCase());if(!p&&G.includes(c[5])&&RS.includes(c[6])){p={id:'pl-'+Date.now()+'-'+m.players.length,name:nm,number:'',position:''};m.players.push(p)}pid=p?p.id:pid}
  const a=cleanAct({set:c[1],us:c[2],th:c[3],line:c[4],g:c[5],r:c[6],ch:c[7]==='x',sv:c[8]==='x',t:c[9],v:(/^Set ([1-5])$/.exec(c[11]||'')||[])[1],playerId:pid},true);if(a){m.actions.push(a);n++}else ko++});save();ui();$('impmsg').textContent=n+' action(s) importée(s)'+(ko?', '+ko+' ligne(s) ignorée(s) car non reconnue(s).':'.')};
 let armed=null;function disarm(){armed=null;$('del').textContent='Supprimer ce match'}
-$('backupout').onclick=()=>{
- const payload={format:'stats-morgan-backup',version:1,exportedAt:new Date().toISOString(),data:S};
- const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='stats-morgan-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';
- document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
- $('backupmsg').textContent='Sauvegarde téléchargée. Conserve ce fichier en lieu sûr.';
-};
+$('backupout').onclick=async()=>{const msg=t=>{$('backupmsg').textContent=t},nm='stats-morgan-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';msg('Préparation…');
+ const f=new File([JSON.stringify({format:'stats-morgan-backup',version:2,exportedAt:new Date().toISOString(),data:S,extra:await bkExtra()},bkOut)],nm,{type:'application/json'});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]}))try{await navigator.share({files:[f]});msg('Sauvegarde envoyée. Garde ce fichier en lieu sûr.');return}catch(e){if(e&&e.name==='AbortError'){msg('Envoi annulé.');return}}
+ const url=URL.createObjectURL(f),a=document.createElement('a');a.href=url;a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);msg('Sauvegarde téléchargée. Garde ce fichier en lieu sûr.')};
 $('backupinbtn').onclick=()=>$('backupin').click();
 $('backupin').onchange=e=>{
  const f=e.target.files&&e.target.files[0];if(!f)return;
- const r=new FileReader();r.onload=()=>{
+ const r=new FileReader();r.onload=async()=>{
   try{
-   const p=JSON.parse(r.result),d=p&&p.data;
+   const p=JSON.parse(r.result,bkIn),d=p&&p.data;
    if(p.format!=='stats-morgan-backup'||!d||!Array.isArray(d.matches)||!d.matches.every(m=>m&&Number.isFinite(+m.id)&&typeof m.name==='string'&&Array.isArray(m.actions)))throw new Error('format');
-   if(!confirm('Importer cette sauvegarde ? Les matchs actuellement présents seront remplacés.'))return;
-   S={matches:d.matches.map(m=>{const x={...m,id:+m.id,actions:m.actions.map(a=>cleanAct(a,true)).filter(Boolean),sc:cleanSc(m.sc)};ensurePl(x);cleanVs(x);return x}),cur:+d.cur};if(!S.matches.length)newMatch('Match 1');
-   if(!S.matches.some(m=>m.id===S.cur))S.cur=S.matches[0].id;
-   save();cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();ui();restoreVideoForMatch();
-   $('backupmsg').textContent='Sauvegarde importée. Les vidéos devront être resélectionnées si elles ne sont pas déjà stockées sur cet appareil.';
+   const L=d.matches.map(m=>{const x={...m,id:+m.id,up:Number.isFinite(+m.up)?+m.up:0,actions:m.actions.map(a=>cleanAct(a,true)).filter(Boolean),sc:cleanSc(m.sc)};ensurePl(x);cleanVs(x);return x});
+   if(AN)anSave();$('backupmsg').textContent='Import en cours…';const t=await bkMerge(L,p.extra&&typeof p.extra==='object'?p.extra:{});if(!S.matches.length)newMatch('Match 1');
+   if(!S.matches.some(m=>m.id===S.cur))S.cur=S.matches[S.matches.length-1].id;S.matches.forEach(m=>upG[m.id]=bkSig(m));
+   save();RAW=null;await rawMove();cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};keepSet=null;ldSc();lcuts();ui();data();restoreVideoForMatch();
+   $('backupmsg').textContent=t+'. Les vidéos sont à rechoisir sur cet appareil.';
   }catch(err){$('backupmsg').textContent='Fichier invalide ou incompatible. Aucun match n’a été modifié.'}
  };
  r.onerror=()=>{$('backupmsg').textContent='Lecture du fichier impossible.'};r.readAsText(f);
  e.target.value='';
 };
-$('del').onclick=()=>{if(armed!==S.cur){armed=S.cur;$('del').textContent='Confirmer : supprimer « '+M().name+' » ?';return}disarm();const removedId=S.cur;S.matches=S.matches.filter(m=>m.id!==removedId);for(const n of [0,1,2,3,4,5]){const k=n?removedId+'-s'+n:removedId;delete VF[k];removeVideo(k).catch(()=>{});trDel(k).catch(()=>{})}if(!S.matches.length)newMatch('Match 1');S.cur=S.matches[0].id;cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();save();ui();tab(1);restoreVideoForMatch()};
-load();S.cur=M().id;ldSc();lcuts();ui();tab(0);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});restoreVideoForMatch();checkHash();
+$('del').onclick=()=>{if(armed!==S.cur){armed=S.cur;$('del').textContent='Confirmer : supprimer « '+M().name+' » ?';return}disarm();const removedId=S.cur;S.matches=S.matches.filter(m=>m.id!==removedId);for(const n of [0,1,2,3,4,5]){const k=n?removedId+'-s'+n:removedId;delete VF[k];removeVideo(k).catch(()=>{});trDel(k).catch(()=>{});['b:','w:'].forEach(x=>trTx('readwrite',s=>s.delete(x+k)).catch(()=>{}));trDel('a:'+k).catch(()=>{})}if(!S.matches.length)newMatch('Match 1');S.cur=S.matches[0].id;cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};ldSc();lcuts();keepSet=null;HV=null;save();ui();tab(0);restoreVideoForMatch()};
+// ===== v30 : étapes de l'écran Vidéo, accueil, corrections, données lourdes hors du stockage principal =====
+// résultats bruts d'une analyse : gardés à part (IndexedDB), seul le nécessaire reste avec le match
+let RAW=null,PT=null;
+const rawSet=(k,v)=>{RAW={k,v};return trPut('w:'+k,v)};
+async function rawGet(){const k=VK();if(RAW&&RAW.k===k)return RAW.v;let v=null;try{v=await trGet('w:'+k)}catch(e){}v=v||sD(slot()).raw||null;if(VK()===k)RAW={k,v};return v}
+async function rawMove(){let ch=false;for(const m of S.matches)for(const n of [0,1,2,3,4,5]){const d=n===(m.vs||0)?m:(m.parts||{})[n];if(!d||!d.raw)continue;const raw=d.raw,k=n?m.id+'-s'+n:m.id;try{await trPut('w:'+k,raw)}catch(e){return}if(Number.isFinite(+raw.d))d.vd=+raw.d;delete d.raw;ch=true;if(k===VK())RAW={k,v:raw}}if(ch)save()}
+// ----- recherche des échanges : enregistrée au fur et à mesure, on peut reprendre -----
+async function ptLoad(){const k=VK();let h=null;try{h=await trGet('a:'+k+'/h')}catch(e){}if(VK()!==k)return;PT=h?{k,t:h.t,d:h.d,s:h.s}:null;slotUi()}
+const ptOn=()=>PT&&PT.k===VK()&&!(vblob&&PT.s&&vblob.size!==PT.s)&&PT.t<PT.d-5?PT:null;
+async function anSave(){const a=AN;if(!a||!a.bl||!a.sv)return;const t=vid.currentTime;if(!(t>a.sv.t+3))return;const q=Math.max(a.sv.q,Math.floor((t-.3)*100)),n=a.sv.n+1,nb=a.bl.len(),c={q:a.sv.q,w:a.wh.cut(a.sv.q,q),b:a.bl.cut(a.sv.b)},h={v:1,d:a.d,s:a.size,t,n,det:[a.det.hits.slice(),a.det.rs.slice()],m:Uint16Array.from(a.m),ball:a.bl.st()};
+ a.sv={t,q,b:nb,n};const k=a.key;if(k===VK())PT={k,t,d:a.d,s:a.size};try{await trPut('a:'+k+'/'+String(n).padStart(5,'0'),c);await trPut('a:'+k+'/h',h)}catch(e){}}
+async function anLoad(k,size,d){let L=[];try{L=await trTx('readonly',s=>s.getAll(trRange('a:'+k)))}catch(e){}const h=L.pop();if(!h||!h.det||h.s!==size||Math.abs(h.d-d)>1||h.t>d-5){if(h)trDel('a:'+k).catch(()=>{});return null}
+ L=L.slice(0,h.n);let nb=0;L.forEach(c=>nb+=c.b.length);const B=new Float32Array(nb);let o=0;L.forEach(c=>{B.set(c.b,o);o+=c.b.length});return{h,L,B}}
+addEventListener('pagehide',()=>{anSave()});document.addEventListener('visibilitychange',()=>{if(document.hidden)anSave()});
+// moteur de suivi gardé d'avance, pour pouvoir s'en servir sans réseau
+function trWarm(){if(!('caches' in window)||!navigator.onLine||!navigator.serviceWorker||!navigator.serviceWorker.controller)return;caches.open('stats-morgan-moteur-1').then(c=>c.keys()).then(async k=>{if(k.length>=4)return;for(const f of ['moteur.js','moteur-aide.js','moteur.wasm','joueurs.onnx'])await fetch(f).then(r=>r.arrayBuffer())}).catch(()=>{})}
+// ----- où en est la revue : repéré par le temps, la liste peut changer entre-temps -----
+function rvIdx(){const r=M().rv;if(!r||!r.i)return 0;if(r.at==null)return Math.min(r.i,VS.segs.length);const i=VS.segs.findIndex(s=>s.e>r.at+.3);return i<0?VS.segs.length:i}
+// ----- écran Vidéo : quatre étapes, un seul gros bouton -----
+let vAct=null,vAlt=null;
+function vNext(){const n=VS.segs.length,hasV=!!vid.getAttribute('src'),r=TR.res,i=rvIdx(),go=(a,b,c,d)=>[a,b,c||'',d||null],pick=()=>$('vfile').click(),todo=trTodo().length,nj=r?rvCount():0;
+ if(AN)return go('Arrêter la recherche',()=>startAn());if(TR.on)return go('Mettre le suivi en pause',()=>trStart());
+ if(!hasV)return go((sD(slot()).vf||n?'Rechoisir la vidéo':'Choisir la vidéo')+(slot()?' du set '+slot():''),pick);
+ if(!n){const p=ptOn();if(p)return go(`Reprendre la recherche (${Math.round(100*p.t/p.d)} %)`,()=>anGo(),'Reprendre au début',async()=>{await trDel('a:'+VK()).catch(()=>{});PT=null;anGo()});const q=anTodo().length;return go(q>1?`Trouver les échanges des ${q} sets`:'Trouver les échanges',()=>anGo())}
+ if(M().rv&&i>=n&&M().rv.i){const k=slot()&&[1,2,3,4,5].find(k=>k>slot()&&(sHas(k)||sD(k).vf));return k?go('Passer au set '+k,()=>slotGo(k),'Rouvrir la revue',()=>rvOpen()):go('Voir mon analyse',()=>tab(2),'Rouvrir la revue',()=>rvOpen())}
+ const chk=todo?[`Vérifier ${todo} passage${todo>1?'s':''} du suivi`,()=>trCheck()]:[];
+ if(i>0)return r?go('Continuer la revue',()=>rvOpen(),...chk):go('Continuer la revue',()=>rvOpen(),'Me suivre sur le terrain',()=>trStart());
+ if(!r)return go(trOwn()>=trNeed()?'Reprendre le suivi':'Me suivre sur le terrain',()=>trStart(),'Revoir sans suivi',()=>rvOpen());
+ return go('Revoir mes actions'+(nj?` (${nj} trouvée${nj>1?'s':''})`:''),()=>rvOpen(),...chk)}
+function stepUi(){if(!$('steps'))return;const n=VS.segs.length,hasV=!!vid.getAttribute('src'),r=TR.res,i=rvIdx(),p=ptOn(),dv=n>0&&M().rv&&M().rv.i&&i>=n,D=[hasV,n>0,!!r,dv],pc1=AN&&vid.duration?Math.round(100*vid.currentTime/vid.duration):null,rr=r?VS.segs.filter(s=>r.r.some(q=>q.st&&trKey(q)===trKey(s))).length:0,
+ T=[hasV?(vid.duration&&isFinite(vid.duration)?fmt(vid.duration):''):sD(slot()).vf?'À rechoisir':'',n?`${n} trouvé${n>1?'s':''}`:pc1!=null?pc1+' %':p?`En pause à ${Math.round(100*p.t/p.d)} %`:'',TR.on?'En cours':r?`${rr} sur ${n}`:'Facultatif',dv?'Terminée':i?`${i} sur ${n}`:''];
+ let now=D.findIndex(x=>!x);if(now===2&&i>0)now=3;if(!hasV)now=0;
+ $('steps').innerHTML=['Vidéo','Échanges','Suivi','Revue'].map((t,k)=>`<li class="${D[k]?'ok':''}${k===now?' now':''}"${k===now?' aria-current="step"':''}><i>${D[k]?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':k+1}</i><b>${t}</b><span>${T[k]}</span></li>`).join('');
+ const a=vNext();vAct=a[1];vAlt=a[3];$('vgo').textContent=a[0];$('valt').textContent=a[2];$('valt').classList.toggle('hide',!a[2]);$('vwrap').classList.toggle('hide',!hasV);$('vtl').classList.toggle('hide',!hasV);
+ ['dzs','dze','dzt'].forEach((d,k)=>$(d).classList.toggle('hide',k===2?!n||!hasV:k===1?!n&&!hasV:!hasV));$('vkeep').parentElement.classList.toggle('hide',!hasV)}
+$('vgo').onclick=()=>{if(vAct)vAct()};$('valt').onclick=()=>{if(vAlt)vAlt()};
+const anGo=()=>{AQd=[];AQ=AN?[]:anTodo().slice(1);startAn()};
+$('vplus').onclick=()=>{const o=$('vmore').classList.toggle('hide');$('vplus').textContent=o?'Plus d’options':'Moins d’options';$('vplus').setAttribute('aria-expanded',!o)};
+// ----- accueil : liste des matchs, puis le terrain du match -----
+let HV=null;
+const mySc=m=>{const sc=m.sc||{};return[1,2,3,4,5].filter(n=>sc[n]&&(sc[n][0]||sc[n][1])).map(n=>`<b class="${sc[n][0]>=sc[n][1]?'':'lost'}">${sc[n][0]}–${sc[n][1]}</b>`).join('')};
+const mDate=m=>m.id>1e12?new Date(m.id).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'';
+const sgn=s=>(s>0?'+':s<0?'−':'')+Math.abs(s);
+function homeList(){return S.matches.slice().sort((a,b)=>b.id-a.id).map(m=>{const P=m.players.find(p=>p.id===m.player),A=m.actions.filter(a=>!P||a.playerId===P.id),p=pts(A),e=errs(A);return`<li><button data-m="${+m.id}" class="${m.id===S.cur?'here':''}"><span class="mn">${esc(m.name)}</span><b class="ms" aria-label="Solde">${A.length?sgn(p-e):'–'}</b><span class="mi">${mySc(m)||(A.length?'':'Aucune action')}<em>${mDate(m)}</em></span>${p+e?`<span class="bar2" aria-hidden="true"><i class="cB" style="flex:${p}"></i><i class="cC" style="flex:${e}"></i></span>`:''}</button></li>`}).join('')}
+function home(){const many=S.matches.length>1;if(!many)HV='d';else if(!HV)HV='l';document.body.classList.toggle('hlist',HV==='l');const P=M().players.find(p=>p.id===M().player),A=M().actions.filter(a=>!P||a.playerId===P.id);
+ $('home').className=HV+(many?'':' one');$('home').innerHTML=`<div class="hl"><div class="headrow"><h1>Mes matchs</h1><button class="chip" data-go="new">Nouveau match</button></div><ul class="mlist">${homeList()}</ul></div><div class="hd">${many?'<button class="link back" data-back>Mes matchs</button>':''}<h1 class="hn">${esc(M().name)}</h1><div class="setline"><span>${P?esc(P.name)+(P.number!==''?' n°'+esc(P.number):''):'Tous les joueurs'}</span>${mySc(M())}</div><div class="hc">${court(tally(A))}${balance(A)}</div><div class="acta"><button class="pri wide" data-go="1">${A.length?'Continuer la saisie':'Commencer la saisie'}</button><button class="chip" data-go="${many?4:'new'}">${many?'Vidéo':'Nouveau match'}</button></div></div>`}
+function matchGo(id){S.cur=id;AF={set:0,line:'',player:null};cs={set:1,us:0,th:0,line:'Avant',g:null,ch:false,sv:false};keepSet=null;ldSc();lcuts();save();ui();restoreVideoForMatch()}
+$('home').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){HV='d';if(+b.dataset.m!==S.cur)matchGo(+b.dataset.m);else home();scrollTo(0,0);return}if(e.target.closest('[data-back]')){HV='l';home();scrollTo(0,0)}});
+// ----- corriger n'importe quelle action -----
+let ED=null,allA=false;
+function edOpen(k){const a=M().actions[k];if(!a)return;ED={k,a:{...a},o:a};$('ed').classList.remove('hide');document.body.style.overflow='hidden';edUi();$('edx').focus({preventScroll:true})}
+function edClose(){ED=null;$('ed').classList.add('hide');document.body.style.overflow=''}
+function edUi(){const a=ED.a,B=BT[a.g]||[];$('edg').innerHTML=G.map(g=>`<button class="${a.g===g?'on':''}" data-eg="${g}" aria-pressed="${a.g===g}">${g}</button>`).join('');$('edr').innerHTML=B.map(b=>`<button class="c${cat({g:a.g,r:b[0]})}${a.r===b[0]?' sel':a.r?' dim':''}" data-er="${b[0]}" aria-pressed="${a.r===b[0]}">${b[1]}</button>`).join('');
+ $('edl').innerHTML=['Avant','Arrière'].map(l=>`<button class="${a.line===l?'on':''}" data-el="${l}">${l==='Avant'?'Ligne avant':'Ligne arrière'}</button>`).join('');$('eds').innerHTML=[1,2,3,4,5].map(n=>`<button class="${a.set===n?'on':''}" data-es="${n}">Set ${n}</button>`).join('');
+ $('edh').classList.toggle('hide',a.r==='Point');$('edh').classList.toggle('on',!!a.ch);$('edh').setAttribute('aria-pressed',!!a.ch);$('edv').classList.toggle('hide',a.t==null);$('edok').disabled=!a.r}
+$('edg').onclick=e=>{const b=e.target.closest('[data-eg]');if(!b)return;const a=ED.a;a.g=b.dataset.eg;if(!(BT[a.g]||[]).some(x=>x[0]===a.r))a.r='';if(a.g!=='Défense')a.sv=false;edUi()};
+$('edr').onclick=e=>{const b=e.target.closest('[data-er]');if(b){ED.a.r=b.dataset.er;if(ED.a.r==='Point')ED.a.ch=false;edUi()}};
+$('edl').onclick=e=>{const b=e.target.closest('[data-el]');if(b){ED.a.line=b.dataset.el;edUi()}};$('eds').onclick=e=>{const b=e.target.closest('[data-es]');if(b){ED.a.set=+b.dataset.es;edUi()}};
+$('edh').onclick=()=>{ED.a.ch=!ED.a.ch;edUi()};$('edx').onclick=edClose;$('ed').onclick=e=>{if(e.target===$('ed'))edClose()};
+$('edok').onclick=()=>{const k=M().actions.indexOf(ED.o);if(k>=0)M().actions[k]=ED.a;edClose();save();ui();toast('Action corrigée')};
+$('eddel').onclick=()=>{const k=M().actions.indexOf(ED.o);if(k>=0)M().actions.splice(k,1);edClose();save();ui();toast('Action supprimée')};
+$('edv').onclick=async()=>{const a=ED.a;edClose();if((a.v||0)!==slot()&&!await slotGo(a.v||0))return;tab(4);if(!await vReady()){toast('Choisis la vidéo '+sName(a.v||0));return}VS.on=false;await seekVideo(Math.max(0,a.t-2));vid.play().catch(()=>{})};
+$('last').addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b){e.stopPropagation();edOpen(+b.dataset.ed)}});$('lall').onclick=()=>{allA=!allA;ui()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(ED)edClose();else if(RV)rvClose()}});
+// ----- nom du match, joueurs -----
+$('rnok').onclick=()=>{const n=$('rn').value.trim();if(!n){toast('Écris un nom');return}M().name=n;save();ui();toast('Match renommé')};$('rn').onkeydown=e=>{if(e.key==='Enter')$('rnok').click()};
+function plList(){const m=M();$('pllist').innerHTML=m.players.map(p=>{const n=m.actions.filter(a=>a.playerId===p.id).length;return`<li><span><b>${esc(p.name)}</b>${p.number!==''?' n°'+esc(p.number):''}, ${n} action${n>1?'s':''}</span>${m.players.length>1?`<button class="link" data-pldel="${esc(p.id)}" aria-label="Retirer ${esc(p.name)}">Retirer</button>`:''}</li>`}).join('')}
+$('pllist').onclick=e=>{const b=e.target.closest('[data-pldel]');if(!b)return;const m=M(),p=m.players.find(p=>p.id===b.dataset.pldel);if(!p||m.players.length<2)return;const A=m.actions.filter(a=>a.playerId===p.id);if(A.length&&!confirm(`${p.name} a ${A.length} action${A.length>1?'s':''} dans ce match. Elles seront gardées, sans joueur. Retirer ${p.name} ?`))return;A.forEach(a=>a.playerId=null);m.players=m.players.filter(x=>x!==p);if(m.player===p.id)m.player=m.players[0].id;AF.player=null;save();ui();data()};
+// ----- sauvegarde : fusion, et tout ce qui sert à continuer sur un autre appareil -----
+const bkSig=m=>JSON.stringify([m.name,m.actions.map(a=>[a.set,a.us,a.th,a.line,a.g,a.r,!!a.ch,!!a.sv,a.t??null,a.v||0,a.playerId||'']),m.sc||{},m.vs||0,m.cuts||'',m.rv&&m.rv.i||0,Object.entries(m.parts||{}).map(([k,p])=>[k,p&&p.cuts||'',p&&p.rv&&p.rv.i||0]).filter(x=>x[1]||x[2]),(m.players||[]).map(p=>[p.id,p.name,p.number,p.position])]);
+const mKeys=id=>[0,1,2,3,4,5].map(n=>n?id+'-s'+n:String(id));
+async function bkExtra(){const X={};for(const m of S.matches)for(const k of mKeys(m.id))for(const q of [k+'/t',k+'/p','b:'+k,'w:'+k]){try{const v=await trGet(q);if(v&&!(Array.isArray(v)&&!v.length))X[q]=v}catch(e){}}return X}
+const bkOut=(k,v)=>v instanceof Int8Array?{i8:btoa(String.fromCharCode(...new Uint8Array(v.buffer,v.byteOffset,v.length)))}:v,bkIn=(k,v)=>v&&typeof v==='object'&&typeof v.i8==='string'?Int8Array.from(atob(v.i8),c=>c.charCodeAt(0)<<24>>24):v;
+// on ne garde du fichier que des formes attendues
+function bkOk(q,v){if(/\/t$/.test(q))return Array.isArray(v)&&v.every(p=>p&&Number.isFinite(p.t)&&Array.isArray(p.b)&&p.D instanceof Int8Array&&p.D.length===p.b.length*2*TD);if(/\/p$/.test(q))return v&&Array.isArray(v.r)&&v.r.every(r=>r&&Number.isFinite(r.s)&&Number.isFinite(r.e)&&Array.isArray(r.P)&&Array.isArray(r.runs)&&Array.isArray(r.J));if(q.startsWith('b:'))return v&&Array.isArray(v.a)&&v.H>0;return v&&Array.isArray(v.h)&&Number.isFinite(v.d)}
+async function bkMerge(L,X){let add=0,maj=0,same=0,kept=0;const to={};
+ if(S.matches.length===1&&S.matches[0].name==='Match 1'&&!S.matches[0].actions.length&&bkSig(S.matches[0]).indexOf('debut_video_s')<0&&L.length)S.matches=[];
+ for(const x of L){const i=S.matches.findIndex(o=>o.id===x.id),o=S.matches[i],id=x.id;if(!o){S.matches.push(x);to[id]=[x.id,1];add++;continue}
+  if(bkSig(o)===bkSig(x)){to[id]=[id,0];same++;continue}if(o.up&&x.up&&o.up>x.up){kept++;continue}
+  if(x.up>(o.up||0)&&confirm(`« ${o.name} » est plus récent dans le fichier. Remplacer la version de cet appareil ? « Annuler » garde les deux.`)){S.matches[i]=x;to[id]=[id,1];maj++;continue}
+  const nu=m=>bkSig({...m,name:''}),dj=S.matches.find(m=>nu(m)===nu(x));if(dj){to[id]=[dj.id,0];same++;continue}
+  let n=Date.now();while(S.matches.some(m=>m.id===n))n++;x.id=n;x.name+=' (importé)';S.matches.push(x);to[id]=[n,1];add++}
+ for(const q in X){const g=/^([bw]:)?(\d+)(-s[1-5])?(\/[tp])?$/.exec(q);if(!g||!g[1]===!g[4])continue;const z=to[g[2]];if(!z||!bkOk(q,X[q]))continue;const k=(g[1]||'')+z[0]+(g[3]||'')+(g[4]||'');try{if(!z[1]&&await trGet(k))continue;const v=X[q];if(g[4]==='/p')v.lite=1;await trPut(k,v)}catch(e){}}
+ const T=[];if(add)T.push(add+(add>1?' matchs ajoutés':' match ajouté'));if(maj)T.push(maj+' mis à jour');if(same)T.push(same+' déjà à jour');if(kept)T.push(kept+' plus récent'+(kept>1?'s':'')+' ici, gardé'+(kept>1?'s':''));return T.join(', ')||'Aucun match dans ce fichier'}
+load();S.cur=M().id;ldSc();lcuts();ui();tab(0);if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});restoreVideoForMatch();rawMove();checkHash();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
 </body>
