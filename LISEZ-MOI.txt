@@ -1,13 +1,11 @@
-StatsMorgan v26 - installation depuis l'iPhone
+StatsMorgan v28 - mise à jour depuis la v26 (contient aussi la v27), sur l'iPhone
 
-1. Dans l'app actuelle : Données > Sauvegarde > Exporter.
+1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Dans Fichiers, touche le zip pour l'ouvrir.
 3. Sur github.com (Safari), ouvre ton dépôt > Add file > Upload files.
-4. Choisis TOUS les fichiers du dossier (pas le zip). Attends que chaque fichier soit chargé : moteur.wasm fait 11 Mo.
+4. Choisis index.html et sw.js. Les autres fichiers ne changent pas.
 5. Commit changes, attends 2 minutes, ferme et rouvre l'app deux fois.
-6. Données, tout en bas : "Version 26".
+6. Données, tout en bas : "Version 28".
 
-Nouveaux fichiers obligatoires pour le suivi : moteur.js, moteur-aide.js, moteur.wasm, joueurs.onnx.
-
-Suivi : YOLOX nano (Megvii, licence Apache 2.0) et ONNX Runtime Web 1.20.1 (Microsoft, licence MIT).
-La vidéo reste sur le téléphone.
+Match filmé en une fois : Vidéo > Match.
+Match filmé set par set : Vidéo > Choisir la vidéo, et coche toutes tes vidéos d'un coup (5 au maximum). Vérifie l'ordre affiché.
