@@ -1,8 +1,12 @@
-StatsMorgan v30 - mise à jour depuis la v26, v28 ou v29, sur iPhone ou iPad
+StatsMorgan v35 - mise à jour depuis la v26 ou plus récente, sur iPhone ou iPad
 
 1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Dans Fichiers, touche le zip pour l'ouvrir.
 3. Sur github.com (Safari), ouvre ton dépôt > Add file > Upload files.
-4. Choisis index.html et sw.js. Les autres fichiers ne changent pas.
+4. Choisis les 5 fichiers : index.html, sw.js, posture.onnx, ballon.onnx et ballon.js. Attends que les cinq soient chargés. Les autres fichiers ne changent pas.
 5. Commit changes, attends 2 minutes, ferme et rouvre l'app deux fois.
-6. Données, tout en bas : "Version 30".
+6. Données, tout en bas : "Version 35".
+
+posture.onnx : BlazePose lite (Google MediaPipe, licence Apache 2.0).
+ballon.onnx : VballNet (asigatchov, fast-volleyball-tracking-inference, licence MIT).
+Tout est calculé sur le téléphone, la vidéo n'est envoyée nulle part.
