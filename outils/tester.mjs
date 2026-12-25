@@ -88,6 +88,24 @@ try {
     await p.waitForTimeout(200);
     assert.equal(await p.evaluate(() => window.piege), undefined);
   });
+  await test('Fiabilité calculée sur les validations, données abîmées ignorées', async () => {
+    const p4 = await ouvrir();
+    assert.equal(await p4.locator('#fiab').count(), 0);
+    await p4.evaluate(() => {
+      const m = S.matches[0];
+      m.actions = [{ set: 1, us: 0, th: 0, line: 'Avant', g: 'Attaque', r: 'Point', t: 5, playerId: m.player }];
+      m.va = { D: [{ t: 5, p: 'Attaque', g: 'Attaque', r: 'Point' }, { t: 9, p: 'Attaque', g: null }, { t: 12, p: 'Relais', g: 'Défense', r: 'Jouable' }, { t: 1, p: '<b>x</b>', g: null }, null] };
+      m.parts = { 2: { va: { D: [{ t: 3, p: 'Service', g: 'Service', r: 'Jouable' }] } } };
+      save();
+    });
+    await p4.reload();
+    await p4.click('#t2');
+    const x = await p4.locator('#fiab').innerText();
+    assert.match(x, /50\s%/);
+    assert.match(x, /2 sur 4 proposées/);
+    if (process.env.CAPTURE) await p4.locator('#fiab').screenshot({ path: process.env.CAPTURE });
+    await p4.context().close();
+  });
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
   await nav.close();
