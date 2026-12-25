@@ -88,6 +88,52 @@ try {
     await p.waitForTimeout(200);
     assert.equal(await p.evaluate(() => window.piege), undefined);
   });
+  await test('Fiabilité : ancienne détection et données abîmées ignorées, bon joueur et bon geste séparés', async () => {
+    const p4 = await ouvrir();
+    await p4.evaluate(() => {
+      const m = S.matches[0], v = p => ({ va: { D: [], F: p } });
+      m.actions = [{ set: 1, us: 0, th: 0, line: 'Avant', g: 'Attaque', r: 'Point', t: 5, playerId: m.player }];
+      Object.assign(m, v({ dv: DV, L: [['Attaque', 'Attaque'], ['Attaque', null], ['Relais', 'Défense'], ['<b>x</b>', null], null] }));
+      m.parts = { 2: v({ dv: DV, L: [['Service', 'Service']] }), 3: v({ dv: DV - 1, L: [['Attaque', null]] }) };
+      save();
+    });
+    await p4.reload();
+    await p4.click('#t2');
+    const x = await p4.locator('#fiab').innerText();
+    assert.match(x, /75\s%[^]*3 sur 4 proposées[^]*50\s%[^]*2 sur 4/);
+    // une version de détection plus récente repart de zéro
+    await p4.evaluate(() => { S.matches[0].va.F.dv = S.matches[0].parts[2].va.F.dv = DV - 1; ana(); });
+    assert.equal(await p4.locator('#fiab').count(), 0);
+    await p4.context().close();
+  });
+  await test('Fiabilité : propositions comparées à ce qui est déjà noté ou refusé', async () => {
+    const p5 = await ouvrir();
+    const r = await p5.evaluate(() => {
+      const m = M(), a = (g, t) => ({ set: 1, us: 0, th: 0, line: 'Avant', g, r: 'Jouable', t, playerId: m.player }), p = (g, t) => ({ g, t, p: .8 });
+      VS.segs = [[0, 20], [30, 50], [60, 80]].map(([s, e]) => ({ s, e }));
+      // service validé avant à 3 s, relais refusé, défense notée à la main ; une attaque reste à valider
+      m.actions = [a('Service', 3), a('Défense', 36)];
+      m.va = { D: [{ t: 3, p: 'Service', g: 'Service' }, { t: 12, p: 'Relais', g: null }] };
+      TC = { k: VK(), v: { v: 3, dv: DV, V: {}, L: [p('Service', 4.5), p('Relais', 12.1), p('Relais', 35), p('Attaque', 70)] } };
+      const reste = vaTodo().map(x => x.t), tot = vaMes(), avant = M().va && M().va.F;
+      ana();
+      const texte = $('fiab').innerText;
+      M().va.D.push({ t: 70, p: 'Attaque', g: null });
+      vaMes();
+      const F = JSON.stringify(M().va.F.L);
+      TC.v.dv = 0; delete M().va.F; vaMes();
+      return { reste, tot, avant, texte, F, ancienne: M().va.F };
+    });
+    assert.deepEqual(r.reste, [70]);
+    // pas de pourcentage tant qu'une proposition n'est pas jugée
+    assert.equal(r.tot, 1);
+    assert.equal(r.avant, undefined);
+    assert.match(r.texte, /Encore 1 action à valider/);
+    assert.doesNotMatch(r.texte, /%/);
+    assert.equal(r.F, JSON.stringify([['Service', 'Service'], ['Relais', null], ['Attaque', null], ['Relais', 'Défense']]));
+    assert.equal(r.ancienne, undefined);
+    await p5.context().close();
+  });
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
   await nav.close();

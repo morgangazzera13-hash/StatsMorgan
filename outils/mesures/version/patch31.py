@@ -1,0 +1,42 @@
+import re
+exec(open('/home/claude/patch30.py').read().replace('/home/claude/v30/','/home/claude/v31/').replace("stats-morgan-v30","stats-morgan-v31").replace('/home/claude/app30.js','/home/claude/app31.js'))
+h=open(p,encoding='utf-8').read()
+h=h.replace("load();S.cur=M().id;ldSc();",open('/home/claude/new31.js').read()+"load();S.cur=M().id;ldSc();")
+# démarrage
+rep("async function restoreVideoForMatch(){if(TR.on)TR.stop=true;trLoad();","let TRP=null;\nasync function restoreVideoForMatch(){if(TR.on)TR.stop=true;TRP=trLoad();")
+rep("load();S.cur=M().id;ldSc();lcuts();ui();tab(0);","load();S.cur=M().id;ldSc();lcuts();ui();whereBack();")
+rep("restoreVideoForMatch();rawMove();checkHash();","tmpStart().catch(()=>{}).then(()=>restoreVideoForMatch());rawMove();checkHash();")
+# copie temporaire
+rep("attachVideo(f);copyUi(blob?'oui':'non',f)}else if(er)throw er}","attachVideo(f);copyUi(blob?isTmp(k)?'tmp':'oui':'non',f);if(blob&&isTmp(k))tmpSet(k,{...tmpG()[k],t:Date.now()});rvResume()}else if(er)throw er}")
+rep("if(f.size<=BIG)await keepCopy(f);else{try{await removeVideo(VK())}catch(x){}copyUi('non',f)}};","rvResume();await autoCopy(VK(),f)};")
+rep("$('vkeep').onclick=()=>{if(vblob&&confirm(","$('vkeep').onclick=()=>{if(vblob&&isTmp(VK())){if(confirm('Garder cette vidéo dans l’app ('+mo(vblob.size)+') même après la revue ?')){tmpSet(VK());copyUi('oui',vblob)}return}if(vblob&&confirm(")
+rep("try{await removeVideo(VK());delete VF[VK()];","try{await removeVideo(VK());tmpSet(VK());delete VF[VK()];")
+rep("function copyUi(state,b){$('vkeep').classList.toggle('hide',state!=='non');$('vdrop').classList.toggle('hide',state!=='oui');","function copyUi(state,b){$('vkeep').classList.toggle('hide',state!=='non'&&state!=='tmp');$('vdrop').classList.toggle('hide',state!=='oui'&&state!=='tmp');$('vkeep').textContent=state==='tmp'?'Garder cette copie':'Garder une copie dans l’app';if(state==='tmp'){$('vcopy').textContent=`Copie temporaire dans l’app (${mo(b.size)}), pour reprendre si le téléphone la ferme. Elle s’efface toute seule après la revue.`;return}")
+rep(",small=F.reduce((a,f)=>a+f.size,0)<=BIG;",";")
+i=h.index(" const keys=L.map(k=>[VK(k),to[k]]);");j=h.index("\n",i)
+h=h[:i]+" const keys=L.map(k=>[VK(k),to[k]]);"+h[j:]
+rep("toast(`${L.length} vidéos rangées, vérifie l’ordre`)}","toast(`${L.length} vidéos rangées, vérifie l’ordre`);for(const[k,f]of keys)await autoCopy(k,f)}")
+# écran Vidéo
+rep("T=[hasV?(vid.duration","T=[CPY===VK()?'Copie en cours':hasV?(vid.duration")
+rep("$('vwrap').classList.toggle('hide',!hasV);","$('vwrap').classList.toggle('hide',!hasV);$('trmsg').classList.toggle('hide',!hasV);")
+rep("Ce n’est sans doute pas la bonne vidéo.':''","Ce n’est sans doute pas la bonne vidéo.':!vid.getAttribute('src')&&VS.segs.length?(sD(slot()).vf?'Fichier : '+sD(slot()).vf.n+'. ':'')+(rvIdx()>0&&rvIdx()<VS.segs.length?`Ta revue reprendra à l’échange ${rvIdx()+1}.`:'Tes échanges sont gardés.'):''")
+# revue : reprise exacte, grande touche Lire, fin = copie à effacer
+rep("async function rvOpen(){","async function rvOpen(bk){BACK=null;")
+rep(" if(!i&&!(m.rv&&(m.rv.H||[]).length)&&AV()"," if(!bk&&!i&&!(m.rv&&(m.rv.H||[]).length)&&AV()")
+rep("if(slot()){cs.set=slot();ldSc();if(!i&&(cs.us||cs.th)","if(slot()){cs.set=slot();ldSc();if(!bk&&!i&&(cs.us||cs.th)")
+rep(".catch(()=>{});rvGo(i);RV.raf=requestAnimationFrame(rvTick)}",".catch(()=>{});rvGo(i,bk&&bk.i===i?{st:bk.st,t:bk.vt}:undefined);RV.raf=requestAnimationFrame(rvTick)}")
+rep("RV.props=h?h.p.slice():r?","RV.props=h&&h.p?h.p.slice():r?")
+rep("RV.st=h.st;RV.t=h.rt;cs.g=h.g;","RV.st=h.st;RV.t=h.rt;cs.g=h.g||null;if(!h.p)RV.props=RV.props.filter(p=>p.t>h.t-.2);")
+rep("function rvClose(){if(!RV)return;","function rvClose(){if(!RV)return;if(RV.st==='fin'&&isTmp(VK()))tmpSet(VK(),{...tmpG()[VK()],done:1});")
+rep("function rvPlay(){if(!RV)return;vid.playbackRate=RV.st==='prop'?1:RV.rate;vid.play().catch(()=>{});rvUi()}","function rvPlay(){if(!RV)return;RV.pz=0;$('rvbig').classList.add('hide');vid.playbackRate=RV.st==='prop'?1:RV.rate;vid.play().catch(()=>{if(RV)rvUi()});rvUi()}")
+rep("rvDraw();if(!RV.s)return;const t=vid.currentTime,p=","rvDraw();{const z=vid.paused&&!vid.seeking&&(RV.st==='play'||RV.st==='prop');RV.pz=z?RV.pz||performance.now():0;$('rvbig').classList.toggle('hide',!(z&&performance.now()-RV.pz>300))}if(!RV.s)return;const t=vid.currentTime,p=")
+rep('<div id="rvbox"><canvas id="rvc"></canvas></div>','<div id="rvbox"><canvas id="rvc"></canvas><button id="rvbig" class="hide" aria-label="Lire"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></button></div>')
+rep('#rvbar{margin:0 -16px;border-radius:0;height:5px}','#rvbig{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:#fff;display:grid;place-items:center}#rvbig.hide{display:none}#rvbig svg{width:38px;height:38px;fill:#000}#rvbar{margin:0 -16px;border-radius:0;height:5px}')
+# suppression d'un match, sauvegarde de l'endroit
+rep("delete VF[k];removeVideo(k).catch(()=>{});trDel(k)","delete VF[k];tmpSet(k);removeVideo(k).catch(()=>{});trDel(k)")
+rep("if(n===2)ana();scrollTo(0,0);if(n===3)data()}","if(n===2)ana();scrollTo(0,0);if(n===3)data();if(n!==4)BACK=null;whereSave()}")
+rep("m.rv={i,at:VS.segs[i]?+VS.segs[i].s.toFixed(1):1e9,H:m.rv&&m.rv.H||[]};rvKeep();","m.rv={i,at:VS.segs[i]?+VS.segs[i].s.toFixed(1):1e9,H:m.rv&&m.rv.H||[]};rvKeep();setTimeout(whereSave,0);")
+rep('Version 30','Version 31')
+open(p,'w',encoding='utf-8').write(h)
+s=re.search(r'<script>(.*)</script>',h,re.S).group(1);open('/home/claude/app31.js','w').write(s)
+allid=set(re.findall(r'id=\\?"([^"\\]+)',h));print('manquants',sorted(set(re.findall(r"\$\('(\w+)'\)",s))-allid))
