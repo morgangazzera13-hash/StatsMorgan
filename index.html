@@ -175,7 +175,7 @@ body.vw[data-tab="0"] header{display:none}body.vw #home:not(.one){display:grid;g
 <details class="item"><summary>Ouvrir un match reçu</summary><textarea id="lkin" placeholder="Colle le lien reçu ici" aria-label="Lien reçu"></textarea><button class="pri" id="lkgo">Ouvrir le match</button><p class="note" id="lkmsg"></p></details>
 <details class="item"><summary>Sauvegarde</summary><p class="note">Un fichier avec tous tes matchs, tes échanges, ton suivi et ta revue. Sert aussi à passer de l’iPhone à la tablette : importer ajoute les matchs, sans effacer ceux déjà présents. Les vidéos n’y sont pas.</p><div class="chips"><button class="pri" id="backupout">Exporter la sauvegarde</button><button class="chip" id="backupinbtn">Importer une sauvegarde</button></div><input type="file" id="backupin" accept=".json,application/json" class="hide"><p class="note" id="backupmsg" aria-live="polite"></p></details>
 <details class="item"><summary>Tableau pour Excel</summary><p class="note">Copie ce texte, puis colle-le dans Excel : chaque information va dans sa colonne.</p><textarea id="exp" readonly aria-label="Export CSV"></textarea><button class="chip" id="cp">Copier</button><p class="note">Pour importer, colle des lignes dans le même ordre : Match, Set, Score nous, Score eux, Ligne, Geste, Résultat, Erreur directe, Sauvetage, Temps, Joueur, Vidéo.</p><textarea id="imp" aria-label="Import CSV"></textarea><button class="chip" id="doimp">Importer dans ce match</button><p class="note" id="impmsg"></p></details>
-<button class="danger" id="del">Supprimer ce match</button><p class="note ver">Version 35</p>
+<button class="danger" id="del">Supprimer ce match</button><p class="note ver">Version 36</p>
 </section>
 <div id="pkw" class="hide" role="dialog" aria-modal="true" aria-labelledby="pkt"><div class="pkh"><h2 id="pkt"></h2><button class="link" id="pkx">Fermer</button></div><canvas id="pkc"></canvas><p class="note" id="pks" aria-live="polite"></p><div id="pkg"></div><div class="pkb"><button class="chip" id="pkno">Autre image</button><button class="chip" id="pkskip">Passer</button></div></div>
 <div id="rv" class="hide" role="dialog" aria-modal="true" aria-labelledby="rvt"><div class="pkh" id="rvh"><h2 id="rvt"></h2><b id="rvs"></b><button class="link" id="rvx">Fermer</button></div>
@@ -675,7 +675,7 @@ const trPaint=()=>new Promise(ok=>{let d=false;const f=()=>{if(!d){d=true;ok()}}
 const trAll=()=>TR.taps.concat(TR.ext||[]),trOwn=()=>TR.taps.filter(t=>t.j>=0).length,trNeed=()=>(TR.ext||[]).filter(t=>t.j>=0).length>=2?2:4;
 const trMin=()=>{const h=trAll().filter(t=>t.j>=0).map(t=>t.b[t.j][3]-t.b[t.j][1]).sort((a,b)=>a-b);return h.length?.45*h[h.length>>1]:0};
 const trMsg=t=>{$('trmsg').textContent=t};
-async function trLoad(){const id=VK(),K=[0,1,2,3,4,5].filter(n=>n!==slot()).map(n=>VK(n));TR={on:false,taps:[],ext:[],res:null,id};trUi();try{const t=await trGet(id+'/t'),p=await trGet(id+'/p'),x=[];for(const k of K){const q=await trGet(k+'/t');if(q)x.push(...q)}if(TR.id!==id||VK()!==id)return;const c=await trGet('c:'+id);if(TR.id!==id||VK()!==id)return;TC=c&&c.L&&(c.v>1||(M().va&&M().va.D||[]).length)?{k:id,v:c}:null;TR.taps=t||[];TR.res=p||null;TR.ext=x}catch(e){}trUi()}
+async function trLoad(){const id=VK(),K=[0,1,2,3,4,5].filter(n=>n!==slot()).map(n=>VK(n));TR={on:false,taps:[],ext:[],res:null,id};trUi();try{const t=await trGet(id+'/t'),p=await trGet(id+'/p'),x=[];for(const k of K){const q=await trGet(k+'/t');if(q)x.push(...q)}if(TR.id!==id||VK()!==id)return;const c=await trGet('c:'+id);if(TR.id!==id||VK()!==id)return;TC=c&&c.L&&(c.v>1||(M().va&&M().va.D||[]).length)?{k:id,v:c}:null;TR.taps=t||[];TR.res=p||null;TR.ext=x;if(TC&&TC.v.v===2)setTimeout(()=>{if(VK()===id)wSrv(id).catch(()=>{})},400)}catch(e){}trUi()}
 
 // ----- toucher le joueur sur une image -----
 async function trAsk(t,o){if(!vid.getAttribute('src')||!vid.videoWidth){toast('Choisis d’abord la vidéo');return null}VS.on=false;vid.pause();vinfo();
@@ -1039,32 +1039,41 @@ const tcDist=(b,x,y)=>{const h=b[3]-b[1];return Math.hypot(Math.max(b[0]-x,0,x-b
 // qui sert : balle lancée tout près de la caméra, ou qui s'en éloigne = nous. 2 = sûr, 1 = moins sûr
 function tcSrv(L,s){const A=L.filter(a=>a[0]>s.s-1.2&&a[0]<s.s+2.6);if(!A.length)return'';if(A.some(a=>a[6]*2>1500))return'N2';const f=A.find(a=>a[7]>=6);if(!f)return'';const g=f[6]*2;return f[5]>80&&g<650?'N'+(f[5]>110?2:1):'E'+(g>560&&g<1050&&Math.abs(f[5])<60?2:1)}
 // ===== v35 : le ballon suivi image par image pendant les échanges, réglé sur 3 matchs différents =====
-// ballon.onnx (1 Mo) lit 9 images à la suite, seulement autour de moi (deux fois plus rapide et moins d'erreurs), dans un fil à part ; la vidéo ralentit ou attend s'il ne suit pas
-const QW=512,QH=288,QC=256,bfCv=document.createElement('canvas');let BF=null;bfCv.width=QW;bfCv.height=QH;
-const bfMiss='Il manque ballon.js ou ballon.onnx. Ajoute ces fichiers sur GitHub, puis réessaie avec du réseau.';
-function bfEngine(){if(BF&&!BF.dead)return BF.ok;const u=f=>new URL(f,location.href).href,w=new Worker(u('ballon.js'),{type:'module'}),q=new Map();let n=0;const me=BF={dead:false,w};
- const kill=m=>{me.dead=true;q.forEach(f=>f[1](new Error(m)));q.clear()};
+// ballon-2.onnx (1 Mo) lit 9 images à la suite, seulement autour de moi, dans deux fils à part ; la vidéo ralentit ou attend s'ils ne suivent pas
+const QW=512,QH=288,QC=192,QL=224,bfCv=document.createElement('canvas');let BF=null;bfCv.width=QC;bfCv.height=QL;
+const bfMiss='Il manque ballon-2.js ou ballon-2.onnx. Ajoute ces fichiers sur GitHub, puis réessaie avec du réseau.';
+function bfWorker(){const u=f=>new URL(f,location.href).href,w=new Worker(u('ballon-2.js'),{type:'module'}),q=new Map(),me={dead:false,w,q};let n=0;
+ const kill=m=>{me.dead=true;q.forEach(f=>f[1](new Error(m)));q.clear();try{w.terminate()}catch(e){}};
  me.run=b=>new Promise((ok,ko)=>{if(me.dead){ko(new Error(bfMiss));return}q.set(++n,[ok,ko]);w.postMessage({n,b},[b.buffer])});
- return me.ok=new Promise((ok,ko)=>{const z=setTimeout(()=>{kill(bfMiss);ko(new Error(bfMiss))},60000);w.onerror=()=>{clearTimeout(z);kill(bfMiss);ko(new Error(bfMiss))};
-  w.onmessage=e=>{const d=e.data;if(d.pret){clearTimeout(z);ok(me);return}if(d.err){clearTimeout(z);const m=d.n?d.err:bfMiss;if(d.n&&q.has(d.n)){q.get(d.n)[1](new Error(m));q.delete(d.n)}else{kill(m);ko(new Error(m))}return}const f=q.get(d.n);if(f){q.delete(d.n);f[0](d)}}})}
+ me.ok=new Promise((ok,ko)=>{const z=setTimeout(()=>{kill(bfMiss);ko(new Error(bfMiss))},60000);let up=false;const stop='la lecture du ballon s’est coupée. Relance-la, ce qui est lu est gardé.';w.onerror=()=>{clearTimeout(z);kill(up?stop:bfMiss);ko(new Error(bfMiss))};
+  w.onmessage=e=>{const d=e.data;if(d.pret){up=true;clearTimeout(z);ok(me);return}if(d.err){clearTimeout(z);const m=d.n?d.err:bfMiss;if(d.n&&q.has(d.n)){q.get(d.n)[1](new Error(m));q.delete(d.n)}else{kill(m);ko(new Error(m))}return}const f=q.get(d.n);if(f){q.delete(d.n);f[0](d)}}});return me}
+// le deuxième fil est un plus : s'il ne démarre pas, on continue avec un seul
+async function bfEngine(){if(BF&&BF.L.length&&BF.L.every(w=>!w.dead))return BF;const a=bfWorker();await a.ok;const me=BF={L:[a],run:b=>me.L.filter(w=>!w.dead).sort((x,y)=>x.q.size-y.q.size).concat(a)[0].run(b)};if((navigator.hardwareConcurrency||4)>2||navigator.maxTouchPoints>0){const c=bfWorker();c.ok.then(()=>{if(BF===me)me.L.push(c)},()=>{})}return me}
 // un échange : [instant, confiance, x, y, rayon]… dans une image de 1280 sur 720
-// bord gauche de la zone lue : elle est centrée sur moi
-const bfX=(T,box)=>{const z=box(T[0])||box(T[1])||box(T[2]);return z?Math.max(0,Math.min(QW-QC,Math.round((z[0]+z[2])/2*QW/TW-QC/2))):-1};
+// zone lue : [gauche, haut], centrée sur moi, des pieds jusqu'au-dessus de la tête. w : largeur, 256 dans la v35
+const bfX=(T,box,w)=>{const z=box(T[0])||box(T[1])||box(T[2]);w=w||QC;return z?[Math.max(0,Math.min(QW-w,Math.round((z[0]+z[2])/2*QW/TW-w/2))),Math.max(0,Math.min(QH-QL,Math.round(z[3]*QW/TW)+10-QL))]:null};
 // une lecture reste bonne tant que mon suivi n'a pas changé de place
-const bfOk=(q,box)=>!!q&&!!q.F&&!!q.X&&q.X.filter(([t,x])=>{const n=bfX([t,t,t],box);return n<0?x>=0:x<0||Math.abs(n-x)>45}).length<=q.X.length*.08;
-function bfRally(r,prog,box){return new Promise(async(ok,ko)=>{const O=[],XX=[],ST=BF.st=BF.st||{rate:1,cost:0};let T=[],buf=new Uint8Array(9*QW*QH),wait=0,last=-9,end=false,over=false,held=false,seen=performance.now(),gap=0,nb=0;const g=bfCv.getContext('2d',{willReadFrequently:true});g.imageSmoothingQuality='high';
- const quit=e=>{if(end)return;end=true;clearInterval(iv);vid.pause();if(e){ko(e);return}O.sort((a,b)=>a[0]-b[0]);ok({F:Float32Array.from(O.flat()),X:XX.sort((a,b)=>a[0]-b[0])})};
+const bfOk=(q,box)=>!!q&&!!q.F&&!!q.X&&q.X.filter(([t,x])=>{const n=bfX([t,t,t],box,q.w||256);return!n?x>=0:x<0||Math.abs(n[0]-x)>45}).length<=q.X.length*.08;
+function bfRally(r,prog,box){return new Promise(async(ok,ko)=>{const O=[],XX=[],ST=BF.st=BF.st||{rate:1,cost:0,max:1.5};let T=[],Z=null,buf=null,wait=0,last=-9,end=false,over=false,held=false,seen=performance.now(),gap=0,nb=0,B0=null;const g=bfCv.getContext('2d',{willReadFrequently:true});
+ const quit=e=>{if(end)return;end=true;clearInterval(iv);vid.pause();if(e){ko(e);return}O.sort((a,b)=>a[0]-b[0]);ok({w:QC,F:Float32Array.from(O.flat()),X:XX.sort((a,b)=>a[0]-b[0]),B:B0})};
  const fini=()=>{if(over)return;over=true;vid.pause();if(!wait)quit()};
  const iv=setInterval(()=>{if(TR.stop){quit(0);return}if(over||held||performance.now()-seen<2500)return;if(vid.ended||vid.currentTime>=r.e-.1){fini();return}seen=performance.now();vid.play().catch(()=>{});arm()},500);
- const send=()=>{const t=T,m=buf,x0=bfX([t[4],t[0],t[8]],box);XX.push([+t[4].toFixed(2),x0]);T=[];buf=new Uint8Array(9*QW*QH);if(x0<0){t.forEach(u=>O.push([u,0,0,0,1]));return}const b=new Uint8Array(9*QC*QH);for(let y=0;y<9*QH;y++)b.set(m.subarray(y*QW+x0,y*QW+x0+QC),y*QC);wait++;BF.run(b).then(d=>{wait--;if(end)return;for(let i=0;i<9;i++)O.push([t[i],d.r[4*i],(d.r[4*i+1]+x0)*TW/QW,d.r[4*i+2]*720/QH,d.r[4*i+3]*TW]);ST.cost=ST.cost?ST.cost*.8+d.ms*.2:d.ms;seen=performance.now();
-   // vitesse : ce que le téléphone calcule, sans perdre trop d'images
-   const v=Math.max(.4,Math.min(ST.max||3,.9*300/ST.cost));if(Math.abs(v-ST.rate)>.1){ST.rate=Math.round(v*10)/10;vid.playbackRate=ST.rate}
-   if(over){if(!wait)quit()}else if(held&&wait<3){held=false;vid.play().catch(()=>{});arm()}},quit);if(wait>=5&&!held){held=true;vid.pause()}};
+ const pace=()=>{const v=Math.max(.5,Math.min(ST.max,ST.cost?.92*300*BF.L.length/ST.cost:1));if(Math.abs(v-ST.rate)>.08){ST.rate=Math.round(v*20)/20;vid.playbackRate=ST.rate}};
+ const send=()=>{const t=T,b=buf,z=Z;T=[];buf=null;XX.push([+t[4].toFixed(2),z?z[0]:-1]);if(!z){t.forEach(u=>O.push([u,0,0,0,1]));return}wait++;BF.run(b).then(d=>{wait--;if(end)return;for(let i=0;i<9;i++)O.push([t[i],d.r[4*i],(d.r[4*i+1]+z[0])*TW/QW,(d.r[4*i+2]+z[1])*720/QH,d.r[4*i+3]*TW]);ST.cost=ST.cost?ST.cost*.85+d.ms*.15:d.ms;seen=performance.now();pace();
+   if(over){if(!wait)quit()}else if(held&&wait<3){held=false;last=-9;vid.play().catch(()=>{});arm()}},quit);if(wait>=3+2*BF.L.length&&!held){held=true;vid.pause()}};
  const one=t=>{if(end||over)return;seen=performance.now();if(t>=r.e||vid.ended){fini();return}if(t<r.s-.4||t-last<.026){arm();return}
-  if(last>0){nb++;if(t-last>.07)gap++;if(nb>=60){if(gap>8)ST.max=Math.max(.5,(ST.rate||1)*.75);nb=gap=0}}
-  g.drawImage(vid,0,0,QW,QH);const p=g.getImageData(0,0,QW,QH).data,o=T.length*QW*QH;for(let i=0,j=0;i<QW*QH;i++,j+=4)buf[o+i]=(p[j]*77+p[j+1]*150+p[j+2]*29)>>8;T.push(t);last=t;prog(t-r.s);if(T.length===9)send();if(!held)arm()};
+  // des images manquent : on ralentit un peu ; tout va bien : on réaccélère
+  if(last>0){nb++;if(t-last>.07)gap++;if(nb>=60){ST.max=gap>6?Math.max(.5,Math.min(ST.max,ST.rate)*.85):gap<3?Math.min(2,Math.max(ST.max,ST.rate)*1.12):ST.max;ST.gap=gap;nb=gap=0;pace()}}
+  const n=T.length;if(!n){Z=bfX([t+.13,t,t+.3],box);buf=Z&&new Uint8Array(9*QC*QL)}
+  if(Z){const k=vid.videoWidth/QW,v=vid.videoHeight/QH;g.drawImage(vid,Z[0]*k,Z[1]*v,QC*k,QL*v,0,0,QC,QL);const p=g.getImageData(0,0,QC,QL).data,o=n*QC*QL;for(let i=0,j=0;i<QC*QL;i++,j+=4)buf[o+i]=(p[j]*77+p[j+1]*150+p[j+2]*29)>>8}
+  T.push(t);last=t;prog(t-r.s);if(T.length===9)send();if(!held)arm()};
  let armed=0;const arm=()=>{if(end||over)return;const me=++armed;if(vid.requestVideoFrameCallback)vid.requestVideoFrameCallback((n,m)=>{if(me===armed)one(m.mediaTime)});else setTimeout(()=>{if(me===armed)one(vid.currentTime)},25)};
- vid.pause();await seekVideo(r.s);vid.playbackRate=ST.rate;arm();try{await vid.play()}catch(e){quit(new Error('la lecture est bloquée, touche Lecture puis réessaie'))}})}
+ vid.pause();await seekVideo(r.s);try{B0=await bfNow()}catch(e){quit(e);return}vid.playbackRate=ST.rate;seen=performance.now();arm();try{await vid.play()}catch(e){quit(new Error('la lecture est bloquée, touche Lecture puis réessaie'))}})}
+// tous les joueurs de l'image affichée, sans leur apparence
+async function bfNow(){await trPaint();const f=await trGrab(trMin());return f.b.map(b=>b.map(v=>Math.round(v)))}
+// qui sert : un joueur bien plus grand que les autres au début est tout près de la caméra, donc de notre côté
+function bfSrv(sv,B,med){if(!B.length)return sv;let z=0;for(const b of B){const h=b.map(q=>q[3]-q[1]).sort((x,y)=>y-x);if(h.length>1)z=Math.max(z,Math.min(h[0]/med/1.25,h[0]/h[1]/1.18))}return z>=1.1||sv==='N2'?'N2':z>=.99?sv[0]==='N'?'N2':'E1':sv[0]==='N'?'E1':'E2'}
+const bfStart=async(k,s,z)=>{const F=await trGet(k+'/r/'+trKey(s)),L=F?F.filter(f=>f.t>=s.s-.1&&f.t<=s.s+1.95).map(f=>f.b):[];if(L.length&&z&&z.B)L.push(z.B);return L};
 // cassures de la trajectoire : vitesses avant et après, pesanteur retirée
 function bfKinks(F){const n=F.length/5,t=i=>F[5*i],X=i=>F[5*i+2],Y=i=>F[5*i+3],I=[],K=new Uint8Array(n);for(let i=0;i<n;i++)if(F[5*i+1]>.35)I.push(i);
  I.forEach((i,k)=>{let c=0;for(const d of [-3,-2,-1,1,2,3]){const j=I[k+d];if(j==null)continue;const u=Math.abs(t(j)-t(i));if(u<.165&&Math.hypot(X(j)-X(i),Y(j)-Y(i))<1125*u+12)c++}if(c>=2)K[i]=1});
@@ -1095,6 +1104,8 @@ function bfP(q,b,Z){const h=b[3]-b[1],P=Z[1],sh=(P[11][1]+P[12][1])/2,p0=q.at(0)
  const f={d:Math.min(1.2,D[1]),dm:Math.min(1.2,...D),fa:Math.min(1,Math.min(seg(13,15),seg(14,16))/h),top:lim((sh-Math.min(P[15][1],P[16][1]))/h,-.4,.35),low:lim((sh-Math.max(P[15][1],P[16][1]))/h,-.4,.35),gap:Math.min(.7,Math.hypot(P[15][0]-P[16][0],P[15][1]-P[16][1])/h),dx:Math.min(.8,Math.max(b[0]-q.x,0,q.x-b[2])/h),by:lim((q.y-b[1])/h,-.7,1),w:Math.min(1,(b[2]-b[0])/h),rr:lim(Math.log(Math.max(q.r,.5)/h/.0275),-1.2,1.2),dv:Math.min(8,q.dv/h),v0:Math.min(12,Math.hypot(q.a[0],q.a[1])/h),v1:Math.min(12,Math.hypot(q.b[0],q.b[1])/h),vx1:Math.min(10,Math.abs(q.b[0])/h),vy0:lim(q.a[1]/h,-8,10),vy1:lim(q.b[1]/h,-10,12),res:Math.min(3,q.res/10)};
  const l=z=>Math.min(2.5,z.l/h),e=z=>z.l||z.e!==1?Math.min(1,z.e/h*5):1,A=q.A,B=q.B,v=[f.d,f.dm,f.fa,f.top,f.low,f.gap,f.dx,f.by,f.w,f.rr,f.dv,f.v0,f.v1,f.vx1,f.vy0,f.vy1,f.res,A.n,B.n,l(A),l(B),e(A),e(B),Math.min(l(A),l(B)),Math.min(A.c,B.c),Math.max(A.s,B.s)];
  f.p=1/(1+Math.exp(-(-6.349+v.reduce((s,x,i)=>s+x*bfC[i],0))));return f}
+// meilleure chance possible si mes mains étaient sur le ballon : sous la moitié, inutile d'ouvrir l'image
+function bfMax(q,b){const h=b[3]-b[1],x=(b[0]+b[2])/2,y=b[1]+.15*h,P=[];for(let i=0;i<33;i++)P.push([x,y]);const c=q.at(0);for(const i of [13,14,15,16,17,18,19,20,21,22])P[i]=[c[0],c[1]];P[11]=P[12]=[x,Math.max(y,c[1]+.23*h)];const f=bfP({...q,at:()=>c},b,[null,P,null]);return f.p}
 // geste : bras sous l'épaule, ballon qui part à plat ou vers le bas, sinon passe haute
 function bfGeste(f,t,s,first,srv,a){if(a)return tcGeste({...a,t,top:f.top},s,first,srv);if(f.top<.05&&f.by>-.05){const d=t-s.s;return srv[0]!=='N'&&first&&d<5.5?'Réception':'Défense'}return f.vo>-2.05?'Attaque':'Relais'}
 const bfKey=(k,s)=>k+'/q/'+trKey(s);
@@ -1110,33 +1121,43 @@ async function tcScan(){const k=VK(),R=TR.res;if(!R||TR.on||AN||!vid.getAttribut
    Q.push({s,r,key,sv,me,f,a:Math.max(0,s.s-1),b:Math.min(vid.duration||1e9,s.e+.8),O:J.filter(c=>c.t>=s.s-1&&c.t<=s.e+.5).map((c,i)=>({...c,first:!i,b0:tcBox(r,c.t)})).filter(c=>c.b0&&(c.ds=tcDist(c.b0,c.x,c.y))<=.6)})}
   // 1. lire le ballon dans chaque échange où je suis suivi ; chaque échange lu est gardé
   await bfEngine();const tot=Q.reduce((n,q)=>n+q.b-q.a,0);let done=0,work=0,t1=performance.now();
-  for(const q of Q){go();const box=t=>tcBox(q.r,t);let z=await trGet(bfKey(k,q.s));if(!bfOk(z,box)){z=await bfRally({s:q.a,e:q.b},x=>{const w=work+x,p=(performance.now()-t1)/1000;bar(.75*(done+x)/tot);trMsg(w>4?'Lecture du ballon, encore '+fmt(p/w*(tot-done-x)*1.3)+' environ. Garde l’écran allumé.':'Lecture du ballon. Garde l’écran allumé.')},box);go();await trPut(bfKey(k,q.s),z);work+=q.b-q.a}q.F=z.F;done+=q.b-q.a;
-   const N=bfKinks(q.F).filter(c=>c.dv>200&&c.t>q.a&&c.t<q.b);q.C=N.map((c,i)=>({q:c,t:c.t,first:!J.some(z=>z.t>q.s.s+.8&&z.t<c.t-.4)&&!N.slice(0,i).some(z=>z.dv>500&&z.t>q.s.s+.8&&z.t<c.t-.4),b0:tcBox(q.r,c.t)})).filter(c=>c.b0&&tcDist(c.b0,c.q.x,c.q.y)<1)}
+  for(const q of Q){go();const box=t=>tcBox(q.r,t);let z=await trGet(bfKey(k,q.s));if(bfOk(z,box)&&!z.B){await seekVideo(q.a);z.B=await bfNow();go();await trPut(bfKey(k,q.s),z)}if(!bfOk(z,box)){z=await bfRally({s:q.a,e:q.b},x=>{const w=work+x,p=(performance.now()-t1)/1000;bar(.75*(done+x)/tot);trMsg(w>4?'Lecture du ballon, encore '+fmt(p/w*(tot-done-x)*1.3)+' environ. Garde l’écran allumé.':'Lecture du ballon. Garde l’écran allumé.')},box);go();await trPut(bfKey(k,q.s),z);work+=q.b-q.a}q.F=z.F;if(!q.me)q.sv=V[q.key]=bfSrv(q.sv,await bfStart(k,q.s,z),med);done+=q.b-q.a;
+   const N=bfKinks(q.F).filter(c=>c.dv>200&&c.t>q.a&&c.t<q.b);q.C=N.map((c,i)=>({q:c,t:c.t,first:!J.some(z=>z.t>q.s.s+.8&&z.t<c.t-.4)&&!N.slice(0,i).some(z=>z.dv>500&&z.t>q.s.s+.8&&z.t<c.t-.4),b0:tcBox(q.r,c.t)})).filter(c=>c.b0&&tcDist(c.b0,c.q.x,c.q.y)<1&&bfMax(c.q,c.b0)>=.5)}
   // 2. mes mains sont-elles sur le ballon ?
   const nt=Q.reduce((n,q)=>n+q.C.length+q.O.length,0);let n=0;t1=performance.now();const tick=()=>{n++;bar(.75+.25*n/nt);const e=(performance.now()-t1)/1000;trMsg(e>3?'Recherche de tes actions, encore '+fmt(e/n*(nt-n))+' environ. Garde l’écran allumé.':'Recherche de tes actions…')};
   for(const q of Q){const st=q.me?q.f?Math.max(q.s.s-.5,q.f[0]-.2):q.s.s+1:-9,K=[];if(q.me)K.push({t:st,g:'Service',p:q.C.some(c=>c.t<q.s.s+4)?q.me:Math.min(.55,q.me),a:q.s.s-.8});
-   for(const c of q.C){go();tick();if(c.t<st+1.2)continue;await seekVideo(c.t);await trPaint();const b=await bfBox(c.b0),P=await tcPose(b),h=b[3]-b[1];if(bfHd(P,c.q.at(0))/h>1.05)continue;const Z=[null,P,null];for(const i of [0,2]){await seekVideo(c.t+(i-1)*.08);await trPaint();Z[i]=await tcPose(b)}
+   for(const c of q.C){go();tick();if(c.t<st+1.2)continue;await seekVideo(c.t);await trPaint();const b=await bfBox(c.b0),P=await tcPose(b),h=b[3]-b[1];if(bfHd(P,c.q.at(0))/h>.7)continue;const Z=[null,P,null];for(const i of [0,2]){await seekVideo(c.t+(i-1)*.08);await trPaint();Z[i]=await tcPose(b)}
     const f=bfP(c.q,b,Z);if(f.p<.25)continue;f.vo=c.q.vo(h);const a=J.filter(z=>Math.abs(z.t-c.t)<.35&&Math.hypot(z.x-c.q.x,z.y-c.q.y)<h).sort((x,y)=>Math.abs(x.t-c.t)-Math.abs(y.t-c.t))[0];K.push({t:c.t,g:bfGeste(f,c.t,q.s,a?J.find(z=>z.t>=q.s.s-1)===a:c.first,q.sv,a&&{gi:a.a[6]*2/h,vo:(a.b[5]+a.b[6]*(c.t-(a.b[0]+a.b[1])/2))*2/h}),p:f.p})}
    // touche vue seulement par la première analyse : gardée si elle est nette
-   for(const c of q.O){go();tick();if(c.t<st+1.2||K.some(x=>Math.abs(x.t-c.t)<.6))continue;await seekVideo(c.t);await trPaint();const P=await tcPose(c.b0),h=c.b0[3]-c.b0[1],sh=(P[11][1]+P[12][1])/2,G=[c.a,c.b].filter(a=>a[7]>=6).map(a=>a[6]*2/h);
+   for(const c of q.O){go();tick();if(c.t<st+1.2||K.some(x=>Math.abs(x.t-c.t)<.6))continue;const h=c.b0[3]-c.b0[1],G=[c.a,c.b].filter(a=>a[7]>=6).map(a=>a[6]*2/h);if(tcP(0,G.length?G.reduce((a,b)=>a+b)/G.length:4,c.ds,.2,(c.b0[2]-c.b0[0])/h,0)<.7)continue;await seekVideo(c.t);await trPaint();const P=await tcPose(c.b0),sh=(P[11][1]+P[12][1])/2;
     c.d=Math.min(...[15,16,17,18,19,20,21,22].map(i=>Math.hypot(P[i][0]-2*arcAt(c.a,c.t)[0],P[i][1]-2*arcAt(c.a,c.t)[1])))/h;c.top=(sh-Math.min(P[15][1],P[16][1]))/h;c.gi=c.a[6]*2/h;c.vo=(c.b[5]+c.b[6]*(c.t-(c.b[0]+c.b[1])/2))*2/h;c.p=tcP(c.d,G.length?G.reduce((a,b)=>a+b)/G.length:4,c.ds,c.top,(c.b0[2]-c.b0[0])/h,Math.hypot(P[15][0]-P[16][0],P[15][1]-P[16][1])/h);
     if(c.p>=.7)K.push({t:c.t,g:tcGeste(c,q.s,c.first,q.sv),p:.4,o:c.p})}
    const M2=[];K.sort((a,b)=>b.p-a.p).forEach(x=>{if(!M2.some(z=>Math.abs(z.t-x.t)<.6))M2.push(x)});M2.sort((a,b)=>a.t-b.t).forEach(x=>L.push({t:+x.t.toFixed(2),g:x.g,p:+x.p.toFixed(2),...(x.o?{o:+x.o.toFixed(2)}:{}),...(x.a!=null?{a:+Math.max(0,x.a).toFixed(1)}:{})}))}
-  v={v:2,L,V,n:nt,sec:Math.round((performance.now()-t0)/1000),bf:BF.st&&{rate:BF.st.rate,ms:Math.round(BF.st.cost)}}}catch(e){if(e)err=e.message||'erreur inconnue'}
- vid.pause();vid.muted=false;vid.playbackRate=1;TR.on=false;if(wl){try{wl.release()}catch(e){}wl=null}if(VK()!==k)return;if(v){TC={k,v};await trPut('c:'+k,v).catch(()=>{})}const nb=v?vaTodo().length:0;trUi();trMsg(err?'Recherche des actions interrompue : '+err:v?`${v.L.length} action${v.L.length>1?'s':''} trouvée${v.L.length>1?'s':''} en ${fmt(v.sec)}.`:'Recherche des actions en pause. Ce qui est lu est gardé.')}
+  v={v:3,L,V,n:nt,sec:Math.round((performance.now()-t0)/1000),bf:BF.st&&{rate:BF.st.rate,ms:Math.round(BF.st.cost),fils:BF.L.length,trous:BF.st.gap}}}catch(e){if(e)err=e.message||'erreur inconnue'}
+ vid.pause();vid.muted=false;vid.playbackRate=1;TR.on=false;if(wl){try{wl.release()}catch(e){}wl=null}if(VK()!==k)return;if(v){TC={k,v};await trPut('c:'+k,v).catch(()=>{});wRedo()}const nb=v?vaTodo().length:0;trUi();trMsg(err?'Recherche des actions interrompue : '+err:v?`${v.L.length} action${v.L.length>1?'s':''} trouvée${v.L.length>1?'s':''} en ${fmt(v.sec)}.`:'Recherche des actions en pause. Ce qui est lu est gardé.')}
 const tcOn=()=>TC&&TC.k===VK()?TC.v:null,tcOff=k=>{if(TC&&TC.k===k)TC=null;return trTx('readwrite',s=>s.delete('c:'+k)).catch(()=>{})};
 // ----- ce qu'il reste à valider : les moins sûres d'abord, sans celles déjà notées -----
-function vaTodo(){const v=tcOn();if(!v)return[];const D=M().va&&M().va.D||[],A=AV().filter(a=>a.t!=null).sort((a,b)=>a.t-b.t),U=new Set(),O=[];
- for(const p of v.L){if(!VS.segs.some(s=>p.t>s.s-1.2&&p.t<s.e+.6)||D.some(d=>Math.abs(d.t-p.t)<.3))continue;
-  // une action saisie à la main est notée un peu après la touche
-  const s=VS.segs.find(s=>p.t>s.s-1.2&&p.t<s.e+.6),c=A.filter(a=>!U.has(a)&&(a.t-p.t>-1.2&&a.t-p.t<4.5||a.g===p.g&&a.t>=s.s-1&&a.t<=s.e+.5)).sort((a,b)=>(a.g!==p.g)-(b.g!==p.g)||Math.abs(a.t-p.t-1)-Math.abs(b.t-p.t-1))[0];if(c){U.add(c);continue}O.push(p)}
- return O.sort((a,b)=>(a.p>=.6)-(b.p>=.6)||a.t-b.t)}
+function vaTodo(){const v=tcOn();if(!v)return[];const D=M().va&&M().va.D||[],A=AV().filter(a=>a.t!=null),O=[],C=[];
+ for(const p of v.L){const s=VS.segs.find(s=>p.t>s.s-1.2&&p.t<s.e+.6);if(!s||D.some(d=>Math.abs(d.t-p.t)<.3))continue;O.push(p);
+  // une action saisie à la main est notée un peu après la touche ; celles de la validation ont déjà leur décision
+  A.forEach(a=>{const d=a.t-p.t;if(!D.some(x=>Math.abs(x.t-a.t)<.06&&x.g===a.g)&&(d>-1.2&&d<4.5||a.g===p.g&&a.t>=s.s-1&&a.t<=s.e+.5))C.push({a,p,k:Math.abs(d-1)+(a.g===p.g?0:2)})})}
+ const U=new Set(),P=new Set();C.sort((x,y)=>x.k-y.k).forEach(c=>{if(!U.has(c.a)&&!P.has(c.p)){U.add(c.a);P.add(c.p)}});
+ return O.filter(p=>!P.has(p)).sort((a,b)=>(a.p>=.6)-(b.p>=.6)||a.t-b.t)}
 const vaN=()=>M().va&&M().va.D?M().va.D.length:0,vaDone=()=>!!tcOn()&&vaN()>0&&!vaTodo().length;
 // score rempli tout seul : l'équipe qui sert a gagné le point d'avant. a : 1 trouvé, 2 à vérifier
 function wAuto(){const m=M(),v=tcOn();if(!v)return;const W=wInit(),z=W.slice().sort((a,b)=>b.t-a.t)[0];if(!z&&(m.rv&&m.rv.i||Object.values(m.sc||{}).some(z=>z[0]||z[1])))return;
  const sc={};let set=z?z.set:slot()||1,u=z?z.us:0,h=z?z.th:0;const nx=()=>{if(!slot()&&set<5&&Math.max(u,h)>=25&&Math.abs(u-h)>1){set++;u=h=0}};nx();
  VS.segs.forEach((s,i)=>{if(z&&s.s<z.t)return;const n=VS.segs[i+1],x=n?v.V[trKey(n)]||'':'';if(!x)return;const w=x[0]==='N'?'us':'th';w==='us'?u++:h++;W.push({t:+((s.s+s.e)/2).toFixed(1),w,set,us:u,th:h,a:x[1]==='2'?1:2});sc[set]=[u,h];nx()});
  m.rv=m.rv||{i:0,H:[]};m.rv.W=W;if(m.rv.H)m.rv.H=[];m.sc={...(m.sc||{}),...sc};save()}
+function wRedo(){const m=M(),v=tcOn(),W=m.rv&&m.rv.W;if(!v||!W||!W.some(x=>x.a))return false;const T=W.slice().sort((a,b)=>a.t-b.t),z=T[T.length-1],sc=m.sc||{};
+ // score retouché à la main depuis : on n'y touche plus
+ if(!sc[z.set]||sc[z.set][0]!==z.us||sc[z.set][1]!==z.th)return false;const i0=VS.segs.findIndex(s=>{const w=wOf(s);return w&&w.a});if(i0<0)return false;
+ const b=T.filter(x=>x.t<VS.segs[i0].s).pop();let set=b?b.set:slot()||1,u=b?b.us:0,h=b?b.th:0;const nx=()=>{if(!slot()&&set<5&&Math.max(u,h)>=25&&Math.abs(u-h)>1){set++;u=h=0}},old=JSON.stringify(T),N=T.filter(x=>x.t<VS.segs[i0].s);nx();for(const k in sc)if(+k>=set)delete sc[k];if(b)sc[b.set]=[b.us,b.th];
+ VS.segs.forEach((s,i)=>{if(i<i0)return;const o=wOf(s),n=VS.segs[i+1],x=n?v.V[trKey(n)]||'':'',c=[set,u,h];AV().forEach(a=>{if(a.t!=null&&a.t>s.s-1.2&&a.t<s.e+.6)[a.set,a.us,a.th]=c});const w=o&&!o.a?o.w:x?x[0]==='N'?'us':'th':o?o.w:'';if(!w)return;if(w==='us')u++;else if(w==='th')h++;const e={t:+((s.s+s.e)/2).toFixed(1),w,set,us:u,th:h};if(!(o&&!o.a))e.a=x[1]==='2'?1:2;N.push(e);sc[set]=[u,h];nx()});
+ m.sc=sc;m.rv.W=N;if(m.rv.H)m.rv.H=[];if(m.rv.q)m.rv.q=rvSig();ldSc();save();return JSON.stringify(N)!==old}
+// résultats de la v35 : on revoit seulement qui sert, avec les joueurs déjà trouvés (pas besoin de la vidéo)
+async function wSrv(k){const v=tcOn(),R=TR.res;if(!v||v.v!==2||!R)return;const H=R.r.filter(r=>r.st).flatMap(r=>r.P.map(p=>p[4]-p[2])).sort((a,b)=>a-b),med=H[H.length>>1];if(!med)return;let n=0;for(const s of VS.segs){const key=trKey(s),sv=v.V[key];if(sv==null||v.L.some(p=>p.g==='Service'&&p.t>s.s-1.2&&p.t<s.s+4))continue;const L=await bfStart(k,s,null);if(VK()!==k||tcOn()!==v)return;if(L.length){v.V[key]=bfSrv(sv,L,med);n++}}
+ v.v=3;await trPut('c:'+k,v).catch(()=>{});if(n&&wRedo()){vinfo();renderVideoSummary();ui();toast('Score recalculé')}}
 // la revue échange par échange reprend la main : on retire le score rempli d'avance après cet échange
 function wTrim(i){const m=M(),s=VS.segs[i],W=m.rv&&m.rv.W;if(!s||!W||!W.some(x=>x.a&&x.t>s.s))return;m.rv.W=W.filter(x=>!(x.a&&x.t>s.s));m.sc={};m.rv.W.slice().sort((a,b)=>a.t-b.t).forEach(x=>{m.sc[x.set]=[x.us,x.th];cs.set=x.set});if(!m.rv.W.length)cs.set=slot()||1;ldSc();save()}
 function vaOpen(){if(!trOK()||!vid.getAttribute('src'))return;const Q=vaTodo();if(!Q.length)return;wAuto();const m=M();m.va=m.va||{D:[]};VS.on=false;vid.pause();vid.muted=false;
@@ -1182,7 +1203,7 @@ function oneSnap(){const m=M();RV.U.push(JSON.stringify({i:RV.i,t:vid.currentTim
 async function oneUndo(){const u=RV.U.pop();if(!u)return;const o=JSON.parse(u),m=M(),ch=VS.segs.length!==o.x.length;m.actions=o.a;m.sc=o.sc;if(m.rv&&o.W)m.rv.W=o.W;if(ch){VS.segs.splice(0,VS.segs.length,...o.x);syncCuts()}if(RV.val){if(o.va)m.va=o.va;save();toast('Annulé');vaGo(o.q);return}save();toast(ch?'Échange remis':'Annulé');await rvGo(o.i,{t:o.t,st:o.st})}
 function oneWin(w){const s=RV.s;let x=wOf(s);if(x&&x.w===w){if(x.a){oneSnap();delete x.a;save();toast('Point confirmé');rvUi()}return}oneSnap();if(!x){const m=M();m.rv=m.rv||{i:0,H:[]};x={t:+((s.s+s.e)/2).toFixed(1),w:'x',set:cs.set,us:cs.us,th:cs.th};wInit().push(x);m.sc=m.sc||{};m.sc[cs.set]=m.sc[cs.set]||[cs.us,cs.th]}delete x.a;const d=k=>(w===k?1:0)-(x.w===k?1:0),a=d('us'),b=d('th');wAdj(x.set,s.e,a,b);x.us+=a;x.th+=b;x.w=w;save();toast(`Score corrigé : ${x.us}–${x.th}`);rvUi()}
 function oneDrop(){const s=RV.s,x=wOf(s),L=actsOf(s),m=M();oneSnap();if(L.length&&confirm(`Cet extrait a ${L.length} action${L.length>1?'s':''} notée${L.length>1?'s':''}. ${L.length>1?'Les':'La'} supprimer aussi ?`))m.actions=m.actions.filter(a=>!L.includes(a));
- if(x){if(x.w!=='x')wAdj(x.set,s.e,x.w==='us'?-1:0,x.w==='th'?-1:0);m.rv.W=m.rv.W.filter(y=>y!==x)}VS.segs.splice(RV.i,1);syncCuts();toast(x&&x.w!=='x'?'Retiré, score corrigé':'Retiré de la liste');if(!VS.segs.length){rvClose();return}rvGo(Math.min(RV.i,VS.segs.length-1))}
+ if(x){if(x.w!=='x')wAdj(x.set,s.e,x.w==='us'?-1:0,x.w==='th'?-1:0);m.rv.W=m.rv.W.filter(y=>y!==x)}VS.segs.splice(RV.i,1);syncCuts();wRedo();toast(x&&x.w!=='x'?'Retiré, score corrigé':'Retiré de la liste');if(!VS.segs.length){rvClose();return}rvGo(Math.min(RV.i,VS.segs.length-1))}
 function oneUi(){if(RV&&RV.val){vaUi();return}const one=!!(RV&&RV.one);$('rvnav').classList.toggle('hide',!one||RV.st==='res'||RV.st==='edit');$('rvx').textContent=one?'Retour':'Fermer';if(!one)return;const s=RV.st,x=RV.s&&wOf(RV.s),end=s==='end';
  $('rvs').textContent=x?`Set ${x.set}, ${x.us}–${x.th}`:'';$('rvprev').disabled=RV.i<1;$('rvnext').disabled=RV.i>=VS.segs.length-1;$('rvundo').disabled=!RV.U.length||s==='edit';
  if(s==='play'||s==='wait')$('rvq').textContent='Oublié une action ? Touche le geste.';
