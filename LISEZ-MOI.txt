@@ -1,14 +1,17 @@
-StatsMorgan v36 - mise à jour depuis la v35, sur iPhone ou iPad
+StatsMorgan v39 - mise à jour depuis la v36, la v37 ou la v38, sur iPhone ou iPad
 
 1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Dans Fichiers, touche le zip pour l'ouvrir.
 3. Sur github.com (Safari), ouvre ton dépôt > Add file > Upload files.
-4. Choisis les 4 fichiers : index.html, sw.js, ballon-2.js et ballon-2.onnx. Attends que les quatre soient chargés. Les autres fichiers ne changent pas.
+4. Choisis les 3 fichiers : index.html, sw.js et identite.onnx. Attends que les trois soient chargés. Les autres fichiers ne changent pas.
 5. Commit changes, attends 2 minutes, ferme et rouvre l'app deux fois.
-6. Données, tout en bas : "Version 36".
+6. Données, tout en bas : "Version 39".
 
-Depuis la v34 ou plus ancienne : envoie aussi posture.onnx (dans le zip complet StatsMorgan_v36.zip).
-Les anciens ballon.js et ballon.onnx ne servent plus : tu peux les supprimer.
+Nouveau :
+- Reconnaît le joueur à toute sa silhouette (identite.onnx), utile quand toute l'équipe a la même tenue.
+- Prévient quand un coéquipier ressemble trop au joueur suivi et demande quelques photos de plus.
+- Contient les v37 et v38 : rotations du volley, photos figées corrigées, services retrouvés.
+- Un match déjà suivi garde son suivi. Pour profiter de la v39, il faut refaire les photos.
 
-ballon-2.onnx : VballNet (asigatchov, fast-volleyball-tracking-inference, licence MIT).
+identite.onnx : OSNet x0.25 (Torchreid, licence MIT), avec un réglage ajouté pour séparer deux coéquipiers.
 Tout est calculé sur le téléphone, la vidéo n'est envoyée nulle part.
