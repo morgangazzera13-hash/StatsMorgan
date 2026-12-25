@@ -8,7 +8,7 @@ StatsMorgan v36 - mise à jour depuis la v35, sur iPhone ou iPad
 6. Données, tout en bas : "Version 36".
 
 Depuis la v34 ou plus ancienne : envoie aussi posture.onnx (dans le zip complet StatsMorgan_v36.zip).
-Les anciens ballon.js et ballon.onnx ne servent plus, tu peux les laisser.
+Les anciens ballon.js et ballon.onnx ne servent plus : tu peux les supprimer.
 
 ballon-2.onnx : VballNet (asigatchov, fast-volleyball-tracking-inference, licence MIT).
 Tout est calculé sur le téléphone, la vidéo n'est envoyée nulle part.

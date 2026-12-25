@@ -1,0 +1,12 @@
+{
+  "name": "statsmorgan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verifier": "node outils/verifier.mjs",
+    "test": "node outils/verifier.mjs && node outils/tester.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}
