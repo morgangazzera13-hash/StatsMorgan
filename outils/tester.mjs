@@ -259,6 +259,25 @@ try {
     assert.equal((await actions(p7)).length, 1);
     await p7.context().close();
   });
+  await test('Ballon bas : contact retrouvé même si le ballon n’est pas lu sur les bras', async () => {
+    const p = await ouvrir();
+    const r = await p.evaluate(() => {
+      // arrive de (800, 100) et touche les bras en (650, 480) à 1,000 s ; repart vers le haut ; pas lu de 0,95 à 1,10 s, un pied est lu à la place
+      const F = [];
+      for (let i = 0; i < 60; i++) {
+        const t = i / 30, d = t - 1, cache = d > -.05 && d < .1, x = cache ? 900 : d < 0 ? 650 - 250 * d : 650 + 60 * d, y = cache ? 640 : d < 0 ? 480 + 800 * d + 450 * d * d : 480 - 900 * d + 450 * d * d;
+        F.push(t, .9, x, y, 22);
+      }
+      const C = bfCont(Float32Array.from(F)), c = C[0], b = [560, 330, 700, 660];
+      // poses : épaules en 400, bras tendus vers le ballon, ou le long du corps
+      const pose = (x, y) => { const P = Array.from({ length: 33 }, () => [620, 450]); P[11] = P[12] = [630, 400]; P[13] = P[14] = [(630 + x) / 2, (400 + y) / 2]; for (let i = 15; i <= 22; i++) P[i] = [x, y]; return P; };
+      const avec = pose(655, 478), sans = pose(570, 560);
+      return { n: C.length, t: Math.abs(c.t - 1) < .02, ou: Math.hypot(c.x - 650, c.y - 480) < 15, avec: bfMain(c, b, [avec, avec, avec]).p > .3, sans: bfMain(c, b, [sans, sans, sans]).p < .3, vide: bfCont(new Float32Array(0)).length };
+    });
+    assert.deepEqual(r, { n: 1, t: true, ou: true, avec: true, sans: true, vide: 0 });
+    await p.context().close();
+  });
+
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
   await nav.close();
