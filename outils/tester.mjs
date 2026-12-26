@@ -139,7 +139,7 @@ try {
     const r = await p6.evaluate(() => {
       // caméra à 3 m de haut, ligne arrière à 12 m, milieu à 16 m, filet vers 19 m
       const N = { a: 0.33, y0: 200, zn: 16, zb: 12 }, px = (x, y, z) => [640 + 1000 * x / z, 200 + 1000 * (3 - y) / z];
-      TR.res = { Y: 0 };
+      TR.res = { Y: 0, r: [] };
       // vol : [vitesse à droite, vers le haut, vers le filet] avant et après une touche à 2,3 m de haut
       const g = (z, k, sv, avant, apres, t = 6, touche = 9) => {
         const F = [];
@@ -178,6 +178,18 @@ try {
     assert.deepEqual(r, { fait: true, encore: false, sc: { 1: [19, 21], 3: [1, 2] }, points: [[3, 0, 1], [3, 1, 1]], liste: [0, 1, 1, 0] });
     await p7.context().close();
   });
+  await test('Service : refusé si le ballon est d’abord vu loin de moi', async () => {
+    const p = await ouvrir();
+    const r = await p.evaluate(() => {
+      const box = () => [600, 300, 680, 500];
+      // [instant, confiance, x, y, rayon] : le ballon part de x et avance régulièrement
+      const vol = (x, v, c = .9) => Float32Array.from(Array.from({ length: 40 }, (_, i) => [10 + i / 30, c, x + v * i, 330, 8]).flat());
+      return { deMoi: bfLoin(vol(640, 12), box, 13), dEnFace: bfLoin(vol(1100, -12), box, 13), nonLu: bfLoin(vol(1100, -12, .1), box, 13), tropTard: bfLoin(vol(1100, -12), box, 10.1) };
+    });
+    assert.deepEqual(r, { deMoi: false, dEnFace: true, nonLu: false, tropTard: false });
+    await p.context().close();
+  });
+
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
   await nav.close();

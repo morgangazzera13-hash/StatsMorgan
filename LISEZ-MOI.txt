@@ -1,12 +1,16 @@
-StatsMorgan v42 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
+StatsMorgan v43 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
 
 1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Après la mise en ligne, attends 2 minutes, ferme et rouvre l'app deux fois.
-3. Données, tout en bas : "Version 42".
+3. Données, tout en bas : "Version 43".
 
 Envoi à la main sur GitHub : index.html et sw.js depuis la v40 ; ajouter identite-2.onnx depuis la v36.
 
-Nouveau (v42) :
+Nouveau (v43) :
+- Match sans rotations : un service n'est plus proposé si le ballon est d'abord vu loin du joueur suivi.
+- La recherche d'actions regarde toujours la bonne image au moment de la touche.
+
+Depuis la v42 :
 - Un block sauté sans toucher le ballon est mieux reconnu, et un service pris au tout début de l'échange aussi.
 - Le score d'un set se remplit tout seul même si un autre set du match a déjà un score. Pour un set déjà validé, il est rempli à l'ouverture.
 
