@@ -1,12 +1,16 @@
-StatsMorgan v41 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
+StatsMorgan v42 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
 
 1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Après la mise en ligne, attends 2 minutes, ferme et rouvre l'app deux fois.
-3. Données, tout en bas : "Version 41".
+3. Données, tout en bas : "Version 42".
 
 Envoi à la main sur GitHub : index.html et sw.js depuis la v40 ; ajouter identite-2.onnx depuis la v36.
 
-Nouveau (v41) :
+Nouveau (v42) :
+- Un block sauté sans toucher le ballon est mieux reconnu, et un service pris au tout début de l'échange aussi.
+- Le score d'un set se remplit tout seul même si un autre set du match a déjà un score. Pour un set déjà validé, il est rempli à l'ouverture.
+
+Depuis la v41 :
 - Le geste est choisi d'après le trajet du ballon en mètres (d'où il vient, où il part) et la distance du joueur au filet. Block est maintenant proposé.
 - Le geste des actions déjà trouvées est refait tout seul à l'ouverture du match, sans la vidéo. Les actions notées ou validées ne changent pas.
 

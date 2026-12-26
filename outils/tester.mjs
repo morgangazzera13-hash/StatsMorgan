@@ -162,6 +162,22 @@ try {
     assert.deepEqual(r, { passe: 'Relais', attaque: 'Attaque', reception: 'Réception', block: 'Block', sansTerrain: 'Attaque' });
     await p6.context().close();
   });
+  await test('Score d’un set rempli après validation, même si un autre set a déjà un score', async () => {
+    const p7 = await ouvrir();
+    const r = await p7.evaluate(() => {
+      const m = M(), a = (g, t) => ({ set: 3, us: 0, th: 0, line: 'Avant', g, r: 'Jouable', t, v: 3, playerId: m.player });
+      m.vs = 3; m.sc = { 1: [19, 21] };
+      VS.segs = [[0, 20], [30, 50], [60, 80], [90, 110]].map(([s, e]) => ({ s, e }));
+      m.actions = [a('Relais', 40), a('Service', 59.5)];
+      m.va = { D: [{ t: 40, p: 'Relais', g: 'Relais' }, { t: 59.5, p: 'Attaque', g: 'Service' }] };
+      // l'app croyait que l'adversaire servait au 3e échange ; Morgan y a validé un service
+      TC = { k: VK(), v: { v: GV, dv: DV, L: [], V: Object.fromEntries(VS.segs.map((s, i) => [trKey(s), ['N2', 'E2', 'E1', 'E2'][i]])) } };
+      const fait = wLate(), encore = wLate();
+      return { fait, encore, sc: M().sc, points: M().actions.map(x => [x.set, x.us, x.th]), liste: VS.segs.map(s => actsOf(s).length) };
+    });
+    assert.deepEqual(r, { fait: true, encore: false, sc: { 1: [19, 21], 3: [1, 2] }, points: [[3, 0, 1], [3, 1, 1]], liste: [0, 1, 1, 0] });
+    await p7.context().close();
+  });
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
   await nav.close();
