@@ -6,6 +6,7 @@ Scripts qui ont servi à construire et à mesurer la v39 et la v40 (voir « iden
 - `ccv/` : suivi et actions sur CCV – Mongermont et « Entraînement test ».
 - `graz/` : suivi (`geval.js`) et actions (`g5.py` puis `ev5.py`) sur les matchs pros.
 - `identite/` : fabrication de `identite-2.onnx` (`emb2.py`, `lda.py`, puis `fin.py 13E`, appris sur les trois vidéos de Morgan).
+- `gestes/` : `geste.py` compare le geste proposé au vrai geste (v41), sur un profil de navigateur déjà analysé ; les vrais gestes sont dans un fichier à part, absent d'ici.
 
 Les chemins `/home/claude/...` sont ceux de l'espace de travail d'origine, à adapter.
 

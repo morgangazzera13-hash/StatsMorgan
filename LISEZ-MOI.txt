@@ -1,12 +1,16 @@
-StatsMorgan v40 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
+StatsMorgan v41 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
 
 1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Après la mise en ligne, attends 2 minutes, ferme et rouvre l'app deux fois.
-3. Données, tout en bas : "Version 40".
+3. Données, tout en bas : "Version 41".
 
-Envoi à la main sur GitHub depuis la v36 : index.html, sw.js et identite-2.onnx.
+Envoi à la main sur GitHub : index.html et sw.js depuis la v40 ; ajouter identite-2.onnx depuis la v36.
 
-Nouveau :
+Nouveau (v41) :
+- Le geste est choisi d'après le trajet du ballon en mètres (d'où il vient, où il part) et la distance du joueur au filet. Block est maintenant proposé.
+- Le geste des actions déjà trouvées est refait tout seul à l'ouverture du match, sans la vidéo. Les actions notées ou validées ne changent pas.
+
+Depuis la v36 :
 - Reconnaît le joueur à toute sa silhouette (identite-2.onnx), utile quand toute l'équipe a la même tenue.
 - Prévient quand un coéquipier ressemble trop au joueur suivi et demande quelques photos de plus.
 - Rotations du volley, photos figées corrigées, services retrouvés (v37 et v38).

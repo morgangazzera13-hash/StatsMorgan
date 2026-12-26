@@ -134,6 +134,34 @@ try {
     assert.equal(r.ancienne, undefined);
     await p5.context().close();
   });
+  await test('Geste : passe, attaque, réception et block reconnus au trajet du ballon', async () => {
+    const p6 = await ouvrir();
+    const r = await p6.evaluate(() => {
+      // caméra à 3 m de haut, ligne arrière à 12 m, milieu à 16 m, filet vers 19 m
+      const N = { a: 0.33, y0: 200, zn: 16, zb: 12 }, px = (x, y, z) => [640 + 1000 * x / z, 200 + 1000 * (3 - y) / z];
+      TR.res = { Y: 0 };
+      // vol : [vitesse à droite, vers le haut, vers le filet] avant et après une touche à 2,3 m de haut
+      const g = (z, k, sv, avant, apres, t = 6, touche = 9) => {
+        const F = [];
+        for (let d = -.8; d <= .8001; d += .04) {
+          const [vx, vy, vz] = d < 0 ? avant : apres, e = d < -touche ? -touche : d;
+          const q = px(vx * e, 2.3 + vy * e - 4.905 * e * e + (d < -touche ? 12 * (-touche - d) : 0), z + vz * e);
+          F.push(t + d, .9, q[0], q[1], 8);
+        }
+        const pied = 200 + 1000 / z / N.a, h = 1750 / z, P = [-1, 0, 1].map(d => [t + d, 640 - h / 5, pied - h, 640 + h / 5, pied]);
+        return geste({ s: { s: 0, e: 20 }, r: { s: 0, e: 20, k, P }, F, sv }, t, { first: false, top: .15, by: -.1, vo: -3 }, N)[0];
+      };
+      return {
+        passe: g(15, 4, 'N2', [1, -5, 3], [-3, 8, 1], 10),
+        attaque: g(16.5, 4, 'N2', [2, -5, 0], [1, 1, 8], 10),
+        reception: g(12, 1, 'E2', [-1, -5, -9], [1, 7, 2]),
+        block: g(18.5, 4, 'N2', [0, -1, -2], [1, 2, -3], 10, .5),
+        sansTerrain: geste({ s: { s: 0 }, r: {}, F: [], sv: 'N2' }, 6, { top: .2, by: -.2, vo: 1 }, null)[0]
+      };
+    });
+    assert.deepEqual(r, { passe: 'Relais', attaque: 'Attaque', reception: 'Réception', block: 'Block', sansTerrain: 'Attaque' });
+    await p6.context().close();
+  });
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
   await nav.close();
