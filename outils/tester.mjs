@@ -139,7 +139,7 @@ try {
     const r = await p6.evaluate(() => {
       // caméra à 3 m de haut, ligne arrière à 12 m, milieu à 16 m, filet vers 19 m
       const N = { a: 0.33, y0: 200, zn: 16, zb: 12 }, px = (x, y, z) => [640 + 1000 * x / z, 200 + 1000 * (3 - y) / z];
-      TR.res = { Y: 0 };
+      TR.res = { Y: 0, r: [], ask: [] };
       // vol : [vitesse à droite, vers le haut, vers le filet] avant et après une touche à 2,3 m de haut
       const g = (z, k, sv, avant, apres, t = 6, touche = 9) => {
         const F = [];
@@ -161,6 +161,75 @@ try {
     });
     assert.deepEqual(r, { passe: 'Relais', attaque: 'Attaque', reception: 'Réception', block: 'Block', sansTerrain: 'Attaque' });
     await p6.context().close();
+  });
+  await test('YouTube : lien, saisie au bon moment, revoir, sets, sauvegarde', async () => {
+    const p7 = await ouvrir();
+    const charges = [];
+    // faux lecteur : mêmes messages que celui de YouTube, sans réseau
+    await p7.route('https://www.youtube-nocookie.com/**', r => {
+      charges.push(r.request().url());
+      r.fulfill({ contentType: 'text/html', body: `<script>
+        let t = 0, st = -1; const dire = (event, info) => parent.postMessage(JSON.stringify({ event, info }), '*');
+        window.cmd = []; window.dire = dire;
+        addEventListener('message', e => { const o = JSON.parse(e.data);
+          if (o.event === 'listening') dire('initialDelivery', { currentTime: t, duration: 600, playerState: st, playbackRate: 1 });
+          if (o.event !== 'command') return; cmd.push([o.func, ...o.args]);
+          if (o.func === 'seekTo') t = o.args[0]; if (o.func === 'playVideo') st = 1; if (o.func === 'pauseVideo') st = 2;
+          if (/seekTo|playVideo|pauseVideo/.test(o.func)) dire('infoDelivery', { currentTime: t, playerState: st }); });
+      </script>` });
+    });
+    assert.deepEqual(await p7.evaluate(() => ['https://youtu.be/Z46tdtuHs20?is=x', 'https://m.youtube.com/watch?app=m&v=Z46tdtuHs20&t=3', 'youtube.com/live/Z46tdtuHs20', 'https://youtu.be/court', 'https://exemple.fr/"><img>'].map(ytId)), ['Z46tdtuHs20', 'Z46tdtuHs20', 'Z46tdtuHs20', '', '']);
+    await p7.click('#t4');
+    await p7.click('#valt');
+    await p7.fill('#ytin', 'https://youtu.be/Z46tdtuHs20?is=abc');
+    await p7.click('#ytok');
+    await p7.waitForFunction(() => YT.t != null);
+    // pas de moment tant que la vidéo n'a pas été lancée
+    assert.equal(await p7.evaluate(() => VT()), undefined);
+    const lecteur = () => p7.frames().find(f => f.url().includes('/embed/Z46tdtuHs20'));
+    await lecteur().evaluate(() => dire('infoDelivery', { currentTime: 65.2, playerState: 2 }));
+    await p7.waitForFunction(() => YT.t === 65.2);
+    await p7.click('#sayv [data-s="us+"]');
+    await p7.click('#vg [data-g="Attaque"]');
+    await p7.click('#vr [data-r="Point"]');
+    assert.deepEqual((await actions(p7)).map(a => [a.g, a.r, a.us, a.t]), [['Attaque', 'Point', 1, 65]]);
+    // un message d'une autre origine est ignoré
+    await p7.evaluate(() => postMessage(JSON.stringify({ event: 'infoDelivery', info: { currentTime: 999 } }), '*'));
+    await p7.click('#vlast [data-seek]');
+    await p7.waitForFunction(() => YT.st === 1);
+    assert.ok((await lecteur().evaluate(() => cmd)).some(c => c[0] === 'seekTo' && c[1] === 63));
+    // quitter l'écran met en pause ; un autre set n'a pas cette vidéo
+    await p7.click('#t2');
+    await p7.waitForFunction(() => YT.st === 2);
+    await p7.click('#t4');
+    await p7.selectOption('#vsel', '2');
+    await p7.waitForFunction(() => !document.querySelector('#ytbox iframe') && !document.getElementById('p4').classList.contains('yt'));
+    await p7.selectOption('#vsel', '0');
+    await p7.waitForFunction(() => YT.t != null);
+    assert.match(charges.at(-1), /start=65&/);
+    // vidéo interdite hors de YouTube
+    await lecteur().evaluate(() => dire('onError', 150));
+    await p7.waitForFunction(() => /interdit/.test(document.getElementById('ytmsg').textContent));
+    // la sauvegarde garde la vidéo ; rien n'est demandé à YouTube hors de l'écran Vidéo
+    await p7.click('#t3');
+    await deplier(p7, 'Sauvegarde');
+    const [d] = await Promise.all([p7.waitForEvent('download'), p7.click('#backupout')]);
+    const p8 = await ouvrir(), demandes = [];
+    p8.on('request', q => { if (/youtube/.test(q.url())) demandes.push(q.url()); });
+    await p8.setInputFiles('#backupin', await d.path());
+    await p8.waitForFunction(() => M().yt === 'Z46tdtuHs20');
+    await p8.click('#t1');
+    assert.deepEqual(demandes, []);
+    // un identifiant abîmé est ignoré
+    assert.equal(await p8.evaluate(() => { M().yt = '"><img src=x>'; return ytOn(); }), false);
+    await p8.context().close();
+    // retirer la vidéo garde les actions
+    await p7.click('#t4');
+    p7.on('dialog', x => x.accept());
+    await p7.click('#ytdel');
+    assert.equal(await p7.evaluate(() => ytOn()), false);
+    assert.equal((await actions(p7)).length, 1);
+    await p7.context().close();
   });
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
