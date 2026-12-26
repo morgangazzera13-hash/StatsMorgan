@@ -4,15 +4,18 @@ StatsMorgan v43 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPa
 2. Après la mise en ligne, attends 2 minutes, ferme et rouvre l'app deux fois.
 3. Données, tout en bas : "Version 43".
 
-Envoi à la main sur GitHub : index.html et sw.js depuis la v40 ; ajouter identite-2.onnx depuis la v36.
+Envoi à la main sur GitHub : index.html et sw.js depuis la v41 ; ajouter identite-2.onnx depuis la v36.
 
 Nouveau (v43) :
 - Match sans rotations : un service n'est plus proposé si le ballon est d'abord vu loin du joueur suivi.
 - La recherche d'actions regarde toujours la bonne image au moment de la touche.
-
-Depuis la v42 :
 - Un block sauté sans toucher le ballon est mieux reconnu, et un service pris au tout début de l'échange aussi.
 - Le score d'un set se remplit tout seul même si un autre set du match a déjà un score. Pour un set déjà validé, il est rempli à l'ouverture.
+
+Depuis la v42 :
+- Match YouTube : Vidéo > Utiliser un lien YouTube. La vidéo se lit dans l'app, et le geste, le résultat et le score se notent dessous. Toucher une action la revoit.
+- Il faut Internet. L'app n'analyse pas ces vidéos, et certaines refusent d'être lues hors de YouTube.
+- La vidéo YouTube est dans la sauvegarde, mais pas dans le lien d'un match envoyé.
 
 Depuis la v41 :
 - Le geste est choisi d'après le trajet du ballon en mètres (d'où il vient, où il part) et la distance du joueur au filet. Block est maintenant proposé.
@@ -27,4 +30,4 @@ Depuis la v36 :
 
 identite-2.onnx : OSNet x0.25 (Torchreid, licence MIT), avec un réglage appris sur les vidéos de Morgan pour séparer deux coéquipiers.
 ballon-2.onnx : VballNet (asigatchov, fast-volleyball-tracking-inference, licence MIT).
-Tout est calculé sur le téléphone, la vidéo n'est envoyée nulle part.
+Tout est calculé sur le téléphone, tes vidéos ne sont envoyées nulle part. Un match YouTube est lu depuis YouTube, qui voit donc ce que tu regardes.
