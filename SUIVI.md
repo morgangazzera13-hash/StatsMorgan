@@ -5,7 +5,7 @@ Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde
 
 ## Où on en est (27/12/2026)
 
-- En ligne : version 43 (réceptions, défenses et blocks mieux trouvés).
+- En ligne : version 44 (lecture du ballon choisie seule, en gris ou en couleur, pour chaque vidéo).
 - Version 42 : match YouTube, noté à la main. Le lecteur s'ouvre et répond, mais la lecture n'a pas été confirmée sur iPhone.
 
 ## À faire
@@ -16,6 +16,8 @@ Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde
 
 ## Ce qu'on a appris
 
+- L'app lit le ballon sur une image grise. Un ballon jaune sur un parquet clair s'y voit mal : 18 à 20 % des images lues, contre environ 50 % dans la salle de Morgan. La v44 lit les cinq premiers échanges dans les deux versions et garde la meilleure. Sur un même match, deux sets : 15 touches retrouvées sur 27 en gris, 20 en couleur. Tout le gain vient du set qui a servi au réglage, l'autre reste à 11 sur 15.
+- Relancer l'app sur la même vidéo ne donne pas exactement les mêmes actions, car le navigateur saute des images en accéléré. Un écart d'une ou deux actions ne prouve rien.
 - L'app attend une caméra fixe, centrée derrière notre terrain, en hauteur. De côté, la distance au filet n'est presque jamais calculée.
 - Essai du 26/12/2026, version 41, 20 échanges filmés de côté (VNL-STES, images de 398 × 224) : bon geste 36 fois sur 78 (46 %), ballon bien placé 32 sur 78, block 0 sur 10. Le joueur et le moment étaient donnés à l'app. Ce chiffre ne dit rien de sa précision sur les vidéos de Morgan.
 - Dans cet essai, l'app a parfois pris un projecteur, le public ou une publicité pour le ballon.
