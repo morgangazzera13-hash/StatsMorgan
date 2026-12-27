@@ -294,6 +294,34 @@ try {
     await p.context().close();
   });
 
+  await test('Numéro de maillot : il départage deux coéquipiers, et ne sert pas s’il n’est pas lu ou contredit les photos', async () => {
+    const p = await ouvrir();
+    const r = await p.evaluate(() => {
+      // deux joueurs, le 12 à gauche et le 8 à droite ; un mauvais 1 de temps en temps
+      const b = [[0, 0, 50, 200], [300, 0, 350, 200]], F = n => Array.from({ length: 20 }, (_, i) => ({ t: i / 5, b, n: n(i) }));
+      const lus = i => [[0, 12, 80, 17, 10], [1, i % 9 ? 8 : 1, 85]], ech = (f, R) => [[{ F: f }], [f.map(() => R)]];
+      const L = nuNote(...ech(F(lus), 0), 12)[0], jamais = nuNote(...ech(F(() => [[0, 8, 90]]), 0), 12);
+      const photo = F(lus).concat({ t: 4.1, b, tap: 1 }), contre = nuNote(...ech(photo, 1), 12);
+      const joueur = M().players.find(p => p.id === M().player), avant = joueur.number, no = v => { joueur.number = v; return nuNo(); };
+      const nos = [no('12'), no(' 7 '), no(''), no('A1')]; joueur.number = avant;
+      return { lui: L.every(x => x[0] > 2), autre: L.every(x => x[1] < 0), jamais, contre, nos };
+    });
+    assert.deepEqual(r, { lui: true, autre: true, jamais: null, contre: null, nos: [12, 7, null, null] });
+    await p.context().close();
+  });
+
+  await test('Ballon jaune : confirmé s’il est jaune et bouge, pas s’il est immobile ou blanc', async () => {
+    const p = await ouvrir();
+    const r = await p.evaluate(() => {
+      // 9 images de la zone, fond gris, un disque de rayon 3 en (60 + pas × image, 80)
+      const vue = (c, pas) => { const px = new Uint8Array(36 * QC * QL).fill(120); for (let f = 0; f < 9; f++) for (let y = 77; y < 84; y++) for (let x = 57; x < 64; x++) if (Math.hypot(x - 60, y - 80) < 3.2) px.set([...c, 255], 4 * ((f * QL + y) * QC + x + pas * f)); return px; };
+      const lit = (c, pas) => bfJaune(vue(c, pas), 4, 60 + 4 * pas, 80);
+      return { vole: lit([230, 200, 40], 8), immobile: lit([230, 200, 40], 0), blanc: lit([240, 240, 240], 8), bleu: lit([30, 60, 220], 8) };
+    });
+    assert.deepEqual(r, { vole: true, immobile: false, blanc: false, bleu: false });
+    await p.context().close();
+  });
+
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
   await nav.close();

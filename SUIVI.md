@@ -5,7 +5,7 @@ Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde
 
 ## Où on en est (27/12/2026)
 
-- En ligne : version 45 (bras relus par un deuxième modèle quand l'app hésite).
+- En ligne : version 46 (numéro de maillot lu quand un coéquipier ressemble au joueur suivi, choix gris ou couleur d'après le jaune en mouvement).
 - Version 42 : match YouTube, noté à la main. Le lecteur s'ouvre et répond, mais la lecture n'a pas été confirmée sur iPhone.
 
 ## À faire
@@ -16,6 +16,12 @@ Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde
 
 ## Ce qu'on a appris
 
+- Numéro de maillot : essai sur 20 joueurs suivis tour à tour (4 sets, 2 salles, 3 photos chacun), jugé aux numéros lus à l'œil, avec un lecteur qui n'a jamais vu la salle : bon joueur 60 % sans le numéro, 83 % avec. Morgan au CCV est déjà bien suivi sans : aucun changement pour lui. Les touches retrouvées ne bougent pas (79 sur 98).
+- Japon – France, set 1, jamais vu par le lecteur : le n°12 est bien suivi sur 64 images sur 70 où son numéro est lisible, contre 50 sans le numéro. Avec la même lecture du ballon en couleur, 8 de ses touches sur 20 sont retrouvées au lieu de 3.
+- Pour choisir entre gris et couleur, la durée des vols ne suffit pas : elle est égale sur Japon – France, où la couleur est pourtant meilleure. En ne comptant que les vols sur du jaune en mouvement, le rapport couleur / gris après cinq échanges va de 1,09 à 1,23 quand il faut la couleur, et de 0,78 à 1,05 quand il faut le gris (11 essais, 4 matchs et un entraînement). Seuil : 1,07.
+- En attaque, le joueur suivi est souvent perdu pendant la course et le saut. Relier les cadres avant et après n'a retrouvé aucune touche de plus.
+- Traiter tout autre numéro lu comme une preuve contraire écarte plus de coéquipiers mais fait perdre le joueur trop souvent. Il faut comparer aux seuls numéros présents dans l'équipe.
+- Ajouter des milliers de maillots étiquetés automatiquement n'améliore pas la lecture dans une salle nouvelle.
 - Sur quatre matchs, 29 touches ratées suivies étape par étape : le contact ballon est trouvé dans 24 cas, et 17 fois c'est la note « mes mains sont sur le ballon » qui refuse. De dos, le modèle de posture laisse les bras le long du corps.
 - Les versions plus lourdes du même modèle (BlazePose full et heavy) ne font pas mieux. RTMPose-s, ajouté à la première note, retrouve 95 touches sur 124 au lieu de 89 sans fausse de plus, chaque match étant jugé par un réglage fait sur les autres. Comparer avec les bras des voisins n'apporte rien.
 - L'app lit le ballon sur une image grise. Un ballon jaune sur un parquet clair s'y voit mal : 18 à 20 % des images lues, contre environ 50 % dans la salle de Morgan. La v44 lit les cinq premiers échanges dans les deux versions et garde la meilleure. Sur un même match, deux sets : 15 touches retrouvées sur 27 en gris, 20 en couleur. Tout le gain vient du set qui a servi au réglage, l'autre reste à 11 sur 15.

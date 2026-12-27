@@ -1,12 +1,19 @@
-StatsMorgan v45 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
+StatsMorgan v46 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
 
 1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Après la mise en ligne, attends 2 minutes, ferme et rouvre l'app deux fois.
-3. Données, tout en bas : "Version 45".
+3. Données, tout en bas : "Version 46".
 
-Envoi à la main sur GitHub : index.html, sw.js et posture-2.onnx depuis la v41 ; ajouter identite-2.onnx depuis la v36.
+Envoi à la main sur GitHub : index.html, sw.js, posture-2.onnx et numero.onnx depuis la v41 ; ajouter identite-2.onnx depuis la v36.
 
-Nouveau (v45) :
+Nouveau (v46) :
+- Numéro de maillot : pendant le suivi, l'app lit le numéro des joueurs qui te ressemblent. Il ne sert que si l'app hésite avec un coéquipier. Vérifie que ton numéro est le bon : Données > Joueurs.
+- Sans numéro sur ta fiche, ou si ton maillot n'en a pas (entraînement), le suivi se fait comme avant.
+- Ballon jaune : pour choisir entre la lecture en gris et en couleur, l'app ne compte plus que les vols où il y a vraiment du jaune en mouvement.
+- Un modèle de plus à télécharger une fois (6 Mo), avec du réseau.
+- Un match déjà suivi ne change pas. Pour en profiter, il faut refaire les photos.
+
+Depuis la v45 :
 - Bras mieux lus : quand la première lecture hésite, un deuxième modèle regarde où sont les bras par rapport au ballon. Des passes, manchettes et attaques refusées à tort sont retrouvées.
 - Un modèle de plus à télécharger une fois (11 Mo), avec du réseau.
 - Un match déjà analysé ne change pas.
@@ -40,5 +47,6 @@ Depuis la v36 :
 
 identite-2.onnx : OSNet x0.25 (Torchreid, licence MIT), avec un réglage appris sur les vidéos de Morgan pour séparer deux coéquipiers.
 posture-2.onnx : RTMPose-s (OpenMMLab, licence Apache 2.0), poids en 16 bits.
+numero.onnx : lecteur parti de volleyball-jersey-number-reader (grdesignbuild, licence Apache 2.0), raccourci et réappris avec des numéros dessinés, des maillots vérifiés à l'oeil et le jeu E-BARD Jersey Number Recognition (G. Giudici, licence CC BY 4.0). Poids en 16 bits.
 ballon-2.onnx : VballNet (asigatchov, fast-volleyball-tracking-inference, licence MIT).
 Tout est calculé sur le téléphone, tes vidéos ne sont envoyées nulle part. Un match YouTube est lu depuis YouTube, qui voit donc ce que tu regardes.
