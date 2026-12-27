@@ -11,6 +11,7 @@ Application web de statistiques de volley, installée sur iPhone et iPad depuis 
 - `moteur.js`, `moteur-aide.js`, `moteur.wasm` : ONNX Runtime. Ne pas modifier.
 - `LISEZ-MOI.txt` : notes de la version en cours.
 - `outils/` : vérifications, non utilisées par l'application.
+- `SUIVI.md` : carnet de bord partagé entre les discussions. Le lire au début de chaque travail et le mettre à jour à la fin, avec le reste des changements.
 
 ## Données
 
