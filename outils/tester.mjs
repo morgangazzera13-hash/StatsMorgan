@@ -278,6 +278,22 @@ try {
     await p.context().close();
   });
 
+  await test('Bras relus : une touche hésitante est gardée si le ballon est sur les bras, refusée sinon', async () => {
+    const p = await ouvrir();
+    const r = await p.evaluate(async () => {
+      // faux deuxième modèle : bras droit du coude (60, 100) au poignet (90, 80), dans une vue de 192 x 256 ; le reste en (10, 10)
+      const X = new Float32Array(17 * 384), Y = new Float32Array(17 * 512);
+      for (let k = 0; k < 17; k++) { const [x, y] = k === 8 ? [60, 100] : k === 10 ? [90, 80] : [10, 10]; X[k * 384 + 2 * x] = 1; Y[k * 512 + 2 * y] = 1; }
+      BR = async () => [X, Y];
+      // vue posée en (500, 300), un point de la vue = 2 points de l'image
+      const v = { p: new Uint8ClampedArray(192 * 256 * 4), x: 500, y: 300, s: 2 };
+      const dessus = await brDist([v, v, v], () => [695, 450], 200), loin = await brDist([0, v, 0], () => [900, 700], 200);
+      return { dessus: dessus < .05, loin: loin === 1.2, gardee: brNote(.2, dessus) >= .42, refusee: brNote(.35, loin) < .42, sure: brNote(.9, .1) > .8 };
+    });
+    assert.deepEqual(r, { dessus: true, loin: true, gardee: true, refusee: true, sure: true });
+    await p.context().close();
+  });
+
   await test('Aucune erreur JavaScript', async () => assert.deepEqual(erreurs, []));
 } finally {
   await nav.close();

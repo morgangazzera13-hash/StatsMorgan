@@ -1,12 +1,17 @@
-StatsMorgan v44 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
+StatsMorgan v45 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
 
 1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Après la mise en ligne, attends 2 minutes, ferme et rouvre l'app deux fois.
-3. Données, tout en bas : "Version 44".
+3. Données, tout en bas : "Version 45".
 
-Envoi à la main sur GitHub : index.html et sw.js depuis la v41 ; ajouter identite-2.onnx depuis la v36.
+Envoi à la main sur GitHub : index.html, sw.js et posture-2.onnx depuis la v41 ; ajouter identite-2.onnx depuis la v36.
 
-Nouveau (v44) :
+Nouveau (v45) :
+- Bras mieux lus : quand la première lecture hésite, un deuxième modèle regarde où sont les bras par rapport au ballon. Des passes, manchettes et attaques refusées à tort sont retrouvées.
+- Un modèle de plus à télécharger une fois (11 Mo), avec du réseau.
+- Un match déjà analysé ne change pas.
+
+Depuis la v44 :
 - Ballon jaune sur parquet clair : l'app lit les premiers échanges en gris et en couleur, puis garde pour toute la vidéo la lecture qui suit le mieux le ballon. Rien à régler.
 - Un match déjà analysé ne change pas.
 
@@ -34,5 +39,6 @@ Depuis la v36 :
 - Un match déjà suivi garde son suivi. Pour profiter de la nouvelle détection et la mesurer, il faut refaire les photos.
 
 identite-2.onnx : OSNet x0.25 (Torchreid, licence MIT), avec un réglage appris sur les vidéos de Morgan pour séparer deux coéquipiers.
+posture-2.onnx : RTMPose-s (OpenMMLab, licence Apache 2.0), poids en 16 bits.
 ballon-2.onnx : VballNet (asigatchov, fast-volleyball-tracking-inference, licence MIT).
 Tout est calculé sur le téléphone, tes vidéos ne sont envoyées nulle part. Un match YouTube est lu depuis YouTube, qui voit donc ce que tu regardes.

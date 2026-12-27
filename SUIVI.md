@@ -5,7 +5,7 @@ Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde
 
 ## Où on en est (27/12/2026)
 
-- En ligne : version 44 (lecture du ballon choisie seule, en gris ou en couleur, pour chaque vidéo).
+- En ligne : version 45 (bras relus par un deuxième modèle quand l'app hésite).
 - Version 42 : match YouTube, noté à la main. Le lecteur s'ouvre et répond, mais la lecture n'a pas été confirmée sur iPhone.
 
 ## À faire
@@ -16,6 +16,8 @@ Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde
 
 ## Ce qu'on a appris
 
+- Sur quatre matchs, 29 touches ratées suivies étape par étape : le contact ballon est trouvé dans 24 cas, et 17 fois c'est la note « mes mains sont sur le ballon » qui refuse. De dos, le modèle de posture laisse les bras le long du corps.
+- Les versions plus lourdes du même modèle (BlazePose full et heavy) ne font pas mieux. RTMPose-s, ajouté à la première note, retrouve 95 touches sur 124 au lieu de 89 sans fausse de plus, chaque match étant jugé par un réglage fait sur les autres. Comparer avec les bras des voisins n'apporte rien.
 - L'app lit le ballon sur une image grise. Un ballon jaune sur un parquet clair s'y voit mal : 18 à 20 % des images lues, contre environ 50 % dans la salle de Morgan. La v44 lit les cinq premiers échanges dans les deux versions et garde la meilleure. Sur un même match, deux sets : 15 touches retrouvées sur 27 en gris, 20 en couleur. Tout le gain vient du set qui a servi au réglage, l'autre reste à 11 sur 15.
 - Relancer l'app sur la même vidéo ne donne pas exactement les mêmes actions, car le navigateur saute des images en accéléré. Un écart d'une ou deux actions ne prouve rien.
 - L'app attend une caméra fixe, centrée derrière notre terrain, en hauteur. De côté, la distance au filet n'est presque jamais calculée.
