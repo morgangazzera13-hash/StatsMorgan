@@ -3,19 +3,26 @@
 Mémoire commune des discussions qui travaillent sur StatsMorgan. À lire au début, à mettre à jour à la fin.
 Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde. Rester court et remplacer ce qui n'est plus vrai. Le détail des versions est dans `LISEZ-MOI.txt`.
 
-## Où on en est (27/12/2026)
+## Où on en est (29/12/2026)
 
-- En ligne : version 46 (numéro de maillot lu quand un coéquipier ressemble au joueur suivi, choix gris ou couleur d'après le jaune en mouvement).
+- En ligne : version 47 (jeu au filet : blocks et attaques oubliés, à confirmer sur un match de Morgan).
+- Version 46 (numéro de maillot lu quand un coéquipier ressemble au joueur suivi, choix gris ou couleur d'après le jaune en mouvement).
 - Version 42 : match YouTube, noté à la main. Le lecteur s'ouvre et répond, mais la lecture n'a pas été confirmée sur iPhone.
 
 ## À faire
 
+- [ ] Confirmer le jeu au filet sur un nouveau match de Morgan, avec toutes les actions notées, même les oubliées.
+- [ ] Block nommé « Attaque » ou « Relais » : sur un match amateur, 0 block bien nommé sur les 5 retrouvés.
 - [ ] Analyser les vidéos ajoutées par Morgan dans son projet Claude « App de volley » : vérifier l'angle, puis donner le score par geste et les erreurs fréquentes avant de modifier l'app.
 - [ ] Regarder si l'app prend des lumières immobiles du gymnase pour le ballon.
 - [ ] Essayer le mode YouTube sur iPhone : lecture dans la page, boutons, retour à une action.
 
 ## Ce qu'on a appris
 
+- Jeu au filet (v47) : petit réseau sur 10 lectures du corps par seconde près du filet, appris sur 148 extraits triés d'un match pro et sur les vidéos de Morgan. Chaque vidéo jugée sans avoir servi à apprendre : 64 bons gestes sur 108 au lieu de 58, 20 fausses dans les deux cas. Sur un match amateur jamais vu : 10 sur 21 au lieu de 8, 4 fausses au lieu de 3. Peu d'actions, gain à confirmer.
+- Une liste faite en validant seulement les propositions de l'app cache les oublis : le même essai donnait « aucun gain » avant de la compléter.
+- Agrandir la vidéo par IA (trois modèles essayés) n'aide pas : le numéro est moins bien lu. Filmer plus net aide : 37 touches retrouvées sur 40, contre 32 avec la même vidéo abîmée.
+- Safari sur iPhone calcule environ 50 fois plus lentement sur une page `http` du réseau local. Mesurer la vitesse en `https`.
 - Numéro de maillot : essai sur 20 joueurs suivis tour à tour (4 sets, 2 salles, 3 photos chacun), jugé aux numéros lus à l'œil, avec un lecteur qui n'a jamais vu la salle : bon joueur 60 % sans le numéro, 83 % avec. Morgan au CCV est déjà bien suivi sans : aucun changement pour lui. Les touches retrouvées ne bougent pas (79 sur 98).
 - Japon – France, set 1, jamais vu par le lecteur : le n°12 est bien suivi sur 64 images sur 70 où son numéro est lisible, contre 50 sans le numéro. Avec la même lecture du ballon en couleur, 8 de ses touches sur 20 sont retrouvées au lieu de 3.
 - Pour choisir entre gris et couleur, la durée des vols ne suffit pas : elle est égale sur Japon – France, où la couleur est pourtant meilleure. En ne comptant que les vols sur du jaune en mouvement, le rapport couleur / gris après cinq échanges va de 1,09 à 1,23 quand il faut la couleur, et de 0,78 à 1,05 quand il faut le gris (11 essais, 4 matchs et un entraînement). Seuil : 1,07.
