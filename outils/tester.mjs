@@ -310,6 +310,19 @@ try {
     await p.context().close();
   });
 
+  await test('Voir par étapes : saut de 0,5 s mesuré, rien sans saut', async () => {
+    const p = await ouvrir();
+    const r = await p.evaluate(() => {
+      // joueur de 200 px, 1,85 m : épaules, hanches et chevilles montent ensemble pendant le saut
+      const pose = y => Array.from({ length: 17 }, (_, k) => [100, (k < 5 ? 20 : k < 11 ? 36 : k < 13 ? 100 : k < 15 ? 150 : 200) - y, .9]);
+      const saut = haut => Array.from({ length: 68 }, (_, i) => { const t = (i - 40) / 30, h = Math.max(0, haut * (1 - (t / .25) ** 2)); return [10 + t, pose(h), [60, 0, 140, 210]]; });
+      const o = etPas(saut(33), [], 10), sans = etPas(saut(0), [], 10);
+      return { air: Math.abs(o.air - .5) < .07, sommet: Math.abs(o.som) < .03, frappe: o.tc, sans: sans.T === undefined };
+    });
+    assert.deepEqual(r, { air: true, sommet: true, frappe: null, sans: true });
+    await p.context().close();
+  });
+
   await test('Ballon jaune : confirmé s’il est jaune et bouge, pas s’il est immobile ou blanc', async () => {
     const p = await ouvrir();
     const r = await p.evaluate(() => {

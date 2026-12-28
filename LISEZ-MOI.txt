@@ -1,12 +1,17 @@
-StatsMorgan v47 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
+StatsMorgan v48 - mise à jour depuis la v36 ou plus récente, sur iPhone ou iPad
 
 1. Dans l'app : Données > Sauvegarde > Exporter.
 2. Après la mise en ligne, attends 2 minutes, ferme et rouvre l'app deux fois.
-3. Données, tout en bas : "Version 47".
+3. Données, tout en bas : "Version 48".
 
 Envoi à la main sur GitHub : index.html, sw.js et filet-1.json depuis la v46 ; ajouter posture-2.onnx et numero.onnx depuis la v41 ; ajouter identite-2.onnx depuis la v36.
 
-Nouveau (v47) :
+Nouveau (v48) :
+- Voir par étapes : touche une attaque dans « Dernières actions », puis « Voir par étapes ». L'app montre l'élan, l'appel, l'armé, la frappe et le retour au sol, avec le squelette, le temps en l'air et la hauteur du saut (environ).
+- Il faut la vidéo du match, et que le joueur soit suivi à cet instant. Image trop floue : les cinq images sont montrées sans mesure.
+- Rien n'est enregistré : tes stats et tes matchs ne changent pas.
+
+Depuis la v47 :
 - Jeu au filet : après la recherche habituelle, l'app regarde ton corps quand tu es près du filet et propose des blocks et des attaques oubliés. Comme les autres, chaque action reste à valider.
 - Les actions déjà trouvées ne changent pas.
 - La recherche dure environ 4 minutes de plus par set sur iPhone. Garde l'écran allumé et branche le téléphone.

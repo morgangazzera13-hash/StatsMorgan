@@ -7,7 +7,7 @@ Application web de statistiques de volley, installée sur iPhone et iPad depuis 
 - `index.html` : toute l'application (HTML, CSS et JavaScript). Pas de framework ni d'étape de compilation.
 - `sw.js` : fonctionnement hors ligne. `C` est le cache de l'application, `K` celui du moteur vidéo.
 - `ballon-2.js` et `ballon-2.onnx` : détection du ballon (VballNet, licence MIT).
-- `joueurs.onnx`, `posture.onnx`, `posture-2.onnx` : détection des joueurs et des postures. `posture-2.onnx` ne lit que les bras, quand la première note hésite.
+- `joueurs.onnx`, `posture.onnx`, `posture-2.onnx` : détection des joueurs et des postures. `posture-2.onnx` lit les bras quand la première note hésite, et le corps entier pour « Voir par étapes ».
 - `numero.onnx` : numéro de maillot (0 à 99), lu pendant le suivi et utilisé seulement si la marge du suivi est sous 4,9.
 - `filet-1.json` : petit réseau qui propose les blocks et attaques oubliés, d'après le corps, la place au filet et le ballon.
 - `moteur.js`, `moteur-aide.js`, `moteur.wasm` : ONNX Runtime. Ne pas modifier.

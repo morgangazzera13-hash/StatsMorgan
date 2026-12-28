@@ -5,6 +5,7 @@ Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde
 
 ## Où on en est (29/12/2026)
 
+- En préparation : version 48, bouton « Voir par étapes » sur une attaque. Pas encore publiée, pas essayée sur iPhone.
 - En ligne : version 47 (jeu au filet : blocks et attaques oubliés, à confirmer sur un match de Morgan).
 - Version 46 (numéro de maillot lu quand un coéquipier ressemble au joueur suivi, choix gris ou couleur d'après le jaune en mouvement).
 - Version 42 : match YouTube, noté à la main. Le lecteur s'ouvre et répond, mais la lecture n'a pas été confirmée sur iPhone.
@@ -19,6 +20,8 @@ Le dépôt est public : ni clé, ni nom de coéquipier, ni vidéo, ni sauvegarde
 
 ## Ce qu'on a appris
 
+- Voir par étapes : sur 10 attaques en 720p, 7 ont un saut découpé, 6 mesurées ; la 7e a un retour au sol vu trop tard et l'app le dit. Les 3 autres sont sans saut net. En 360p, le squelette n'est pas assez sûr : images montrées sans mesure. À 30 images par seconde, la hauteur est juste à 5 cm près environ.
+- Une touche proposée peut être celle d'un coéquipier 2 à 3 s avant la vraie. Si elle est validée en corrigeant le geste, le score de fiabilité est faux.
 - Jeu au filet (v47) : petit réseau sur 10 lectures du corps par seconde près du filet, appris sur 148 extraits triés d'un match pro et sur les vidéos de Morgan. Chaque vidéo jugée sans avoir servi à apprendre : 64 bons gestes sur 108 au lieu de 58, 20 fausses dans les deux cas. Sur un match amateur jamais vu : 10 sur 21 au lieu de 8, 4 fausses au lieu de 3. Peu d'actions, gain à confirmer.
 - Une liste faite en validant seulement les propositions de l'app cache les oublis : le même essai donnait « aucun gain » avant de la compléter.
 - Agrandir la vidéo par IA (trois modèles essayés) n'aide pas : le numéro est moins bien lu. Filmer plus net aide : 37 touches retrouvées sur 40, contre 32 avec la même vidéo abîmée.
