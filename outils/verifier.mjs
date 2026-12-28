@@ -21,7 +21,7 @@ syntaxe(sw, 'sw.js');
 if (!process.argv.includes('--syntaxe')) {
   const app = html.match(/>Version (\d+)</)?.[1], cache = sw.match(/stats-morgan-v(\d+)/)?.[1];
   if (!app || app !== cache) erreurs.push(`Versions différentes : ${app ?? 'absente'} dans index.html, ${cache ?? 'absente'} dans sw.js`);
-  const cites = new Set([...html.matchAll(/["'`]([\w-]+\.(?:onnx|js|wasm|webmanifest|png))["'`]/g)].map(m => m[1]));
+  const cites = new Set([...html.matchAll(/["'`]([\w-]+\.(?:onnx|js|json|wasm|webmanifest|png))["'`]/g)].map(m => m[1]));
   for (const f of (sw.match(/F=\[([^\]]*)\]/)?.[1] ?? '').matchAll(/"([^"]+\.\w+)"/g)) cites.add(f[1]);
   for (const f of ['ballon-2.js', 'moteur.js', 'moteur-aide.js', 'moteur.wasm']) cites.add(f);
   for (const f of cites) if (!present(f)) erreurs.push(`Fichier manquant : ${f}`);
