@@ -178,6 +178,29 @@ try {
     assert.deepEqual(r, { fait: true, encore: false, sc: { 1: [19, 21], 3: [1, 2] }, points: [[3, 0, 1], [3, 1, 1]], liste: [0, 1, 1, 0] });
     await p7.context().close();
   });
+  await test('Revue des échanges : le score rempli n’est jamais effacé', async () => {
+    const p = await ouvrir();
+    const r = await p.evaluate(() => {
+      const m = M(), O = {};
+      const neuf = () => {
+        m.vs = 3; m.sc = { 1: [19, 21], 3: [2, 2] }; m.actions = [{ set: 3, us: 2, th: 1, line: 'Avant', g: 'Relais', r: 'Jouable', t: 100, v: 3, playerId: m.player }];
+        VS.segs = [[0, 20], [30, 50], [60, 80], [90, 110]].map(([s, e]) => ({ s, e }));
+        m.rv = { i: 0, H: [], W: [[10, 'us', 1, 0], [40, 'th', 1, 1], [70, 'us', 2, 1], [100, 'th', 2, 2]].map(([t, w, us, th]) => ({ t, w, set: 3, us, th, a: 1 })) };
+      };
+      const etat = () => [m.sc, m.rv.W.length, m.actions[0].us, m.actions[0].th];
+      const point = (i, w) => { const z = wAv(m.rv.W, VS.segs[i]) || wAv(m.rv.T || m.rv.W, VS.segs[0]); wTrim(i); [cs.set, cs.us, cs.th] = [z.set, z.us, z.th]; if (w !== 'x') cs[w]++; svSc(); wPut(VS.segs[i], w); m.rv.i = i + 1; };
+      neuf(); wFin(); O.rien = etat();
+      neuf(); point(0, 'us'); wFin(); O.pareil = etat();
+      neuf(); point(0, 'us'); point(1, 'us'); wFin(); O.change = etat();
+      neuf(); wTrim(1); VS.segs.splice(1, 1); m.rv.i = 1; wFin(); O.retire = etat();
+      return O;
+    });
+    assert.deepEqual(r, {
+      rien: [{ 1: [19, 21], 3: [2, 2] }, 4, 2, 1], pareil: [{ 1: [19, 21], 3: [2, 2] }, 4, 2, 1],
+      change: [{ 1: [19, 21], 3: [3, 1] }, 4, 3, 0], retire: [{ 1: [19, 21], 3: [2, 1] }, 3, 2, 0],
+    });
+    await p.context().close();
+  });
   await test('Service : refusé si le ballon est d’abord vu loin de moi', async () => {
     const p = await ouvrir();
     const r = await p.evaluate(() => {

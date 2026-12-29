@@ -10,6 +10,7 @@ Nouveau (v48) :
 - Voir par étapes : touche une attaque dans « Dernières actions », puis « Voir par étapes ». L'app montre l'élan, l'appel, l'armé, la frappe et le retour au sol, avec le squelette, le temps en l'air et la hauteur du saut (environ).
 - Il faut la vidéo du match, et que le joueur soit suivi à cet instant. Image trop floue : les cinq images sont montrées sans mesure.
 - Rien n'est enregistré : tes stats et tes matchs ne changent pas.
+- Score corrigé : ouvrir la revue des échanges n'efface plus le score déjà rempli, ni celui des autres sets. Si tu changes le gagnant d'un échange, la suite du score est décalée.
 
 Depuis la v47 :
 - Jeu au filet : après la recherche habituelle, l'app regarde ton corps quand tu es près du filet et propose des blocks et des attaques oubliés. Comme les autres, chaque action reste à valider.
